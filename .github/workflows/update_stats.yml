@@ -6,6 +6,12 @@ on:
     - cron: '37 5 * * *'
     - cron: '37 11 * * *'
   workflow_dispatch: # Allows manual one-click trigger from GitHub Actions tab
+    inputs:
+      backfill_highlights:
+        description: 'Run full historical YouTube highlights backfill (uses ~300-400 API units)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -13,6 +19,7 @@ permissions:
 jobs:
   update-stats:
     runs-on: ubuntu-latest
+    environment: "main - nu-hockey-explorer"
 
     steps:
       - name: Check out repository
@@ -41,12 +48,24 @@ jobs:
         run: |
           python NUExtractorEngine.py
 
+      - name: Refresh YouTube game highlights manifest
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          BACKFILL_HIGHLIGHTS: ${{ inputs.backfill_highlights }}
+        run: |
+          if [ "$BACKFILL_HIGHLIGHTS" = "true" ]; then
+            python scripts/fetch_youtube_highlights.py --mode auto --backfill
+          else
+            python scripts/fetch_youtube_highlights.py --mode auto --since-days 21
+          fi
+
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           
-          # Stage all 8 CSV datasets
+          # Stage all 8 CSV datasets + YouTube highlights manifest
           git add northeastern_hockey_stats_mcp.csv \
                   northeastern_goalie_stats.csv \
                   northeastern_goal_events.csv \
@@ -54,7 +73,8 @@ jobs:
                   northeastern_game_results.csv \
                   northeastern_shootout_events.csv \
                   northeastern_rosters.csv \
-                  northeastern_season_stats.csv
+                  northeastern_season_stats.csv \
+                  backend/game_highlights.json
           
           if ! git diff --cached --quiet; then
             TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")

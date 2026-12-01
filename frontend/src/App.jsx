@@ -3661,13 +3661,37 @@ export default function App() {
                                 <td>{`${g.nu_goals}-${g.opp_goals}`}</td>
                                 <td>{g.overtime_status}</td>
                                 <td>
-                                  <button
-                                    type="button"
-                                    className="link-btn"
-                                    onClick={() => openBoxScore(g.date, g.opponent)}
-                                  >
-                                    View
-                                  </button>
+                                  <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                                    <button
+                                      type="button"
+                                      className="link-btn"
+                                      onClick={() => openBoxScore(g.date, g.opponent)}
+                                    >
+                                      View
+                                    </button>
+                                    {(g.video_id || g.video_url) && (
+                                      <button
+                                        type="button"
+                                        className="link-btn"
+                                        title={g.video_title || "Watch game highlights"}
+                                        onClick={() =>
+                                          setBeanpotClipModal({
+                                            type: "Game Highlights",
+                                            date: g.date,
+                                            headline:
+                                              g.video_title ||
+                                              `Northeastern vs. ${g.opponent} (${g.nu_goals}-${g.opp_goals})`,
+                                            video_id: g.video_id,
+                                            video_url: g.video_url,
+                                            video_channel: g.video_channel,
+                                            video_embeddable: g.video_embeddable,
+                                          })
+                                        }
+                                      >
+                                        ▶
+                                      </button>
+                                    )}
+                                  </div>
                                 </td>
                               </tr>
                             ))}
@@ -6928,6 +6952,7 @@ export default function App() {
       {beanpotClipModal && (
         <div
           className="modal-backdrop"
+          style={{ zIndex: 90 }}
           role="presentation"
           onClick={(e) => {
             if (e.target === e.currentTarget) setBeanpotClipModal(null);
@@ -6947,6 +6972,7 @@ export default function App() {
                 </h2>
                 <p className="muted" style={{ margin: "4px 0 0", fontSize: 13 }}>
                   {beanpotClipModal.headline}
+                  {beanpotClipModal.video_channel ? ` • ${beanpotClipModal.video_channel}` : ""}
                 </p>
               </div>
               <button
@@ -6958,11 +6984,11 @@ export default function App() {
                 ✕
               </button>
             </div>
-            {beanpotClipModal.video_id && (
+            {beanpotClipModal.video_id && beanpotClipModal.video_embeddable !== false ? (
               <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: 10, background: "#000", marginTop: 12 }}>
                 <iframe
                   title={beanpotClipModal.headline}
-                  src={`https://www.youtube.com/embed/${beanpotClipModal.video_id}?${[
+                  src={`https://www.youtube.com/embed/${encodeURIComponent(beanpotClipModal.video_id)}?${[
                     beanpotClipModal.clip_start != null ? `start=${beanpotClipModal.clip_start}` : "",
                     beanpotClipModal.clip_end != null ? `end=${beanpotClipModal.clip_end}` : "",
                     "autoplay=1",
@@ -6973,14 +6999,20 @@ export default function App() {
                   allowFullScreen
                 />
               </div>
+            ) : (
+              <div style={{ padding: "24px 18px", textAlign: "center" }}>
+                <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+                  This broadcast uploader disables embedded playback. Watch it directly on YouTube.
+                </p>
+              </div>
             )}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12, gap: 12, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12, padding: "0 16px 14px", gap: 12, flexWrap: "wrap" }}>
               <span className="muted" style={{ fontSize: 12 }}>
                 If playback is unavailable in the embed, open directly on YouTube.
               </span>
-              {beanpotClipModal.video_url && (
+              {safeExternalUrl(beanpotClipModal.video_url) && (
                 <a
-                  href={beanpotClipModal.video_url}
+                  href={safeExternalUrl(beanpotClipModal.video_url)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost"
@@ -7055,16 +7087,41 @@ export default function App() {
                         </span>
                       )}
                     </div>
-                    {safeExternalUrl(boxscoreData.game?.boxscore_url) && (
-                      <a
-                        href={safeExternalUrl(boxscoreData.game.boxscore_url)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ fontSize: 13 }}
-                      >
-                        Official Box Score ↗
-                      </a>
-                    )}
+                    <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                      {(boxscoreData.game?.video_id || boxscoreData.game?.video_url) && (
+                        <button
+                          type="button"
+                          className="link-btn"
+                          style={{ fontSize: 13, fontWeight: 600 }}
+                          title={boxscoreData.game.video_title || "Watch game highlights"}
+                          onClick={() =>
+                            setBeanpotClipModal({
+                              type: "Game Highlights",
+                              date: boxscoreData.game?.date || boxscoreModal.date,
+                              headline:
+                                boxscoreData.game.video_title ||
+                                `Northeastern vs. ${boxscoreData.game?.opponent || boxscoreModal.opponent}`,
+                              video_id: boxscoreData.game.video_id,
+                              video_url: boxscoreData.game.video_url,
+                              video_channel: boxscoreData.game.video_channel,
+                              video_embeddable: boxscoreData.game.video_embeddable,
+                            })
+                          }
+                        >
+                          ▶ Watch Highlights
+                        </button>
+                      )}
+                      {safeExternalUrl(boxscoreData.game?.boxscore_url) && (
+                        <a
+                          href={safeExternalUrl(boxscoreData.game.boxscore_url)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ fontSize: 13 }}
+                        >
+                          Official Box Score ↗
+                        </a>
+                      )}
+                    </div>
                   </div>
 
                   <div>

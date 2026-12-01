@@ -1375,9 +1375,10 @@ def get_games(
     if opponent:
         df = df[df["opponent"].str.contains(opponent, case=False, na=False, regex=False)]
     df = df.sort_values("date", ascending=False).head(limit)
+    game_records = [_attach_game_highlight(g) for g in _records(df)]
     return {
-        "count": int(len(df)),
-        "games": _records(df),
+        "count": int(len(game_records)),
+        "games": game_records,
     }
 
 
@@ -1813,7 +1814,7 @@ def get_boxscore(
     if game_df.empty:
         raise HTTPException(status_code=404, detail=f"Box score not found for {target_date} vs {target_opp}.")
 
-    game_rec = _records(game_df.head(1))[0]
+    game_rec = _attach_game_highlight(_records(game_df.head(1))[0])
     canon_opp = str(game_rec.get("opponent", target_opp))
 
     def _match_game(df: pd.DataFrame) -> pd.DataFrame:
@@ -3197,10 +3198,7 @@ def _build_on_this_day(ds: HockeyDatasets, mmdd: str | None = None) -> dict[str,
         })
 
     for h in highlights:
-        if not h.get("video_id"):
-            vid = _BEANPOT_HIGHLIGHT_VIDEOS.get(str(h.get("date", "")))
-            if vid:
-                h.update(vid)
+        _attach_game_highlight(h)
 
     bp_round_by_date: dict[str, str] = {}
     bp_all = games[games.get("game_type", "") == "Beanpot"].sort_values("date")
@@ -3237,9 +3235,7 @@ def _build_on_this_day(ds: HockeyDatasets, mmdd: str | None = None) -> dict[str,
                 f"Beanpot games that go past 1OT are officially recorded as Ties in NCAA records{so_txt}."
             )
             g["beanpot_badge"] = f"{so_w} SO" if so_w and so_w != "None" else "NCAA Tie"
-        vid = _BEANPOT_HIGHLIGHT_VIDEOS.get(dt)
-        if vid:
-            g.update(vid)
+        _attach_game_highlight(g, dt)
 
     return {
         "requested_mmdd": req_mmdd,
@@ -3518,6 +3514,71 @@ _BEANPOT_HIGHLIGHT_VIDEOS: dict[str, dict[str, str]] = {
     },
 }
 
+_GAME_HIGHLIGHTS_PATH = Path(__file__).resolve().parent / "game_highlights.json"
+_GAME_HIGHLIGHTS_CACHE: dict[str, Any] = {"mtime": None, "data": None}
+_GAME_HIGHLIGHTS_LOCK = threading.Lock()
+
+
+def _get_game_highlights_map() -> dict[str, dict[str, Any]]:
+    """Return date -> highlight metadata merging backend/game_highlights.json with curated Beanpot defaults."""
+    try:
+        mtime = _GAME_HIGHLIGHTS_PATH.stat().st_mtime if _GAME_HIGHLIGHTS_PATH.is_file() else None
+    except OSError:
+        mtime = None
+
+    with _GAME_HIGHLIGHTS_LOCK:
+        if _GAME_HIGHLIGHTS_CACHE["data"] is not None and _GAME_HIGHLIGHTS_CACHE["mtime"] == mtime:
+            return _GAME_HIGHLIGHTS_CACHE["data"]
+
+        merged: dict[str, dict[str, Any]] = {}
+        for dt_key, rec in _BEANPOT_HIGHLIGHT_VIDEOS.items():
+            merged[dt_key] = {
+                "video_id": rec["video_id"],
+                "video_url": rec["video_url"],
+                "video_title": rec["video_title"],
+                "video_embeddable": True,
+            }
+
+        if mtime is not None:
+            try:
+                raw = json.loads(_GAME_HIGHLIGHTS_PATH.read_text(encoding="utf-8"))
+                games_map = raw.get("games") if isinstance(raw, dict) else None
+                if isinstance(games_map, dict):
+                    for dt_key, rec in games_map.items():
+                        if not isinstance(rec, dict) or not rec.get("video_id"):
+                            continue
+                        vid = str(rec["video_id"]).strip()
+                        if not re.match(r"^[A-Za-z0-9_-]{6,20}$", vid):
+                            continue
+                        entry: dict[str, Any] = {
+                            "video_id": vid,
+                            "video_url": str(rec.get("video_url") or f"https://www.youtube.com/watch?v={vid}"),
+                            "video_title": str(rec.get("video_title") or ""),
+                            "video_embeddable": bool(rec.get("embeddable", True)),
+                        }
+                        if rec.get("channel"):
+                            entry["video_channel"] = str(rec["channel"])
+                        merged[str(dt_key)] = entry
+            except Exception:
+                pass
+
+        _GAME_HIGHLIGHTS_CACHE["mtime"] = mtime
+        _GAME_HIGHLIGHTS_CACHE["data"] = merged
+        return merged
+
+
+def _attach_game_highlight(rec: dict[str, Any], date_str: str | None = None) -> dict[str, Any]:
+    """Attach YouTube highlight fields onto a game or moment record if not already present."""
+    if rec.get("video_id"):
+        return rec
+    dt_key = str(date_str if date_str is not None else rec.get("date", "")).strip()
+    if not dt_key:
+        return rec
+    vid = _get_game_highlights_map().get(dt_key)
+    if vid:
+        rec.update(vid)
+    return rec
+
 
 def _load_beanpot_history_json() -> list[dict[str, Any]]:
     try:
@@ -3585,9 +3646,7 @@ def _build_beanpot_data(ds: HockeyDatasets) -> dict[str, Any]:
     for yr, grp in bp_games.groupby("year"):
         yr_games = _records(grp.sort_values("date"))
         for g in yr_games:
-            vid = _BEANPOT_HIGHLIGHT_VIDEOS.get(str(g.get("date", "")))
-            if vid:
-                g.update(vid)
+            _attach_game_highlight(g)
         g1 = yr_games[0] if len(yr_games) >= 1 else None
         g2 = yr_games[1] if len(yr_games) >= 2 else None
 
@@ -3864,10 +3923,7 @@ def _build_beanpot_data(ds: HockeyDatasets) -> dict[str, Any]:
                 })
 
     for m in moments:
-        if not m.get("video_id"):
-            vid = _BEANPOT_HIGHLIGHT_VIDEOS.get(str(m.get("date", "")))
-            if vid:
-                m.update(vid)
+        _attach_game_highlight(m)
 
     moments.sort(key=lambda x: x["date"], reverse=True)
 
