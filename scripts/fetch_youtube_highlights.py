@@ -82,7 +82,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         priority=100,
         nu_channel=True,
         mens_hockey_only_playlist=True,
-        backfill_max_pages=25,
+        backfill_max_pages=40,
     ),
     SourceFeed(
         key="gonu_uploads",
@@ -92,7 +92,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         playlist_id=None,
         priority=98,
         nu_channel=True,
-        backfill_max_pages=40,
+        backfill_max_pages=100,
     ),
     SourceFeed(
         key="hockeyeast_highlights",
@@ -103,7 +103,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         priority=90,
         highlights_only_playlist=True,
         mens_hockey_only_playlist=True,
-        backfill_max_pages=25,
+        backfill_max_pages=40,
     ),
     SourceFeed(
         key="hockeyeast_uploads",
@@ -112,7 +112,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         channel_id="UCXqkjF-LjZ7RuO7uESar_7g",
         playlist_id=None,
         priority=86,
-        backfill_max_pages=30,
+        backfill_max_pages=60,
     ),
     SourceFeed(
         key="bu_uploads",
@@ -122,7 +122,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         playlist_id=None,
         priority=78,
         opponent_canonical="Boston University",
-        backfill_max_pages=30,
+        backfill_max_pages=80,
     ),
     SourceFeed(
         key="bc_mhky_playlist",
@@ -133,7 +133,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         priority=78,
         mens_hockey_only_playlist=True,
         opponent_canonical="Boston College",
-        backfill_max_pages=20,
+        backfill_max_pages=30,
     ),
     SourceFeed(
         key="umass_mhky_playlist",
@@ -144,7 +144,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         priority=76,
         mens_hockey_only_playlist=True,
         opponent_canonical="Massachusetts",
-        backfill_max_pages=20,
+        backfill_max_pages=30,
     ),
     SourceFeed(
         key="uml_mhky_playlist",
@@ -155,7 +155,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         priority=76,
         mens_hockey_only_playlist=True,
         opponent_canonical="UMass Lowell",
-        backfill_max_pages=20,
+        backfill_max_pages=30,
     ),
     SourceFeed(
         key="unh_mhky_playlist",
@@ -166,7 +166,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         priority=76,
         mens_hockey_only_playlist=True,
         opponent_canonical="New Hampshire",
-        backfill_max_pages=20,
+        backfill_max_pages=30,
     ),
     SourceFeed(
         key="uvm_mhky_playlist",
@@ -177,7 +177,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         priority=76,
         mens_hockey_only_playlist=True,
         opponent_canonical="Vermont",
-        backfill_max_pages=20,
+        backfill_max_pages=30,
     ),
     SourceFeed(
         key="maine_mhky_playlist",
@@ -188,7 +188,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         priority=76,
         mens_hockey_only_playlist=True,
         opponent_canonical="Maine",
-        backfill_max_pages=20,
+        backfill_max_pages=30,
     ),
     SourceFeed(
         key="merrimack_mhky_playlist",
@@ -199,7 +199,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         priority=76,
         mens_hockey_only_playlist=True,
         opponent_canonical="Merrimack",
-        backfill_max_pages=20,
+        backfill_max_pages=30,
     ),
     SourceFeed(
         key="providence_2627_playlist",
@@ -231,7 +231,7 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         playlist_id=None,
         priority=72,
         opponent_canonical="Providence",
-        backfill_max_pages=20,
+        backfill_max_pages=60,
     ),
     SourceFeed(
         key="uconn_uploads",
@@ -241,8 +241,135 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         playlist_id=None,
         priority=74,
         opponent_canonical="UConn",
+        backfill_max_pages=80,
+    ),
+    # Conference partners (ECAC Hockey & Atlantic Hockey America)
+    SourceFeed(
+        key="ecac_uploads",
+        label="ECAC Hockey",
+        channel_handle="@ECACHockeyLeague",
+        channel_id="UCjUTtbKNR2Gf2GziiKf74TQ",
+        playlist_id=None,
+        priority=80,
+        backfill_max_pages=75,
+    ),
+    SourceFeed(
+        key="aha_uploads",
+        label="Atlantic Hockey America",
+        channel_handle="@atlantichockeyamerica",
+        channel_id="UC0x7S4TIeXr86mei-ni-kYQ",
+        playlist_id=None,
+        priority=78,
+        backfill_max_pages=15,
+    ),
+    # Non-conference & former Hockey East opponent official channels/playlists
+    SourceFeed(
+        key="harvard_uploads",
+        label="Harvard Athletics",
+        channel_handle="@HarvardCrimson",
+        channel_id="UCEJceKWs3qO-VgQnaVZ-MRw",
+        playlist_id=None,
+        priority=74,
+        opponent_canonical="Harvard",
+        backfill_max_pages=40,
+    ),
+    SourceFeed(
+        key="brown_mhky_playlist",
+        label="Brown Athletics (Men's Ice Hockey)",
+        channel_handle="@BrownUBears",
+        channel_id="UC2rojUBuSBTrf6HJ7_cHbBg",
+        playlist_id="PLRyHYw8xTYDAHlULFKjGBEJXhYK0SXqG8",
+        priority=74,
+        mens_hockey_only_playlist=True,
+        opponent_canonical="Brown",
+        backfill_max_pages=15,
+    ),
+    SourceFeed(
+        key="dartmouth_mhky_playlist",
+        label="Dartmouth Athletics (Men's Ice Hockey)",
+        channel_handle="@DartmouthSports",
+        channel_id="UCoYzGP4230LE-8wRHk5Z6Ug",
+        playlist_id="PLUnq1OmxzwFlnUuTMlaG1VjFj8g1GebBx",
+        priority=74,
+        mens_hockey_only_playlist=True,
+        opponent_canonical="Dartmouth",
+        backfill_max_pages=15,
+    ),
+    SourceFeed(
+        key="stonehill_mhky_playlist",
+        label="Stonehill Athletics (Men's Ice Hockey)",
+        channel_handle="@StonehillSkyhawks",
+        channel_id="UCPBikIAIyTKshklK-15LZMw",
+        playlist_id="PL3UbiEwCP42N1Q_caRnToqGBsXc28h2wU",
+        priority=74,
+        mens_hockey_only_playlist=True,
+        opponent_canonical="Stonehill",
+        backfill_max_pages=10,
+    ),
+    SourceFeed(
+        key="quinnipiac_mhky_playlist",
+        label="Quinnipiac Athletics (Men's Ice Hockey)",
+        channel_handle="@QuinnipiacAthletics",
+        channel_id="UCrkTUsbmhFOLRo8RGLp1hEw",
+        playlist_id="PLFAD9489253E07A51",
+        priority=74,
+        mens_hockey_only_playlist=True,
+        opponent_canonical="Quinnipiac",
+        backfill_max_pages=20,
+    ),
+    SourceFeed(
+        key="stlawrence_mhky_playlist",
+        label="St. Lawrence Athletics (Men's Hockey)",
+        channel_handle="@StLawrenceSaints",
+        channel_id="UCM3m_7FQKnxzIYJ5_uE-8qA",
+        playlist_id="PL2mX6iD5hO6U8vzMCTyf37-918dpAqOPU",
+        priority=74,
+        mens_hockey_only_playlist=True,
+        opponent_canonical="St. Lawrence",
+        backfill_max_pages=15,
+    ),
+    SourceFeed(
+        key="colgate_mhky_playlist",
+        label="Colgate Athletics (Men's Hockey)",
+        channel_handle="@ColgateAthletics",
+        channel_id="UCzsw72te1FaTo6ieP4hUakg",
+        playlist_id="PLHnEuqorRDyf99F4DwxcgGEmYx4Bo71TW",
+        priority=74,
+        mens_hockey_only_playlist=True,
+        opponent_canonical="Colgate",
+        backfill_max_pages=15,
+    ),
+    SourceFeed(
+        key="holycross_uploads",
+        label="Holy Cross Athletics",
+        channel_handle="@GoHolyCross",
+        channel_id="UCOuX0hmd9xHZ08GIcORndOA",
+        playlist_id=None,
+        priority=72,
+        opponent_canonical="Holy Cross",
+        backfill_max_pages=30,
+    ),
+    SourceFeed(
+        key="bentley_uploads",
+        label="Bentley Athletics",
+        channel_handle="@bentleyfalcons5449",
+        channel_id="UCVQ6Jz9Cd2Ye5C564jsngHQ",
+        playlist_id=None,
+        priority=72,
+        opponent_canonical="Bentley",
         backfill_max_pages=25,
     ),
+    SourceFeed(
+        key="notredame_uploads",
+        label="Notre Dame Fighting Irish",
+        channel_handle="@FightingIrish",
+        channel_id="UCAMR05qSc5mfhVx20fDyAoQ",
+        playlist_id=None,
+        priority=72,
+        opponent_canonical="Notre Dame",
+        backfill_max_pages=30,
+    ),
+    # Regional broadcast & college hockey highlight aggregators (lower priority than official school/league channels)
     SourceFeed(
         key="nesn_uploads",
         label="NESN",
@@ -250,7 +377,18 @@ CURATED_SOURCES: tuple[SourceFeed, ...] = (
         channel_id="UC8wGYEdL3bv1ZaN8l8xC_pQ",
         playlist_id=None,
         priority=70,
-        backfill_max_pages=15,
+        backfill_max_pages=40,
+    ),
+    SourceFeed(
+        key="ncaa_hockey_highlights",
+        label="NCAA Hockey Highlights",
+        channel_handle="@NCAAHockeyHighlights",
+        channel_id="UCPj2UHeB7pt90_RBTqYNJJA",
+        playlist_id=None,
+        priority=62,
+        highlights_only_playlist=True,
+        mens_hockey_only_playlist=True,
+        backfill_max_pages=40,
     ),
 )
 
@@ -451,13 +589,25 @@ _EXCLUDE_OTHER_SPORT_RE = re.compile(
     re.IGNORECASE,
 )
 _EXCLUDE_NON_HIGHLIGHT_RE = re.compile(
-    r"\b(?:press\s+conference|presser|postgame\s+(?:press|interview|reaction|comments|media|availability|show|ceremony)|"
-    r"pregame|media\s+availability|media\s+day|interview|mic'?d\s+up|hall\s+of\s+fame|"
-    r"podcast|preview|hype\s+video|promo|senior\s+day\s+ceremony|commemorative|"
-    r"locker\s+room|plays\s+of\s+the\s+week|this\s+week\s+in\s+hockey\s+east|"
-    r"sights\s*(?:&|and)\s*sounds|hot\s+takes|coaches?\s+show|coach\s+.*\s+talks)\b",
+    r"\b(?:press\s+conference|presser|post[\s-]?game(?!\s+(?:recap|highlights?))|"
+    r"pre[\s-]?game|head\s+coach|looks\s+to\b|media\s+availability|media\s+day|"
+    r"interview|mic'?d\s+up|hall\s+of\s+fame|podcast|preview|hype\s+video|"
+    r"intro\s+video|promo|senior\s+day\s+ceremony|commemorative|locker\s+room|"
+    r"plays\s+of\s+the\s+week|this\s+week\s+in\s+hockey\s+east|sights\s*(?:&|and)\s*sounds|"
+    r"hot\s+takes|coaches?\s+show|coach\s+.*\s+talks|full\s+game|full\s+replay|live\s+stream)\b",
     re.IGNORECASE,
 )
+
+
+def is_excluded_title(title: str) -> str | None:
+    """Return exclusion reason if `title` is women's hockey, another sport, or non-highlight media."""
+    if _EXCLUDE_WOMEN_RE.search(title):
+        return "women_hockey"
+    if _EXCLUDE_OTHER_SPORT_RE.search(title):
+        return "other_sport"
+    if _EXCLUDE_NON_HIGHLIGHT_RE.search(title):
+        return "non_highlight"
+    return None
 
 # Positive signal patterns
 _HIGHLIGHT_SIGNAL_RE = re.compile(
@@ -591,10 +741,10 @@ def extract_dates_from_text(text: str) -> list[dt.date]:
     for m in re.finditer(r"\b((?:19|20)\d{2})-(\d{1,2})-(\d{1,2})\b", text):
         _add(_safe_date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
 
-    # 2. Month name: "Nov. 21, 2025", "February 25th, 2023", "Oct  4, 2025"
+    # 2. Month name: "Nov. 21, 2025", "Jan.11, 2022", "February 25th, 2023", "Oct  4, 2025"
     month_pat = "|".join(sorted(MONTH_MAP.keys(), key=len, reverse=True))
     for m in re.finditer(
-        rf"\b({month_pat})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?:\s*,?\s*|\s+)((?:19|20)\d{{2}})\b",
+        rf"\b({month_pat})(?:\.\s*|\s+)(\d{{1,2}})(?:st|nd|rd|th)?(?:\s*,?\s*|\s+)((?:19|20)\d{{2}})\b",
         text,
         flags=re.IGNORECASE,
     ):
@@ -659,12 +809,9 @@ def is_eligible_highlight_video(video: VideoItem) -> tuple[bool, str]:
     desc = video.description or ""
 
     # 1. Hard negative filters on title (always enforced)
-    if _EXCLUDE_WOMEN_RE.search(title):
-        return False, "women_hockey"
-    if _EXCLUDE_OTHER_SPORT_RE.search(title):
-        return False, "other_sport"
-    if _EXCLUDE_NON_HIGHLIGHT_RE.search(title):
-        return False, "non_highlight"
+    excl = is_excluded_title(title)
+    if excl:
+        return False, excl
 
     # Reject very short teaser clips (< 25s) or full game broadcasts (> 45 min) when duration is known
     if video.duration_seconds is not None:
@@ -957,11 +1104,15 @@ def build_manifest(
     games_by_date_str = {g.date: g for g in games}
     merged: dict[str, dict[str, Any]] = {}
 
-    # 1. Start with existing manifest entries (preserves prior backfills on incremental runs)
+    # 1. Start with existing manifest entries (preserves prior backfills on incremental runs,
+    #    while pruning any non-curated entries that violate updated negative title filters)
     if existing_manifest and isinstance(existing_manifest.get("games"), dict):
         for date_str, rec in existing_manifest["games"].items():
-            if isinstance(rec, dict) and rec.get("video_id"):
-                merged[date_str] = dict(rec)
+            if not (isinstance(rec, dict) and rec.get("video_id")):
+                continue
+            if not rec.get("curated") and is_excluded_title(str(rec.get("video_title") or "")):
+                continue
+            merged[date_str] = dict(rec)
 
     # 2. Ensure curated Beanpot seeds are always present
     for date_str, seed in CURATED_BEANPOT_SEEDS.items():
