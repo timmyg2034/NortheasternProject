@@ -7188,7 +7188,20 @@ export default function App() {
                                         ))}
                                   </td>
                                   <td>
-                                    {[gl.strength, gl.is_gwg ? "GWG" : ""].filter(Boolean).join(" • ") || "EV"}
+                                    <div style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                                      <span>{[gl.strength, gl.is_gwg ? "GWG" : ""].filter(Boolean).join(" • ") || "EV"}</span>
+                                      {safeExternalUrl(gl.clip_url) && (
+                                        <a
+                                          href={safeExternalUrl(gl.clip_url)}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          title={gl.clip_text || (gl.clip_handle ? `Watch clip from @${gl.clip_handle} on X` : "Watch clip on X")}
+                                          style={{ fontSize: 12, fontWeight: 600 }}
+                                        >
+                                          ▶ Clip ↗
+                                        </a>
+                                      )}
+                                    </div>
                                   </td>
                                 </tr>
                               );

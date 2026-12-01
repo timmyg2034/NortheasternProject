@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "generated_at": null,
+  "last_run_mode": null,
+  "stats": {
+    "games_with_x_clips": 0,
+    "total_x_game_clips": 0,
+    "matched_goal_clips": 0
+  },
+  "games": {},
+  "goals": {}
+}

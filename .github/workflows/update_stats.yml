@@ -8,10 +8,24 @@ on:
   workflow_dispatch: # Allows manual one-click trigger from GitHub Actions tab
     inputs:
       backfill_highlights:
-        description: 'Run full historical YouTube highlights backfill (uses ~300-400 API units)'
+        description: 'Run full historical YouTube highlights backfill (uses ~600 API units)'
         required: false
         type: boolean
         default: false
+      x_clips_mode:
+        description: 'X/Twitter clips sync via Bright Data (profile = recent posts, discover = game-window backfill, skip = off)'
+        required: false
+        type: choice
+        default: 'profile'
+        options:
+          - profile
+          - discover
+          - skip
+      x_clips_season:
+        description: '(Optional) Season filter for X discover backfill, e.g. 2025-26'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -60,12 +74,38 @@ jobs:
             python scripts/fetch_youtube_highlights.py --mode auto --since-days 21
           fi
 
+      - name: Refresh X/Twitter highlight clips via Bright Data
+        continue-on-error: true
+        env:
+          BRIGHTDATA_API_KEY: ${{ secrets.BRIGHTDATA_API_KEY }}
+          X_CLIPS_MODE: ${{ inputs.x_clips_mode }}
+          X_CLIPS_SEASON: ${{ inputs.x_clips_season }}
+        run: |
+          if [ -z "$BRIGHTDATA_API_KEY" ]; then
+            echo "BRIGHTDATA_API_KEY not set; skipping X clips sync."
+            exit 0
+          fi
+          MODE="${X_CLIPS_MODE:-profile}"
+          if [ "$MODE" = "skip" ]; then
+            echo "X clips sync skipped by input."
+            exit 0
+          fi
+          if [ "$MODE" = "discover" ]; then
+            if [ -n "$X_CLIPS_SEASON" ]; then
+              python scripts/fetch_x_clips.py --mode discover --season "$X_CLIPS_SEASON"
+            else
+              python scripts/fetch_x_clips.py --mode discover
+            fi
+          else
+            python scripts/fetch_x_clips.py --mode profile
+          fi
+
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           
-          # Stage all 8 CSV datasets + YouTube highlights manifest
+          # Stage all 8 CSV datasets + highlight/clip manifests
           git add northeastern_hockey_stats_mcp.csv \
                   northeastern_goalie_stats.csv \
                   northeastern_goal_events.csv \
@@ -74,7 +114,8 @@ jobs:
                   northeastern_shootout_events.csv \
                   northeastern_rosters.csv \
                   northeastern_season_stats.csv \
-                  backend/game_highlights.json
+                  backend/game_highlights.json \
+                  backend/moment_clips.json
           
           if ! git diff --cached --quiet; then
             TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")

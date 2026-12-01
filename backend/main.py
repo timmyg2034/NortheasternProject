@@ -1876,9 +1876,13 @@ def get_boxscore(
 
     gl_df = _match_game(ds.goalies)
 
+    goals_records = _records(goals_df) if not goals_df.empty else []
+    goals_records, x_clips = _attach_moment_clips_to_boxscore(target_date, goals_records)
+
     return {
         "game": game_rec,
-        "goals": _records(goals_df) if not goals_df.empty else [],
+        "goals": goals_records,
+        "x_clips": x_clips,
         "penalties": _records(pen_df) if not pen_df.empty else [],
         "shootouts": _records(so_df) if not so_df.empty else [],
         "skaters": _records(sk_df) if not sk_df.empty else [],
@@ -3578,6 +3582,71 @@ def _attach_game_highlight(rec: dict[str, Any], date_str: str | None = None) -> 
     if vid:
         rec.update(vid)
     return rec
+
+
+_MOMENT_CLIPS_PATH = Path(__file__).resolve().parent / "moment_clips.json"
+_MOMENT_CLIPS_CACHE: dict[str, Any] = {"mtime": None, "data": None}
+_MOMENT_CLIPS_LOCK = threading.Lock()
+
+
+def _get_moment_clips_data() -> dict[str, Any]:
+    """Return mtime-cached X/Twitter moment clips manifest ({games: ..., goals: ...})."""
+    try:
+        mtime = _MOMENT_CLIPS_PATH.stat().st_mtime if _MOMENT_CLIPS_PATH.is_file() else None
+    except OSError:
+        mtime = None
+
+    with _MOMENT_CLIPS_LOCK:
+        if _MOMENT_CLIPS_CACHE["data"] is not None and _MOMENT_CLIPS_CACHE["mtime"] == mtime:
+            return _MOMENT_CLIPS_CACHE["data"]
+
+        data: dict[str, Any] = {"games": {}, "goals": {}}
+        if mtime is not None:
+            try:
+                raw = json.loads(_MOMENT_CLIPS_PATH.read_text(encoding="utf-8"))
+                if isinstance(raw, dict):
+                    if isinstance(raw.get("games"), dict):
+                        data["games"] = raw["games"]
+                    if isinstance(raw.get("goals"), dict):
+                        data["goals"] = raw["goals"]
+            except Exception:
+                pass
+
+        _MOMENT_CLIPS_CACHE["mtime"] = mtime
+        _MOMENT_CLIPS_CACHE["data"] = data
+        return data
+
+
+def _attach_moment_clips_to_boxscore(
+    date_str: str,
+    goals_records: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Attach matched X/Twitter clip URLs onto boxscore goal rows and return game-level clips."""
+    clips_data = _get_moment_clips_data()
+    goals_map = clips_data.get("goals") or {}
+    games_map = clips_data.get("games") or {}
+
+    for gl in goals_records:
+        g_key = f"{date_str}|{str(gl.get('period', '')).strip()}|{str(gl.get('time', '')).strip()}|{str(gl.get('scorer', '')).strip()}"
+        clip = goals_map.get(g_key)
+        if isinstance(clip, dict) and clip.get("clip_url"):
+            gl["clip_url"] = str(clip["clip_url"])
+            gl["clip_handle"] = str(clip.get("handle") or "")
+            gl["clip_text"] = str(clip.get("text") or "")
+
+    raw_game_clips = games_map.get(date_str)
+    game_clips: list[dict[str, Any]] = []
+    if isinstance(raw_game_clips, list):
+        for c in raw_game_clips[:8]:
+            if isinstance(c, dict) and c.get("clip_url"):
+                game_clips.append({
+                    "clip_url": str(c["clip_url"]),
+                    "handle": str(c.get("handle") or ""),
+                    "text": str(c.get("text") or ""),
+                    "clip_type": str(c.get("clip_type") or "highlights"),
+                })
+
+    return goals_records, game_clips
 
 
 def _load_beanpot_history_json() -> list[dict[str, Any]]:
