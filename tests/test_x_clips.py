@@ -112,6 +112,44 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         self.assertEqual(game_clips, {})
         self.assertEqual(goal_clips, {})
 
+    def test_extracts_x_status_urls_from_serp_and_prunes_announcements(self) -> None:
+        serp_payload = {
+            "organic": [
+                {"link": "https://x.com/GoNUmhockey/status/1999999999999999991?s=20"},
+                {"link": "https://twitter.com/hockey_east/status/1999999999999999992"},
+                {"link": "https://x.com/randomuser/status/1999999999999999993"},
+            ]
+        }
+        urls = fxc.extract_x_status_urls_from_serp(serp_payload, allowed_handles={"gonumhockey", "hockey_east"})
+        self.assertEqual(
+            urls,
+            [
+                "https://x.com/GoNUmhockey/status/1999999999999999991",
+                "https://x.com/hockey_east/status/1999999999999999992",
+            ],
+        )
+
+        existing = {
+            "games": {
+                "2022-01-22": [
+                    {
+                        "post_id": "1485297005626806272",
+                        "text": "🚨YOU ARE BACK🚨 Northeastern Athletics To Welcome Back Spectators",
+                    }
+                ],
+                "2018-02-12": [
+                    {
+                        "post_id": "963248637928239104",
+                        "text": "BEANPOT HAT TRICK!!!!!! ADAM GAUDETTE!!!!!!!!!!",
+                    }
+                ],
+            },
+            "goals": {},
+        }
+        merged = fxc.merge_moment_clips(existing, {}, {}, mode="serp")
+        self.assertNotIn("2022-01-22", merged["games"])
+        self.assertIn("2018-02-12", merged["games"])
+
 
 if __name__ == "__main__":
     unittest.main()
