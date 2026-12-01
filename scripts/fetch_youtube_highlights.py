@@ -1172,10 +1172,21 @@ def build_manifest(
     games_since_2013 = [g for g in games if g.date >= "2013-01-01"]
     matched_since_2013 = sum(1 for g in games_since_2013 if g.date in sorted_games)
 
+    unchanged = (
+        isinstance(existing_manifest, dict)
+        and existing_manifest.get("games") == sorted_games
+        and bool(existing_manifest.get("generated_at"))
+    )
+    gen_at = (
+        existing_manifest["generated_at"]
+        if unchanged
+        else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    )
+
     return {
         "schema_version": 1,
-        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "last_run_mode": mode,
+        "generated_at": gen_at,
+        "last_run_mode": existing_manifest.get("last_run_mode", mode) if unchanged else mode,
         "stats": {
             "total_indexed_games": len(sorted_games),
             "curated_games": sum(1 for v in sorted_games.values() if v.get("curated")),

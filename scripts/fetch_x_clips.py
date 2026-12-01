@@ -564,10 +564,22 @@ def merge_moment_clips(
     sorted_games = dict(sorted(merged_games.items(), key=lambda kv: kv[0], reverse=True))
     sorted_goals = dict(sorted(merged_goals.items(), key=lambda kv: kv[0], reverse=True))
 
+    unchanged = (
+        isinstance(existing, dict)
+        and existing.get("games") == sorted_games
+        and existing.get("goals") == sorted_goals
+        and bool(existing.get("generated_at"))
+    )
+    gen_at = (
+        existing["generated_at"]
+        if unchanged
+        else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    )
+
     return {
         "schema_version": 1,
-        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "last_run_mode": mode,
+        "generated_at": gen_at,
+        "last_run_mode": existing.get("last_run_mode", mode) if unchanged else mode,
         "stats": {
             "games_with_x_clips": len(sorted_games),
             "total_x_game_clips": sum(len(v) for v in sorted_games.values()),
