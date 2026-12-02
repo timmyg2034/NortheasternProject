@@ -10,6 +10,7 @@ const API_BASE = import.meta.env.VITE_API_BASE || "";
 
 const STARTER_QUESTIONS = [
   "Who leads Northeastern in points this season?",
+  "Show me video clips of Northeastern overtime winners",
   "What is our record against Boston University since 2015?",
   "Who were the captains in 2025-26?",
   "Who scored the most recent winning shootout goal?",
@@ -262,17 +263,73 @@ function parseMinutesToFloat(val) {
   return Number(text) || 0;
 }
 
-const MARKDOWN_COMPONENTS = {
-  a: ({ href, children, ...props }) => {
-    const safe = safeExternalUrl(href);
-    if (!safe) return <span>{children}</span>;
-    return (
-      <a href={safe} target="_blank" rel="noopener noreferrer" {...props}>
-        {children}
-      </a>
-    );
-  },
-};
+function parseEmbeddableVideoUrl(url) {
+  const safe = safeExternalUrl(url);
+  if (!safe) return null;
+  try {
+    const parsed = new URL(safe);
+    const host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+    if (host === "x.com" || host === "twitter.com") {
+      const m = parsed.pathname.match(/^\/([A-Za-z0-9_]+)\/status\/(\d+)/i);
+      if (m) {
+        return {
+          source: "x",
+          handle: m[1],
+          post_id: m[2],
+          video_url: safe,
+        };
+      }
+    }
+    if (host === "youtube.com" || host === "m.youtube.com") {
+      const vid = parsed.searchParams.get("v");
+      if (vid && /^[A-Za-z0-9_-]{6,20}$/.test(vid)) {
+        return { source: "youtube", video_id: vid, video_url: safe };
+      }
+    }
+    if (host === "youtu.be") {
+      const vid = parsed.pathname.replace(/^\/+/, "").split("/")[0];
+      if (vid && /^[A-Za-z0-9_-]{6,20}$/.test(vid)) {
+        return { source: "youtube", video_id: vid, video_url: safe };
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function buildMarkdownComponents(onOpenVideo) {
+  return {
+    a: ({ href, children, ...props }) => {
+      const safe = safeExternalUrl(href);
+      if (!safe) return <span>{children}</span>;
+      const vid = onOpenVideo ? parseEmbeddableVideoUrl(safe) : null;
+      if (vid) {
+        const label =
+          typeof children === "string"
+            ? children
+            : Array.isArray(children)
+            ? children.filter((c) => typeof c === "string").join("")
+            : "";
+        return (
+          <button
+            type="button"
+            className="link-btn"
+            style={{ fontWeight: 600, display: "inline" }}
+            onClick={() => onOpenVideo(vid, label)}
+          >
+            {children}
+          </button>
+        );
+      }
+      return (
+        <a href={safe} target="_blank" rel="noopener noreferrer" {...props}>
+          {children}
+        </a>
+      );
+    },
+  };
+}
 
 function BeanpotIcon() {
   return (
@@ -712,8 +769,40 @@ export default function App() {
   const [playerError, setPlayerError] = useState("");
   const [playerScope, setPlayerScope] = useState("all");
   const [playerLogSeason, setPlayerLogSeason] = useState("all");
+  const [playerClipSeason, setPlayerClipSeason] = useState("all");
+  const [playerClipsExpanded, setPlayerClipsExpanded] = useState(false);
   const [playerOpponent, setPlayerOpponent] = useState("all");
   const [playerChartMode, setPlayerChartMode] = useState("cumulative"); // "cumulative" | "rolling"
+
+  const markdownComponents = useMemo(
+    () =>
+      buildMarkdownComponents((vid, label) => {
+        if (vid.source === "x") {
+          setBeanpotClipModal({
+            source: "x",
+            type: "Video Clip",
+            date: "",
+            headline: (label || "Northeastern Video Clip").replace(/^▶\s*/i, ""),
+            post_id: vid.post_id,
+            video_url: vid.video_url,
+            video_channel: vid.handle ? `@${vid.handle}` : "",
+            clip_handle: vid.handle || "",
+            clip_text: "",
+          });
+        } else if (vid.source === "youtube") {
+          setBeanpotClipModal({
+            source: "youtube",
+            type: "Game Highlights",
+            date: "",
+            headline: (label || "Northeastern Game Highlights").replace(/^▶\s*/i, ""),
+            video_id: vid.video_id,
+            video_url: vid.video_url,
+            video_embeddable: true,
+          });
+        }
+      }),
+    []
+  );
   const [shareCopied, setShareCopied] = useState(false);
   const [allGamesList, setAllGamesList] = useState([]);
   const [rivalryPage, setRivalryPage] = useState(1);
@@ -1382,6 +1471,8 @@ export default function App() {
           new Set((data.game_logs || []).map((g) => g.season).filter(Boolean))
         ).sort((a, b) => b.localeCompare(a));
         setPlayerLogSeason(logSeasons[0] || "all");
+        setPlayerClipSeason("all");
+        setPlayerClipsExpanded(false);
         setPlayerOpponent("all");
       })
       .catch((err) => {
@@ -2513,6 +2604,160 @@ export default function App() {
                   </div>
                 )}
 
+                {playerData.clips?.length > 0 && (() => {
+                  const clipSeasons = Array.from(
+                    new Set(playerData.clips.map((c) => c.season).filter(Boolean))
+                  ).sort((a, b) => b.localeCompare(a));
+                  const filteredClips =
+                    playerClipSeason === "all"
+                      ? playerData.clips
+                      : playerData.clips.filter((c) => c.season === playerClipSeason);
+                  const visibleClips = playerClipsExpanded ? filteredClips : filteredClips.slice(0, 10);
+                  const displayName = playerData.bio?.player_name || selectedPlayer;
+
+                  return (
+                    <div className="card">
+                      <div className="card-header" style={{ flexWrap: "wrap", gap: 10 }}>
+                        <div>
+                          <h2>Video Clips ({filteredClips.length})</h2>
+                          <span className="muted">
+                            {playerData.is_goalie ? "Indexed save & highlight clips from X" : "Indexed goal clips from X"}
+                          </span>
+                        </div>
+                        {clipSeasons.length > 1 && (
+                          <select
+                            aria-label="Filter player clips by season"
+                            className="select-input"
+                            value={playerClipSeason}
+                            onChange={(e) => {
+                              setPlayerClipSeason(e.target.value);
+                              setPlayerClipsExpanded(false);
+                            }}
+                          >
+                            <option value="all">All Seasons ({playerData.clips.length})</option>
+                            {clipSeasons.map((s) => (
+                              <option key={s} value={s}>
+                                {s} ({playerData.clips.filter((c) => c.season === s).length})
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                      </div>
+                      <div className="table-wrap">
+                        <table className="data-table">
+                          <thead>
+                            <tr>
+                              <th>Date</th>
+                              <th>Opponent</th>
+                              <th>Moment</th>
+                              <th>Clip</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {visibleClips.map((c, idx) => {
+                              const isSave = c.clip_type === "save";
+                              const momentLabel = isSave
+                                ? `Save${c.period ? ` • ${c.period}` : ""}`
+                                : [c.period, c.time].filter(Boolean).join(" • ") || "Goal";
+                              const tags = isSave
+                                ? []
+                                : [c.strength && c.strength !== "EV" ? c.strength : "", c.is_gwg ? "GWG" : ""].filter(Boolean);
+                              const cleanPreview = String(c.text || "")
+                                .replace(/https?:\/\/\S+/g, "")
+                                .replace(/\s+/g, " ")
+                                .trim();
+                              const shortPreview =
+                                cleanPreview.length > 88 ? `${cleanPreview.slice(0, 85)}…` : cleanPreview;
+
+                              return (
+                                <tr key={c.post_id || `pclip-${idx}`}>
+                                  <td style={{ whiteSpace: "nowrap" }}>
+                                    <button
+                                      type="button"
+                                      className="link-btn"
+                                      onClick={() => openBoxScore(c.date, c.opponent)}
+                                    >
+                                      {c.date}
+                                    </button>
+                                  </td>
+                                  <td>
+                                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                                      <OpponentLogo name={c.opponent} />
+                                      <span>{c.opponent}</span>
+                                      {c.outcome && c.nu_goals !== "" && c.opp_goals !== "" && (
+                                        <span className="muted" style={{ fontSize: 12 }}>
+                                          ({c.outcome} {c.nu_goals}-{c.opp_goals})
+                                        </span>
+                                      )}
+                                    </span>
+                                  </td>
+                                  <td style={{ whiteSpace: "nowrap" }}>
+                                    <span>{momentLabel}</span>
+                                    {tags.length > 0 && (
+                                      <span
+                                        style={{
+                                          marginLeft: 6,
+                                          fontSize: 11,
+                                          fontWeight: 700,
+                                          color: "var(--nu-red)",
+                                        }}
+                                      >
+                                        {tags.join(" • ")}
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td>
+                                    <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                                      <button
+                                        type="button"
+                                        className="link-btn"
+                                        style={{ fontWeight: 700, whiteSpace: "nowrap" }}
+                                        onClick={() =>
+                                          setBeanpotClipModal({
+                                            source: "x",
+                                            type: isSave ? "Save Clip" : "Goal Clip",
+                                            date: c.date,
+                                            headline: `${displayName} (${momentLabel}) vs. ${c.opponent}`,
+                                            post_id: c.post_id || "",
+                                            video_url: c.clip_url,
+                                            video_channel: c.handle ? `@${c.handle}` : "",
+                                            clip_handle: c.handle || "",
+                                            clip_text: c.text || "",
+                                          })
+                                        }
+                                      >
+                                        ▶ Watch
+                                      </button>
+                                      {shortPreview && (
+                                        <span className="muted" style={{ fontSize: 12 }}>
+                                          {shortPreview}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                      {filteredClips.length > 10 && (
+                        <div style={{ padding: "10px 16px 14px", textAlign: "center" }}>
+                          <button
+                            type="button"
+                            className="btn-ghost"
+                            onClick={() => setPlayerClipsExpanded((v) => !v)}
+                          >
+                            {playerClipsExpanded
+                              ? "Show fewer clips"
+                              : `Show all ${filteredClips.length} clips`}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
+
                 {playerData.game_logs?.length > 0 && (() => {
                   const logSeasons = Array.from(
                     new Set(playerData.game_logs.map((g) => g.season).filter(Boolean))
@@ -3159,7 +3404,7 @@ export default function App() {
                   <div key={idx} className={`msg-row ${m.role}`}>
                     <div className={`msg ${m.role}`}>
                       {m.role === "assistant" ? (
-                        <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>
+                        <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
                           {m.content}
                         </ReactMarkdown>
                       ) : (
@@ -6973,7 +7218,8 @@ export default function App() {
             <div className="modal-header">
               <div style={{ minWidth: 0 }}>
                 <h2 id="beanpot-clip-modal-title" style={{ margin: 0, fontSize: 18 }}>
-                  {beanpotClipModal.type} &bull; {beanpotClipModal.date}
+                  {beanpotClipModal.type}
+                  {beanpotClipModal.date ? ` • ${beanpotClipModal.date}` : ""}
                 </h2>
                 <p className="muted" style={{ margin: "4px 0 0", fontSize: 13 }}>
                   {beanpotClipModal.headline}
@@ -7595,7 +7841,7 @@ export default function App() {
                   <div key={idx} className={`msg-row ${m.role}`}>
                     <div className={`msg ${m.role}`}>
                       {m.role === "assistant" ? (
-                        <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>
+                        <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
                           {m.content}
                         </ReactMarkdown>
                       ) : (

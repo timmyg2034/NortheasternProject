@@ -444,6 +444,12 @@ def _compute_dataset_version(data_dir: Path) -> str:
     for csv_path in sorted(data_dir.glob("northeastern_*.csv")):
         stat = csv_path.stat()
         h.update(f"{csv_path.name}:{stat.st_size}:{stat.st_mtime_ns}|".encode("utf-8"))
+    backend_dir = Path(__file__).resolve().parent
+    for clip_file in ("moment_clips.json", "game_highlights.json"):
+        p = backend_dir / clip_file
+        if p.is_file():
+            stat = p.stat()
+            h.update(f"{p.name}:{stat.st_size}:{stat.st_mtime_ns}|".encode("utf-8"))
     return h.hexdigest()[:16]
 
 
@@ -1779,10 +1785,14 @@ def get_player(name: str = Query(..., min_length=2, max_length=100)) -> dict[str
             key=lambda x: (-x["total_connections"], -x["assisted_for_them"], x["player_name"]),
         )[:12]
 
+    goalie_dates: set[str] = set()
     if is_goalie and not gl_logs.empty:
         game_logs = _records(gl_logs.sort_values("date", ascending=False))
+        goalie_dates = {str(d).strip() for d in gl_logs["date"].dropna().tolist()}
     else:
         game_logs = _records(sk_logs.sort_values("date", ascending=False))
+
+    player_clips = _get_player_clips(canonical_name, is_goalie, ds, goalie_dates)
 
     return {
         "bio": bio,
@@ -1793,6 +1803,7 @@ def get_player(name: str = Query(..., min_length=2, max_length=100)) -> dict[str
         "chemistry": chemistry,
         "seasons": season_rows,
         "game_logs": game_logs,
+        "clips": player_clips,
     }
 
 
@@ -3651,6 +3662,147 @@ def _attach_moment_clips_to_boxscore(
                 })
 
     return goals_records, game_clips
+
+
+_PLAYER_GOALIE_NICKS: dict[str, tuple[str, ...]] = {
+    "devon levi": ("dev", "levi"),
+    "cam whitehead": ("whitey", "whitehead"),
+    "lawton zacher": ("lz", "zacher"),
+    "connor murphy": ("murph", "murphy"),
+    "tj semptimphelter": ("semp", "semptimphelter"),
+    "craig pantano": ("pantano",),
+    "cayden primeau": ("primeau",),
+}
+
+
+def _get_player_clips(
+    canonical_name: str,
+    is_goalie: bool,
+    ds: HockeyDatasets,
+    goalie_dates: set[str],
+) -> list[dict[str, Any]]:
+    """Return reverse-chronological list of X video clips for a player (goals for skaters, saves/goals for goalies)."""
+    clips_data = _get_moment_clips_data()
+    goals_map = clips_data.get("goals") or {}
+    games_map = clips_data.get("games") or {}
+    target_low = canonical_name.strip().lower()
+
+    game_lookup: dict[str, dict[str, str]] = {}
+    if not ds.games.empty:
+        for _, gr in ds.games.iterrows():
+            d_str = str(gr.get("date") or "").strip()
+            if d_str and d_str not in game_lookup:
+                game_lookup[d_str] = {
+                    "season": str(gr.get("season") or ""),
+                    "opponent": str(gr.get("opponent") or ""),
+                    "outcome": str(gr.get("outcome") or ""),
+                    "nu_goals": str(gr.get("nu_goals") if pd.notna(gr.get("nu_goals")) else ""),
+                    "opp_goals": str(gr.get("opp_goals") if pd.notna(gr.get("opp_goals")) else ""),
+                }
+
+    goal_ev_lookup: dict[str, dict[str, Any]] = {}
+    if not ds.goals.empty:
+        nu_g = ds.goals[
+            (ds.goals["team"] == "Northeastern")
+            & (ds.goals["scorer"].astype(str).str.strip().str.lower() == target_low)
+        ]
+        for _, gr in nu_g.iterrows():
+            gk = f"{str(gr.get('date') or '').strip()}|{str(gr.get('period') or '').strip()}|{str(gr.get('time') or '').strip()}|{str(gr.get('scorer') or '').strip()}"
+            goal_ev_lookup[gk] = {
+                "strength": str(gr.get("strength") or "EV"),
+                "is_gwg": bool(int(gr.get("is_gwg") or 0)),
+                "season": str(gr.get("season") or ""),
+                "opponent": str(gr.get("opponent") or ""),
+            }
+
+    results: list[dict[str, Any]] = []
+    seen_post_ids: set[str] = set()
+
+    for gk, c in goals_map.items():
+        if not isinstance(c, dict) or not c.get("clip_url"):
+            continue
+        parts = str(gk).split("|")
+        if len(parts) < 4:
+            continue
+        d_str, per, tm, scorer = parts[0], parts[1], parts[2], parts[3]
+        if scorer.strip().lower() != target_low:
+            continue
+        pid = str(c.get("post_id") or "")
+        if pid:
+            seen_post_ids.add(pid)
+        gm = game_lookup.get(d_str, {})
+        ev = goal_ev_lookup.get(gk, {})
+        results.append({
+            "date": d_str,
+            "season": ev.get("season") or gm.get("season") or "",
+            "opponent": ev.get("opponent") or gm.get("opponent") or "",
+            "outcome": gm.get("outcome") or "",
+            "nu_goals": gm.get("nu_goals") or "",
+            "opp_goals": gm.get("opp_goals") or "",
+            "clip_type": "goal",
+            "period": per,
+            "time": tm,
+            "strength": ev.get("strength") or "EV",
+            "is_gwg": bool(ev.get("is_gwg", False)),
+            "post_id": pid,
+            "clip_url": str(c["clip_url"]),
+            "handle": str(c.get("handle") or ""),
+            "text": str(c.get("text") or ""),
+        })
+
+    if is_goalie and goalie_dates:
+        parts = [p for p in re.split(r"[\s\-]+", target_low) if p]
+        last = parts[-1] if parts else ""
+        nicks = _PLAYER_GOALIE_NICKS.get(target_low, ())
+        goalies_per_date: dict[str, int] = {}
+        if not ds.goalies.empty:
+            for d_val, grp in ds.goalies.groupby("date"):
+                goalies_per_date[str(d_val).strip()] = int(grp["goalie_name"].nunique())
+
+        for d_str in goalie_dates:
+            clist = games_map.get(d_str)
+            if not isinstance(clist, list):
+                continue
+            gm = game_lookup.get(d_str, {})
+            sole_goalie = goalies_per_date.get(d_str, 0) == 1
+            for c in clist:
+                if not isinstance(c, dict) or not c.get("clip_url"):
+                    continue
+                if str(c.get("clip_type") or "") != "save":
+                    continue
+                pid = str(c.get("post_id") or "")
+                if pid and pid in seen_post_ids:
+                    continue
+                txt = str(c.get("text") or "")
+                txt_low = txt.lower()
+                matched_name = (
+                    (last and len(last) >= 4 and bool(re.search(rf"\b{re.escape(last)}(?:['’]?s)?\b", txt_low)))
+                    or any(bool(re.search(rf"\b{re.escape(nk)}(?:['’]?s)?\b", txt_low)) for nk in nicks)
+                )
+                if not (matched_name or sole_goalie):
+                    continue
+                if pid:
+                    seen_post_ids.add(pid)
+                results.append({
+                    "date": d_str,
+                    "season": gm.get("season") or "",
+                    "opponent": gm.get("opponent") or "",
+                    "outcome": gm.get("outcome") or "",
+                    "nu_goals": gm.get("nu_goals") or "",
+                    "opp_goals": gm.get("opp_goals") or "",
+                    "clip_type": "save",
+                    "period": str(c.get("matched_period") or ""),
+                    "time": "",
+                    "strength": "",
+                    "is_gwg": False,
+                    "post_id": pid,
+                    "clip_url": str(c["clip_url"]),
+                    "handle": str(c.get("handle") or ""),
+                    "text": txt,
+                })
+
+    results.sort(key=lambda r: (r["date"], r["period"], r["time"]), reverse=True)
+    return results
 
 
 def _load_beanpot_history_json() -> list[dict[str, Any]]:
