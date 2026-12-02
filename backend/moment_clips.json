@@ -1,13 +1,149 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T23:46:37Z",
-  "last_run_mode": "profile",
+  "generated_at": "2026-12-02T00:25:31Z",
+  "last_run_mode": "twitterapi",
   "stats": {
-    "games_with_x_clips": 2,
-    "total_x_game_clips": 2,
-    "matched_goal_clips": 1
+    "games_with_x_clips": 10,
+    "total_x_game_clips": 11,
+    "matched_goal_clips": 5
   },
   "games": {
+    "2026-11-24": [
+      {
+        "post_id": "2125744619623449049",
+        "clip_url": "https://x.com/GoNUmhockey/status/2125744619623449049",
+        "handle": "GoNUmhockey",
+        "text": "No ice cream sandwich assistant here, but we’ve certainly got a power play assistant.\n\nAmine Hajibi has five PPG, tied for most in the nation. https://t.co/Wawwjub3CX",
+        "date_posted": "Thu Nov 26 00:13:06 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2125744585632518144/img/m2PLQivm1Vo0l-LI.jpg",
+        "likes": 36,
+        "views": 2814,
+        "priority": 100,
+        "matched_scorer": "Amine Hajibi",
+        "matched_period": "2nd",
+        "matched_time": "04:15"
+      }
+    ],
+    "2026-11-19": [
+      {
+        "post_id": "2123580511436042243",
+        "clip_url": "https://x.com/GoNUmhockey/status/2123580511436042243",
+        "handle": "GoNUmhockey",
+        "text": "2nd | Dawson Sharkey FIN-ishes this one off! \n\nOh, and it's his fourth straight game with a goal. https://t.co/WjAjXjwEo0",
+        "date_posted": "Fri Nov 20 00:53:42 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123580311690747904/img/QdYB4VEArKFsYR7w.jpg",
+        "likes": 4,
+        "views": 1169,
+        "priority": 100,
+        "matched_scorer": "Dawson Sharkey",
+        "matched_period": "2nd",
+        "matched_time": "02:06"
+      }
+    ],
+    "2026-11-14": [
+      {
+        "post_id": "2121705140428156963",
+        "clip_url": "https://x.com/GoNUmhockey/status/2121705140428156963",
+        "handle": "GoNUmhockey",
+        "text": "1st | This Chewy 🚀 capped a three-goal first for the Dawgs!\n\n💻 https://t.co/qLrHw0GTQX (@ESPNPlus)\n📊 https://t.co/GjxXrhjrHp https://t.co/ZCUrq887B7",
+        "date_posted": "Sat Nov 14 20:41:39 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2121704887192899584/img/xEx_m0OslXX7Rlmf.jpg",
+        "likes": 17,
+        "views": 1051,
+        "priority": 100
+      }
+    ],
+    "2026-11-13": [
+      {
+        "post_id": "2121399080194593063",
+        "clip_url": "https://x.com/GoNUmhockey/status/2121399080194593063",
+        "handle": "GoNUmhockey",
+        "text": "1st | He's a persistent Shark, that one. Dawson Sharkey's got his third goal in two games! \n\n💻 https://t.co/qLrHw0GTQX (@ESPNPlus)\n📊 https://t.co/GjxXrhjrHp https://t.co/0iw40ojdtR",
+        "date_posted": "Sat Nov 14 00:25:29 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2121398928331468800/img/g654HyW_FGRipKtZ.jpg",
+        "likes": 26,
+        "views": 3711,
+        "priority": 100,
+        "matched_scorer": "Dawson Sharkey",
+        "matched_period": "1st",
+        "matched_time": "11:15"
+      }
+    ],
+    "2026-11-07": [
+      {
+        "post_id": "2119246663051055141",
+        "clip_url": "https://x.com/GoNUmhockey/status/2119246663051055141",
+        "handle": "GoNUmhockey",
+        "text": "3rd | You can't contain the Shark.\n\nDawson Sharkey's second goal of the night! 🔽 https://t.co/uvxJyeV2I2",
+        "date_posted": "Sun Nov 08 01:52:32 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2119246256417431553/img/_U2H2nUSXYBWPNqW.jpg",
+        "likes": 28,
+        "views": 4795,
+        "priority": 100,
+        "matched_scorer": "Dawson Sharkey",
+        "matched_period": "3rd",
+        "matched_time": "02:41"
+      }
+    ],
+    "2026-10-31": [
+      {
+        "post_id": "2116695902434037883",
+        "clip_url": "https://x.com/GoNUmhockey/status/2116695902434037883",
+        "handle": "GoNUmhockey",
+        "text": "3rd | Chewy does not listen to rules like:\n\n- one piece of candy per kid\n- one goal per Northeastern Husky\n\n📺 @NESN\n💻 https://t.co/qLrHw0HrGv (@ESPNPlus) https://t.co/bmncXNS6ws",
+        "date_posted": "Sun Nov 01 00:56:44 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2116695705829965824/img/IcM5gfUItI3ad5RB.jpg",
+        "likes": 13,
+        "views": 2857,
+        "priority": 100
+      }
+    ],
+    "2026-10-17": [
+      {
+        "post_id": "2111605823072076005",
+        "clip_url": "https://x.com/GoNUmhockey/status/2111605823072076005",
+        "handle": "GoNUmhockey",
+        "text": "A thing on beauty on the PP gives Northeastern a two-goal lead!\n\n💻 https://t.co/LWawSKN8jb (@ESPNPlus) https://t.co/qj7PcF74ri",
+        "date_posted": "Sat Oct 17 23:50:34 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2111605665282023424/img/4Pmn-HVEftecVtnL.jpg",
+        "likes": 30,
+        "views": 1803,
+        "priority": 100
+      }
+    ],
+    "2026-10-10": [
+      {
+        "post_id": "2109047235422081294",
+        "clip_url": "https://x.com/GoNUmhockey/status/2109047235422081294",
+        "handle": "GoNUmhockey",
+        "text": "That first collegiate goal feeling &gt;&gt;&gt; https://t.co/dNy58b2maE",
+        "date_posted": "Sat Oct 10 22:23:39 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2109047101376114689/img/970mq_WGyyNtHiyu.jpg",
+        "likes": 17,
+        "views": 1001,
+        "priority": 100
+      },
+      {
+        "post_id": "2109065692041335140",
+        "clip_url": "https://x.com/GoNUmhockey/status/2109065692041335140",
+        "handle": "GoNUmhockey",
+        "text": "Can't stop what you can't see... https://t.co/UWijtHRFr6",
+        "date_posted": "Sat Oct 10 23:37:00 +0000 2026",
+        "clip_type": "save",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2109064737220665344/img/ErCRtCZBQ8HDsADT.jpg",
+        "likes": 6,
+        "views": 976,
+        "priority": 100
+      }
+    ],
     "2022-01-22": [
       {
         "post_id": "1485297005626806272",
@@ -41,6 +177,66 @@
     ]
   },
   "goals": {
+    "2026-11-24|2nd|04:15|Amine Hajibi": {
+      "post_id": "2125744619623449049",
+      "clip_url": "https://x.com/GoNUmhockey/status/2125744619623449049",
+      "handle": "GoNUmhockey",
+      "text": "No ice cream sandwich assistant here, but we’ve certainly got a power play assistant.\n\nAmine Hajibi has five PPG, tied for most in the nation. https://t.co/Wawwjub3CX",
+      "date_posted": "Thu Nov 26 00:13:06 +0000 2026",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2125744585632518144/img/m2PLQivm1Vo0l-LI.jpg",
+      "likes": 36,
+      "views": 2814,
+      "priority": 100,
+      "matched_scorer": "Amine Hajibi",
+      "matched_period": "2nd",
+      "matched_time": "04:15"
+    },
+    "2026-11-19|2nd|02:06|Dawson Sharkey": {
+      "post_id": "2123580511436042243",
+      "clip_url": "https://x.com/GoNUmhockey/status/2123580511436042243",
+      "handle": "GoNUmhockey",
+      "text": "2nd | Dawson Sharkey FIN-ishes this one off! \n\nOh, and it's his fourth straight game with a goal. https://t.co/WjAjXjwEo0",
+      "date_posted": "Fri Nov 20 00:53:42 +0000 2026",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123580311690747904/img/QdYB4VEArKFsYR7w.jpg",
+      "likes": 4,
+      "views": 1169,
+      "priority": 100,
+      "matched_scorer": "Dawson Sharkey",
+      "matched_period": "2nd",
+      "matched_time": "02:06"
+    },
+    "2026-11-13|1st|11:15|Dawson Sharkey": {
+      "post_id": "2121399080194593063",
+      "clip_url": "https://x.com/GoNUmhockey/status/2121399080194593063",
+      "handle": "GoNUmhockey",
+      "text": "1st | He's a persistent Shark, that one. Dawson Sharkey's got his third goal in two games! \n\n💻 https://t.co/qLrHw0GTQX (@ESPNPlus)\n📊 https://t.co/GjxXrhjrHp https://t.co/0iw40ojdtR",
+      "date_posted": "Sat Nov 14 00:25:29 +0000 2026",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2121398928331468800/img/g654HyW_FGRipKtZ.jpg",
+      "likes": 26,
+      "views": 3711,
+      "priority": 100,
+      "matched_scorer": "Dawson Sharkey",
+      "matched_period": "1st",
+      "matched_time": "11:15"
+    },
+    "2026-11-07|3rd|02:41|Dawson Sharkey": {
+      "post_id": "2119246663051055141",
+      "clip_url": "https://x.com/GoNUmhockey/status/2119246663051055141",
+      "handle": "GoNUmhockey",
+      "text": "3rd | You can't contain the Shark.\n\nDawson Sharkey's second goal of the night! 🔽 https://t.co/uvxJyeV2I2",
+      "date_posted": "Sun Nov 08 01:52:32 +0000 2026",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2119246256417431553/img/_U2H2nUSXYBWPNqW.jpg",
+      "likes": 28,
+      "views": 4795,
+      "priority": 100,
+      "matched_scorer": "Dawson Sharkey",
+      "matched_period": "3rd",
+      "matched_time": "02:41"
+    },
     "2018-02-12|3rd|19:29|Adam Gaudette": {
       "post_id": "963248637928239104",
       "clip_url": "https://x.com/607331192/status/963248637928239104",
