@@ -456,6 +456,26 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         self.assertEqual(goal_clips["2024-11-25|3rd|02:30|Dylan Compton"]["post_id"], "3")
         self.assertEqual(goal_clips["2024-11-25|3rd|10:15|Noah Jones"]["post_id"], "4")
 
+    def test_twitterapi_query_omits_native_video_filter_before_2020_10_01(self) -> None:
+        from unittest import mock
+
+        games_by_date = {
+            dt.date(2019, 11, 23): [{"date": "2019-11-23", "season": "2019-20", "opponent": "Maine"}],
+            dt.date(2021, 1, 15): [{"date": "2021-01-15", "season": "2020-21", "opponent": "UNH"}],
+        }
+        seen_urls: list[str] = []
+
+        def fake_get(url: str, api_key: str, timeout: int = 30) -> dict:
+            seen_urls.append(url)
+            return {"tweets": [], "has_next_page": False}
+
+        with mock.patch.object(fxc, "_twitterapi_get", side_effect=fake_get):
+            fxc.fetch_twitterapi_io("test-key", games_by_date, season="all", since_days=None)
+
+        self.assertEqual(len(seen_urls), 2)
+        self.assertIn("filter%3Anative_video", seen_urls[0])  # 2021-01 slice
+        self.assertNotIn("native_video", seen_urls[1])        # 2019-11 slice
+
 
 if __name__ == "__main__":
     unittest.main()
