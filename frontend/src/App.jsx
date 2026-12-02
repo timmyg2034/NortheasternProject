@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import LegalModal from "./LegalModals.jsx";
 import BugReportModal from "./BugReportModal.jsx";
+import XClipEmbed from "./XClipEmbed.jsx";
 import OPPONENT_LOGOS from "./opponentLogos.json";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "";
@@ -6960,7 +6961,11 @@ export default function App() {
         >
           <div
             className="modal-card"
-            style={{ maxWidth: 820, width: "94vw" }}
+            style={{
+              maxWidth: beanpotClipModal.source === "x" ? 620 : 820,
+              width: "94vw",
+              maxHeight: beanpotClipModal.source === "x" ? "90dvh" : undefined,
+            }}
             role="dialog"
             aria-modal="true"
             aria-labelledby="beanpot-clip-modal-title"
@@ -6984,7 +6989,14 @@ export default function App() {
                 ✕
               </button>
             </div>
-            {beanpotClipModal.video_id && beanpotClipModal.video_embeddable !== false ? (
+            {beanpotClipModal.source === "x" ? (
+              <XClipEmbed
+                postId={beanpotClipModal.post_id}
+                clipUrl={beanpotClipModal.video_url}
+                clipText={beanpotClipModal.clip_text}
+                handle={beanpotClipModal.clip_handle}
+              />
+            ) : beanpotClipModal.video_id && beanpotClipModal.video_embeddable !== false ? (
               <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: 10, background: "#000", marginTop: 12 }}>
                 <iframe
                   title={beanpotClipModal.headline}
@@ -7008,7 +7020,9 @@ export default function App() {
             )}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12, padding: "0 16px 14px", gap: 12, flexWrap: "wrap" }}>
               <span className="muted" style={{ fontSize: 12 }}>
-                If playback is unavailable in the embed, open directly on YouTube.
+                {beanpotClipModal.source === "x"
+                  ? "If playback is unavailable in the embed, open directly on X."
+                  : "If playback is unavailable in the embed, open directly on YouTube."}
               </span>
               {safeExternalUrl(beanpotClipModal.video_url) && (
                 <a
@@ -7018,7 +7032,7 @@ export default function App() {
                   className="btn-ghost"
                   style={{ textDecoration: "none" }}
                 >
-                  Watch on YouTube ↗
+                  {beanpotClipModal.source === "x" ? "Watch on X ↗" : "Watch on YouTube ↗"}
                 </a>
               )}
             </div>
@@ -7191,15 +7205,27 @@ export default function App() {
                                     <div style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                                       <span>{[gl.strength, gl.is_gwg ? "GWG" : ""].filter(Boolean).join(" • ") || "EV"}</span>
                                       {safeExternalUrl(gl.clip_url) && (
-                                        <a
-                                          href={safeExternalUrl(gl.clip_url)}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          title={gl.clip_text || (gl.clip_handle ? `Watch clip from @${gl.clip_handle} on X` : "Watch clip on X")}
+                                        <button
+                                          type="button"
+                                          className="link-btn"
+                                          title={gl.clip_text || (gl.clip_handle ? `Watch clip from @${gl.clip_handle}` : "Watch video clip")}
                                           style={{ fontSize: 12, fontWeight: 600 }}
+                                          onClick={() =>
+                                            setBeanpotClipModal({
+                                              source: "x",
+                                              type: "Goal Clip",
+                                              date: boxscoreData.game?.date || boxscoreModal.date,
+                                              headline: `${gl.scorer} (${gl.period} • ${gl.time}) vs. ${boxscoreData.game?.opponent || boxscoreModal.opponent}`,
+                                              post_id: gl.clip_post_id || "",
+                                              video_url: gl.clip_url,
+                                              video_channel: gl.clip_handle ? `@${gl.clip_handle}` : "",
+                                              clip_handle: gl.clip_handle || "",
+                                              clip_text: gl.clip_text || "",
+                                            })
+                                          }
                                         >
-                                          ▶ Clip ↗
-                                        </a>
+                                          ▶ Clip
+                                        </button>
                                       )}
                                     </div>
                                   </td>
@@ -7215,6 +7241,72 @@ export default function App() {
                       </p>
                     )}
                   </div>
+
+                  {(() => {
+                    const matchedUrls = new Set(
+                      (boxscoreData.goals || []).map((g) => g.clip_url).filter(Boolean)
+                    );
+                    const extraClips = (boxscoreData.x_clips || []).filter(
+                      (c) => safeExternalUrl(c.clip_url) && !matchedUrls.has(c.clip_url)
+                    );
+                    if (extraClips.length === 0) return null;
+                    return (
+                      <div>
+                        <h3 className="sub-heading">Additional Game Clips</h3>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                          {extraClips.map((c, idx) => {
+                            const badge =
+                              c.clip_type === "save"
+                                ? "Save"
+                                : c.clip_type === "goal"
+                                ? "Goal"
+                                : "Highlight";
+                            const preview = String(c.text || "")
+                              .replace(/https?:\/\/\S+/g, "")
+                              .replace(/\s+/g, " ")
+                              .trim();
+                            const shortLabel =
+                              preview.length > 52 ? `${preview.slice(0, 49)}…` : preview || `@${c.handle}`;
+                            return (
+                              <button
+                                key={c.post_id || `xclip-${idx}`}
+                                type="button"
+                                className="btn-ghost"
+                                title={c.text || `Watch ${badge.toLowerCase()} clip`}
+                                style={{
+                                  fontSize: 12,
+                                  padding: "6px 10px",
+                                  textAlign: "left",
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: 6,
+                                  maxWidth: "100%",
+                                }}
+                                onClick={() =>
+                                  setBeanpotClipModal({
+                                    source: "x",
+                                    type: `${badge} Clip`,
+                                    date: boxscoreData.game?.date || boxscoreModal.date,
+                                    headline: `Northeastern vs. ${boxscoreData.game?.opponent || boxscoreModal.opponent}`,
+                                    post_id: c.post_id || "",
+                                    video_url: c.clip_url,
+                                    video_channel: c.handle ? `@${c.handle}` : "",
+                                    clip_handle: c.handle || "",
+                                    clip_text: c.text || "",
+                                  })
+                                }
+                              >
+                                <span style={{ color: "var(--nu-red)", fontWeight: 700 }}>▶ {badge}</span>
+                                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                                  {shortLabel}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {boxscoreData.shootouts?.length > 0 && (
                     <div>

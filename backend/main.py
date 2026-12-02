@@ -508,13 +508,13 @@ async def add_security_headers(request: Request, call_next):
     response.headers.setdefault(
         "Content-Security-Policy",
         "default-src 'self'; "
-        "script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://static.cloudflareinsights.com; "
+        "script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://platform.twitter.com https://cdn.syndication.twimg.com; "
         "worker-src 'self' blob: https://challenges.cloudflare.com; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
         "font-src 'self' https://fonts.gstatic.com data:; "
         "img-src 'self' https: data: blob:; "
-        "frame-src https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com; "
-        "connect-src 'self' data: https://challenges.cloudflare.com https://cloudflareinsights.com; "
+        "frame-src https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; "
+        "connect-src 'self' data: https://challenges.cloudflare.com https://cloudflareinsights.com https://syndication.twitter.com https://cdn.syndication.twimg.com; "
         "object-src 'none'; "
         "frame-ancestors 'none'; "
         "base-uri 'self'; "
@@ -3631,19 +3631,23 @@ def _attach_moment_clips_to_boxscore(
         clip = goals_map.get(g_key)
         if isinstance(clip, dict) and clip.get("clip_url"):
             gl["clip_url"] = str(clip["clip_url"])
+            gl["clip_post_id"] = str(clip.get("post_id") or "")
             gl["clip_handle"] = str(clip.get("handle") or "")
             gl["clip_text"] = str(clip.get("text") or "")
 
     raw_game_clips = games_map.get(date_str)
     game_clips: list[dict[str, Any]] = []
     if isinstance(raw_game_clips, list):
-        for c in raw_game_clips[:8]:
+        for c in raw_game_clips[:12]:
             if isinstance(c, dict) and c.get("clip_url"):
                 game_clips.append({
+                    "post_id": str(c.get("post_id") or ""),
                     "clip_url": str(c["clip_url"]),
                     "handle": str(c.get("handle") or ""),
                     "text": str(c.get("text") or ""),
                     "clip_type": str(c.get("clip_type") or "highlights"),
+                    "matched_scorer": str(c.get("matched_scorer") or ""),
+                    "matched_period": str(c.get("matched_period") or ""),
                 })
 
     return goals_records, game_clips
