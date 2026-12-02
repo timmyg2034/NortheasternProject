@@ -31,16 +31,18 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_GAMES_CSV = REPO_ROOT / "northeastern_game_results.csv"
 DEFAULT_GOALS_CSV = REPO_ROOT / "northeastern_goal_events.csv"
+DEFAULT_ROSTERS_CSV = REPO_ROOT / "northeastern_rosters.csv"
 DEFAULT_OUTPUT_JSON = REPO_ROOT / "backend" / "moment_clips.json"
 
 BRIGHTDATA_API_BASE = "https://api.brightdata.com/datasets/v3"
@@ -74,37 +76,88 @@ _NORTHEASTERN_MENTION_RE = re.compile(
     re.IGNORECASE,
 )
 _EXCLUDE_WOMEN_RE = re.compile(
-    r"\b(?:women'?s?|whky|whea|wih|gonuwhockey|lady)\b",
+    r"\b(?:women'?s?|whky|whea|wih|\w*whockey|lady)\b",
     re.IGNORECASE,
 )
 _EXCLUDE_PROMO_RE = re.compile(
     r"\b(?:spectators|vaccination|booster|tickets?|parking|merch|giveaway|auction|"
-    r"podcast|presser|press\s+conference|puck\s+drop\s+in|starting\s+lineup|tonight'?s\s+lines)\b",
+    r"podcast|presser|press\s+conference|puck\s+drop\s+in|starting\s+lineup|tonight'?s\s+lines|"
+    r"spoke\s+following|hear\s+from|head\s+hockey\s+coach|associate\s+head\s+coach|"
+    r"underway|goal\s+predictions?|media\s+break)\b",
+    re.IGNORECASE,
+)
+_NON_GOAL_EVENT_RE = re.compile(
+    r"\b(?:penalty\s+kill|shootout)\b",
     re.IGNORECASE,
 )
 _GOAL_SIGNAL_RE = re.compile(
-    r"\b(?:goal|scores?|scored|ppg|shg|gwg|ot\s+winner|power\s+play|short[\s-]?handed|"
-    r"empty\s+net|hat\s+trick|ties\s+it|takes\s+the\s+lead|on\s+the\s+board|buries|pots|nets)\b",
+    r"\b(?:goal|scores?|scored|ppg|shg|gwg|ot\s+winner|power[\s-]?play|\bpp\b|short[\s-]?handed|"
+    r"empty\s+net(?:ter)?|hat\s+trick|ties\s+it|takes\s+the\s+lead|on\s+the\s+board|buries|pots|nets|"
+    r"first\s+(?:career|collegiate|as\s+(?:a\s+)?husky|of\s+the\s+(?:year|season))|one[\s-]?timer|snipe|"
+    r"backhand(?:ed|er)?|bar\s+down|top\s+shelf|extra\s+point|celly|ripper|tacks\s+on|"
+    r"gets\s+us\s+started|punches\s+this\s+one\s+home|fin-?ishes|two-goal\s+lead|one-goal\s+game)\b",
     re.IGNORECASE,
 )
 _PERIOD_PREFIX_RE = re.compile(r"^\s*(?:1st|2nd|3rd|ot|1ot|2ot|so)\s*[|:•\-]", re.IGNORECASE | re.MULTILINE)
 _SCORE_CHANGE_RE = re.compile(
-    r"\b(?:makes\s+it|cuts\s+it|ties\s+it|extends|leads?|up)\s+\d+-\d+\b|\b\d+-\d+\s+(?:lead|huskies|northeastern|nu)\b",
+    r"\b(?:makes\s+it|cuts\s+it|ties\s+it|extends|leads?|up|puts\s+(?:nu|us|the\s+huskies)\s+up)\s+\d+-\d+\b|"
+    r"\b\d+-\d+\s+(?:lead|huskies|northeastern|nu)\b",
     re.IGNORECASE,
 )
 _PLAYER_NICKNAMES: dict[str, tuple[str, ...]] = {
     "jacob mathieu": ("chewy",),
     "giacomo martino": ("marty",),
+    "justin hryckowian": ("ritz", "ritzy"),
+    "dylan hryckowian": ("ritz", "ritzy"),
+    "james fisher": ("fish",),
+    "joaquim lemay": ("jo",),
+    "cristophe tellier": ("telly",),
+    "gunnarwolfe fontaine": ("wolfe",),
+    "matt choupani": ("choups",),
+    "sam colangelo": ("sammy", "goal-angelo"),
+    "jakov novak": ("novy",),
+    "michael outzen": ("outy",),
+    "jordan harris": ("jordo",),
 }
+_GOALIE_NICKNAMES_RE = re.compile(
+    r"\b(?:lz|whitey|murph|semp|dev)\b",
+    re.IGNORECASE,
+)
 _SAVE_SIGNAL_RE = re.compile(
-    r"\b(?:save|saves|robbery|robbed|pad\s+save|glove\s+save|shutout|denies|stops?|"
-    r"brick\s+wall|no\s+stick|lawton\s+zacher|lz|cam\s+whitehead|devon\s+levi)\b",
+    r"\b(?:saves?|robbery|robbed|pad\s+save|glove\s+save|shutout|denies|"
+    r"brick\s+wall|no\s+stick|penalty\s+shot|netminder|'tender|"
+    r"(?:big|huge|great|nice|massive|incredible|breakaway|pad|glove|key|clutch|another)\s+stop|"
+    r"stopped\s+it|stops\s+the)\b",
     re.IGNORECASE,
 )
 _HIGHLIGHT_SIGNAL_RE = re.compile(
     r"\b(?:highlights?|recap|condensed|re-?watch)\b",
     re.IGNORECASE,
 )
+_FIRST_CAREER_RE = re.compile(
+    r"\bfirst\s+(?:career|collegiate)\s+goal\b|\bfirst\s+as\s+(?:a\s+)?husky\b|"
+    r"\bgoal\s+#?1\s+(?:in\s+the\s+books|of\s+his\s+career)\b",
+    re.IGNORECASE,
+)
+_OPENS_SCORING_RE = re.compile(
+    r"\b(?:on\s+the\s+board|opens\s+the\s+scoring|gets\s+us\s+started)\b",
+    re.IGNORECASE,
+)
+_PP_SIGNAL_RE = re.compile(r"\b(?:power[\s-]?play|ppg|pp)\b", re.IGNORECASE)
+_SH_SIGNAL_RE = re.compile(r"\b(?:short[\s-]?handed|shg|shorthanded)\b", re.IGNORECASE)
+_EN_SIGNAL_RE = re.compile(r"\b(?:empty\s+net(?:ter)?|eng)\b", re.IGNORECASE)
+_TIES_RE = re.compile(r"\b(?:ties\s+(?:it|this\s+one|things)|tied\s+it|even\s+it|levels\s+it)\b", re.IGNORECASE)
+_TWO_GOAL_LEAD_RE = re.compile(r"\btwo[\s-]goal\s+lead\b", re.IGNORECASE)
+_HANDLE_RE = re.compile(r"@([A-Za-z0-9_]{3,})")
+_JERSEY_RE = re.compile(r"(?:\bno\.?\s*|#)(\d{1,2})\b", re.IGNORECASE)
+_CAPTAIN_RE = re.compile(r"\b(?:cap|captain)(?:['’]?s)?\b", re.IGNORECASE)
+_COMMON_2LETTER_WORDS = frozenset({
+    "NU", "PP", "SH", "OT", "SO", "EN", "BU", "BC", "PC", "ME", "VT", "TV", "US",
+    "NO", "IN", "ON", "TO", "UP", "IT", "IS", "AT", "OF", "OR", "GO", "WE", "HE",
+    "MY", "BY", "DO", "AM", "PM", "VS", "PK", "GW", "IF", "AS", "AN", "BE", "SO",
+    "OH", "OK", "HI", "NH", "MA", "CT", "RI", "NY", "NJ", "PA", "MI", "MN", "WI",
+    "ND", "OH", "AK", "CO", "AZ", "CA", "FL", "TX", "NC", "VA", "MD", "DE",
+})
 
 
 @dataclass
@@ -183,6 +236,80 @@ def load_goals(csv_path: Path) -> dict[str, list[GoalEvent]]:
             )
             by_date.setdefault(d_str, []).append(ev)
     return by_date
+
+
+def _fold_ascii(text: str) -> str:
+    if not text:
+        return ""
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+
+
+@dataclass
+class RosterMeta:
+    jersey_to_players: dict[tuple[str, str], set[str]] = field(default_factory=dict)
+    captains_by_season: dict[str, set[str]] = field(default_factory=dict)
+    goalie_lasts_by_season: dict[str, set[str]] = field(default_factory=dict)
+
+
+def load_roster_meta(csv_path: Path | None = None) -> RosterMeta:
+    path = csv_path or DEFAULT_ROSTERS_CSV
+    meta = RosterMeta()
+    if not path.exists():
+        return meta
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            season = (row.get("season") or "").strip()
+            name = _fold_ascii((row.get("player_name") or "").strip()).lower()
+            if not season or not name:
+                continue
+            jersey = (row.get("jersey_number") or "").strip().lstrip("#")
+            if jersey.isdigit():
+                meta.jersey_to_players.setdefault((season, str(int(jersey))), set()).add(name)
+            if str(row.get("is_captain") or "0").strip() == "1":
+                meta.captains_by_season.setdefault(season, set()).add(name)
+            pos = (row.get("position") or "").strip().upper()
+            if pos == "G":
+                parts = [p for p in re.split(r"[\s\-]+", name) if p]
+                if parts:
+                    meta.goalie_lasts_by_season.setdefault(season, set()).add(parts[-1])
+    return meta
+
+
+def _period_sort_key(period: str) -> int:
+    p = (period or "").strip().lower()
+    if p in ("1st", "1"):
+        return 1
+    if p in ("2nd", "2"):
+        return 2
+    if p in ("3rd", "3"):
+        return 3
+    if p in ("ot", "1ot", "ot1", "4"):
+        return 4
+    if p in ("2ot", "ot2", "5"):
+        return 5
+    return 6
+
+
+def _time_sort_key(t: str) -> tuple[int, float]:
+    m = re.match(r"^\s*(\d+):(\d+(?:\.\d+)?)", t or "")
+    if not m:
+        return (99, 99.0)
+    return (int(m.group(1)), float(m.group(2)))
+
+
+def _compute_first_career_goals(goals_by_date: dict[str, list[GoalEvent]]) -> set[str]:
+    first_keys: set[str] = set()
+    seen_scorers: set[str] = set()
+    for d_str in sorted(goals_by_date.keys()):
+        nu_gls = [g for g in goals_by_date[d_str] if g.team == "Northeastern"]
+        nu_gls.sort(key=lambda g: (_period_sort_key(g.period), _time_sort_key(g.time)))
+        for g in nu_gls:
+            sc = _fold_ascii(g.scorer).strip().lower()
+            if not sc or sc in seen_scorers:
+                continue
+            seen_scorers.add(sc)
+            first_keys.add(f"{g.date}|{g.period}|{g.time}|{g.scorer}")
+    return first_keys
 
 
 def _parse_post_datetime(date_str: str) -> dt.datetime | None:
@@ -365,12 +492,142 @@ def _scorer_last_name(scorer: str) -> str:
     return last
 
 
+def _scorer_first_name(name: str) -> str:
+    parts = [p for p in re.split(r"\s+", _fold_ascii(name).strip()) if p]
+    if len(parts) < 2:
+        return ""
+    return re.sub(r"[^a-zA-Z'-]", "", parts[0])
+
+
+def _extract_period_token(text: str) -> str | None:
+    m = _PERIOD_PREFIX_RE.search(text or "")
+    if m:
+        tok = m.group(0).strip().rstrip("|:•-").strip().lower()
+        return "ot" if tok in ("1ot", "2ot") else tok
+    m2 = re.search(
+        r"\b(?:in\s+the\s+(1st|2nd|3rd|first|second|third)|(1st|2nd|3rd|first|second|third)\s+period)\b",
+        text or "",
+        re.IGNORECASE,
+    )
+    if m2:
+        w = (m2.group(1) or m2.group(2) or "").lower()
+        return {"first": "1st", "second": "2nd", "third": "3rd"}.get(w, w)
+    if re.search(r"\b(?:in\s+)?(?:overtime|ot\s+winner)\b", text or "", re.IGNORECASE):
+        return "ot"
+    return None
+
+
+def _scorer_match_score(
+    post_text: str,
+    text_low: str,
+    handles_alpha: list[str],
+    jerseys: list[str],
+    has_captain_ref: bool,
+    g: GoalEvent,
+    roster_meta: RosterMeta,
+    first_career_goal_keys: set[str],
+) -> tuple[int, bool]:
+    """Return (score, has_direct_identity_or_milestone_match) for a candidate goal."""
+    scorer_fold = _fold_ascii(g.scorer).strip().lower()
+    last = _fold_ascii(_scorer_last_name(g.scorer)).lower()
+    first = _scorer_first_name(g.scorer).lower()
+    direct = False
+    score = 0
+
+    # 1. Last name (exact, plural/possessive, or automatic hockey -y suffix like Jones -> Jonesy)
+    if last and len(last) >= 3:
+        if re.search(rf"\b{re.escape(last)}(?:['’]?s)?\b", text_low):
+            score += 10
+            direct = True
+        elif len(last) >= 4 and not last.endswith("y") and re.search(rf"\b{re.escape(last)}y\b", text_low):
+            score += 10
+            direct = True
+
+    # 2. Curated player nicknames (Chewy, Marty, Ritz, Fish, Jo, Telly, Wolfe, Choups, etc.)
+    for nick in _PLAYER_NICKNAMES.get(scorer_fold, ()):
+        if re.search(rf"\b{re.escape(nick)}(?:['’]?s)?\b", text_low):
+            score += 10
+            direct = True
+            break
+
+    # 3. @handle matching (@j91williams, @amcdonough10, @Gunnarwolfe4, @mattchoups9, @scolangelo16)
+    if not direct and handles_alpha:
+        for h in handles_alpha:
+            if last and len(last) >= 4 and last in h:
+                score += 10
+                direct = True
+                break
+            if first and len(first) >= 5 and first in h:
+                score += 10
+                direct = True
+                break
+            if first and last and len(first) >= 3 and len(last) >= 5 and (first[:4] + last[:5]) in h:
+                score += 10
+                direct = True
+                break
+
+    # 4. Uppercase 2-letter player initials in original text (e.g. "DC", "JC")
+    if not direct and first and last:
+        initials = (first[0] + last[0]).upper()
+        if initials not in _COMMON_2LETTER_WORDS and re.search(rf"\b{re.escape(initials)}\b", post_text):
+            score += 10
+            direct = True
+
+    # 5. Roster jersey number ("No. 11", "#11")
+    if not direct and jerseys and g.season:
+        for num in jerseys:
+            if scorer_fold in roster_meta.jersey_to_players.get((g.season, num), set()):
+                score += 10
+                direct = True
+                break
+
+    # 6. Roster captain ("Cap", "Captain")
+    if not direct and has_captain_ref and g.season:
+        if scorer_fold in roster_meta.captains_by_season.get(g.season, set()):
+            score += 10
+            direct = True
+
+    # 7. First career / collegiate goal milestone
+    goal_key = f"{g.date}|{g.period}|{g.time}|{g.scorer}"
+    if _FIRST_CAREER_RE.search(text_low) and goal_key in first_career_goal_keys:
+        score += 10
+        direct = True
+
+    # Secondary disambiguating bonuses
+    if scorer_fold and scorer_fold in text_low:
+        score += 5
+    if g.nu_score_after is not None and g.opp_score_after is not None:
+        sc1 = f"{g.nu_score_after}-{g.opp_score_after}"
+        sc2 = f"{g.opp_score_after}-{g.nu_score_after}"
+        if sc1 in post_text or sc2 in post_text:
+            score += 4
+        if _TIES_RE.search(text_low) and g.nu_score_after == g.opp_score_after:
+            score += 3
+        if _TWO_GOAL_LEAD_RE.search(text_low) and (g.nu_score_after - g.opp_score_after) == 2:
+            score += 3
+    per_tok = _extract_period_token(post_text)
+    if per_tok and g.period and g.period.lower() == per_tok:
+        score += 3
+    elif g.period and re.search(rf"\b{re.escape(g.period.lower())}\b", text_low):
+        score += 2
+    g_str = (g.strength or "").upper()
+    if _PP_SIGNAL_RE.search(text_low) and "PP" in g_str:
+        score += 3
+    if _SH_SIGNAL_RE.search(text_low) and "SH" in g_str:
+        score += 3
+    if _EN_SIGNAL_RE.search(text_low) and ("EN" in g_str or "EN" in (g.period or "").upper()):
+        score += 3
+
+    return score, direct
+
+
 def match_posts_to_games_and_goals(
     posts: list[XPost],
     games_by_date: dict[dt.date, list[dict[str, str]]],
     goals_by_date: dict[str, list[GoalEvent]],
     *,
     require_video: bool = True,
+    roster_meta: RosterMeta | None = None,
 ) -> tuple[dict[str, list[dict[str, Any]]], dict[str, dict[str, Any]]]:
     """Match X posts to games and individual goal rows.
 
@@ -378,9 +635,15 @@ def match_posts_to_games_and_goals(
       - game_clips: {date_str: [clip_dict, ...]}
       - goal_clips: {"YYYY-MM-DD|period|time|scorer": clip_dict}
     """
+    if roster_meta is None:
+        roster_meta = load_roster_meta()
+    first_career_goal_keys = _compute_first_career_goals(goals_by_date)
+
     game_clips: dict[str, list[dict[str, Any]]] = {}
     goal_clips: dict[str, dict[str, Any]] = {}
 
+    # Pre-filter posts and pair each with its matched game + parsed datetime
+    candidates_by_game: dict[str, list[tuple[dt.datetime, XPost, XAccount | None, dict[str, str]]]] = {}
     for post in posts:
         if require_video and not post.has_video:
             continue
@@ -407,107 +670,198 @@ def match_posts_to_games_and_goals(
             continue
 
         game_date_str = str(matched_game["date"])
+        candidates_by_game.setdefault(game_date_str, []).append((post_dt, post, acc, matched_game))
+
+    # Process each game in chronological post order so multi-goal scorers assign 1st -> 2nd cleanly
+    for game_date_str, cand_list in candidates_by_game.items():
+        cand_list.sort(key=lambda item: item[0])
         nu_goals = [g for g in goals_by_date.get(game_date_str, []) if g.team == "Northeastern"]
-        text_low = post.text.lower()
+        nu_goals.sort(key=lambda g: (_period_sort_key(g.period), _time_sort_key(g.time)))
+        season = str(cand_list[0][3].get("season") or (nu_goals[0].season if nu_goals else ""))
+        season_goalies = roster_meta.goalie_lasts_by_season.get(season, set())
+        used_goal_keys: set[str] = set()
 
-        def _mentions_nu_scorer() -> bool:
-            for g in nu_goals:
-                last = _scorer_last_name(g.scorer)
-                if last and len(last) >= 3 and re.search(rf"\b{re.escape(last.lower())}(?:['’]?s)?\b", text_low):
-                    return True
-                for nick in _PLAYER_NICKNAMES.get((g.scorer or "").lower(), ()):
-                    if re.search(rf"\b{re.escape(nick)}(?:['’]?s)?\b", text_low):
-                        return True
-            return False
-
-        mentions_scorer = _mentions_nu_scorer()
-        is_save = bool(_SAVE_SIGNAL_RE.search(post.text))
-        explicit_goal = bool(_GOAL_SIGNAL_RE.search(post.text) or _SCORE_CHANGE_RE.search(post.text))
-        is_goal = bool(
-            explicit_goal
-            or (is_nu and post.has_video and mentions_scorer)
-            or (is_nu and post.has_video and _PERIOD_PREFIX_RE.search(post.text) and not is_save)
-        )
-        is_hl = bool(_HIGHLIGHT_SIGNAL_RE.search(post.text))
-        if not (is_goal or is_save or is_hl):
-            continue
-
-        clip_type = "goal" if is_goal else ("save" if is_save else "highlights")
-        clip_entry: dict[str, Any] = {
-            "post_id": post.post_id,
-            "clip_url": post.post_url,
-            "handle": post.handle,
-            "text": post.text[:280],
-            "date_posted": post.date_posted,
-            "clip_type": clip_type,
-            "thumbnail_url": post.thumbnail_url,
-            "likes": post.likes,
-            "views": post.views,
-            "priority": acc.priority if acc else 50,
-        }
-
-        # Try matching to a specific Northeastern goal row in northeastern_goal_events.csv
-        if is_goal:
-            best_goal: GoalEvent | None = None
-            best_score = 0
-
-            for g in nu_goals:
-                score = 0
-                last = _scorer_last_name(g.scorer)
-                if last and len(last) >= 3 and re.search(rf"\b{re.escape(last.lower())}(?:['’]?s)?\b", text_low):
-                    score += 10
-                for nick in _PLAYER_NICKNAMES.get((g.scorer or "").lower(), ()):
-                    if re.search(rf"\b{re.escape(nick)}(?:['’]?s)?\b", text_low):
-                        score += 10
-                if g.scorer and g.scorer.lower() in text_low:
-                    score += 5
-                if g.nu_score_after is not None and g.opp_score_after is not None:
-                    sc1 = f"{g.nu_score_after}-{g.opp_score_after}"
-                    sc2 = f"{g.opp_score_after}-{g.nu_score_after}"
-                    if sc1 in post.text or sc2 in post.text:
-                        score += 4
-                if g.period and re.search(rf"\b{re.escape(g.period.lower())}\b", text_low):
-                    score += 2
-                if score >= 10 and score > best_score:
-                    best_score = score
-                    best_goal = g
-
-            if best_goal:
-                goal_key = f"{best_goal.date}|{best_goal.period}|{best_goal.time}|{best_goal.scorer}"
-                clip_entry["matched_scorer"] = best_goal.scorer
-                clip_entry["matched_period"] = best_goal.period
-                clip_entry["matched_time"] = best_goal.time
-                prev = goal_clips.get(goal_key)
-                if prev is None or clip_entry["priority"] > prev.get("priority", 0):
-                    goal_clips[goal_key] = clip_entry
-
-        game_clips.setdefault(game_date_str, []).append(clip_entry)
-
-    # Second pass: for unmatched period-prefixed goal clips, match if there is
-    # exactly one remaining unmatched Northeastern goal in that same period.
-    for d_str, lst in game_clips.items():
-        nu_goals = [g for g in goals_by_date.get(d_str, []) if g.team == "Northeastern"]
-        if not nu_goals:
-            continue
-        for clip_entry in lst:
-            if clip_entry.get("clip_type") != "goal" or clip_entry.get("matched_scorer"):
-                continue
-            m = _PERIOD_PREFIX_RE.search(str(clip_entry.get("text") or ""))
-            if not m:
-                continue
-            per_tok = m.group(0).strip().rstrip("|:•-").strip().lower()
-            unmatched_in_per = [
-                g for g in nu_goals
-                if g.period.lower() == per_tok
-                and f"{g.date}|{g.period}|{g.time}|{g.scorer}" not in goal_clips
+        for _post_dt, post, acc, _matched_game in cand_list:
+            is_nu = bool(acc and acc.nu_account)
+            text_fold = _fold_ascii(post.text)
+            text_low = text_fold.lower()
+            handles_alpha = [
+                re.sub(r"[^a-z]", "", m.group(1).lower())
+                for m in _HANDLE_RE.finditer(text_fold)
             ]
-            if len(unmatched_in_per) == 1:
-                g = unmatched_in_per[0]
-                goal_key = f"{g.date}|{g.period}|{g.time}|{g.scorer}"
-                clip_entry["matched_scorer"] = g.scorer
-                clip_entry["matched_period"] = g.period
-                clip_entry["matched_time"] = g.time
-                goal_clips[goal_key] = clip_entry
+            jerseys = [str(int(m.group(1))) for m in _JERSEY_RE.finditer(text_fold)]
+            has_captain_ref = bool(_CAPTAIN_RE.search(text_low))
+            is_non_goal = bool(_NON_GOAL_EVENT_RE.search(text_low))
+
+            mentions_goalie = bool(_GOALIE_NICKNAMES_RE.search(text_low)) or any(
+                len(gl) >= 4 and re.search(rf"\b{re.escape(gl)}(?:['’]?s)?\b", text_low)
+                for gl in season_goalies
+            )
+            is_save = bool(_SAVE_SIGNAL_RE.search(text_low) or (mentions_goalie and not _GOAL_SIGNAL_RE.search(text_low)))
+
+            # Score against all NU goals in this game
+            scored_goals: list[tuple[int, bool, int, GoalEvent]] = []
+            for idx, g in enumerate(nu_goals):
+                sc, direct = _scorer_match_score(
+                    post.text,
+                    text_low,
+                    handles_alpha,
+                    jerseys,
+                    has_captain_ref,
+                    g,
+                    roster_meta,
+                    first_career_goal_keys,
+                )
+                scored_goals.append((sc, direct, idx, g))
+
+            mentions_scorer = any(direct for _, direct, _, _ in scored_goals)
+            explicit_goal = bool(_GOAL_SIGNAL_RE.search(text_low) or _SCORE_CHANGE_RE.search(text_low))
+            is_goal = bool(
+                not is_non_goal
+                and (
+                    (explicit_goal and not is_save)
+                    or (is_nu and post.has_video and mentions_scorer and not is_save)
+                    or (is_nu and post.has_video and _PERIOD_PREFIX_RE.search(post.text) and not is_save)
+                )
+            )
+            is_hl = bool(_HIGHLIGHT_SIGNAL_RE.search(text_low))
+            if not (is_goal or is_save or is_hl):
+                continue
+
+            clip_type = "goal" if is_goal else ("save" if is_save else "highlights")
+            clip_entry: dict[str, Any] = {
+                "post_id": post.post_id,
+                "clip_url": post.post_url,
+                "handle": post.handle,
+                "text": post.text[:280],
+                "date_posted": post.date_posted,
+                "clip_type": clip_type,
+                "thumbnail_url": post.thumbnail_url,
+                "likes": post.likes,
+                "views": post.views,
+                "priority": acc.priority if acc else 50,
+            }
+
+            if is_goal and nu_goals:
+                # Prefer unmatched goals with direct score >= 10; tie-break chronologically (lowest idx)
+                best_goal: GoalEvent | None = None
+                best_rank: tuple[int, int, int] = (-1, -1, 0)
+                for sc, direct, idx, g in scored_goals:
+                    if not direct or sc < 10:
+                        continue
+                    gk = f"{g.date}|{g.period}|{g.time}|{g.scorer}"
+                    unmatched_bonus = 1 if gk not in used_goal_keys else 0
+                    rank = (unmatched_bonus, sc, -idx)
+                    if rank > best_rank:
+                        best_rank = rank
+                        best_goal = g
+
+                if best_goal is not None:
+                    goal_key = f"{best_goal.date}|{best_goal.period}|{best_goal.time}|{best_goal.scorer}"
+                    clip_entry["matched_scorer"] = best_goal.scorer
+                    clip_entry["matched_period"] = best_goal.period
+                    clip_entry["matched_time"] = best_goal.time
+                    used_goal_keys.add(goal_key)
+                    prev = goal_clips.get(goal_key)
+                    if prev is None or clip_entry["priority"] > prev.get("priority", 0):
+                        goal_clips[goal_key] = clip_entry
+
+            game_clips.setdefault(game_date_str, []).append(clip_entry)
+
+        # Second pass: constraint-based matching for remaining unmatched goal clips
+        game_list = game_clips.get(game_date_str, [])
+        if nu_goals and game_list:
+            for clip_entry in game_list:
+                if clip_entry.get("clip_type") != "goal" or clip_entry.get("matched_scorer"):
+                    continue
+                txt = str(clip_entry.get("text") or "")
+                txt_low = _fold_ascii(txt).lower()
+                if _NON_GOAL_EVENT_RE.search(txt_low):
+                    continue
+
+                rem = [
+                    g for g in nu_goals
+                    if f"{g.date}|{g.period}|{g.time}|{g.scorer}" not in goal_clips
+                ]
+                if not rem:
+                    break
+
+                filtered = list(rem)
+                constrained = False
+
+                per_tok = _extract_period_token(txt)
+                if per_tok:
+                    c = [g for g in filtered if g.period.lower() == per_tok]
+                    if c:
+                        filtered = c
+                        constrained = True
+
+                if _PP_SIGNAL_RE.search(txt_low):
+                    c = [g for g in filtered if "PP" in (g.strength or "").upper()]
+                    if c:
+                        filtered = c
+                        constrained = True
+                if _SH_SIGNAL_RE.search(txt_low):
+                    c = [g for g in filtered if "SH" in (g.strength or "").upper()]
+                    if c:
+                        filtered = c
+                        constrained = True
+                if _EN_SIGNAL_RE.search(txt_low):
+                    c = [g for g in filtered if "EN" in (g.strength or "").upper()]
+                    if c:
+                        filtered = c
+                        constrained = True
+                if _TIES_RE.search(txt_low):
+                    c = [
+                        g for g in filtered
+                        if g.nu_score_after is not None
+                        and g.opp_score_after is not None
+                        and g.nu_score_after == g.opp_score_after
+                    ]
+                    if c:
+                        filtered = c
+                        constrained = True
+                if _TWO_GOAL_LEAD_RE.search(txt_low):
+                    c = [
+                        g for g in filtered
+                        if g.nu_score_after is not None
+                        and g.opp_score_after is not None
+                        and (g.nu_score_after - g.opp_score_after) == 2
+                    ]
+                    if c:
+                        filtered = c
+                        constrained = True
+
+                score_matches = re.findall(r"\b(\d+)-(\d+)\b", txt)
+                if score_matches:
+                    score_pairs = {(int(a), int(b)) for a, b in score_matches}
+                    c = [
+                        g for g in filtered
+                        if g.nu_score_after is not None
+                        and g.opp_score_after is not None
+                        and (
+                            (g.nu_score_after, g.opp_score_after) in score_pairs
+                            or (g.opp_score_after, g.nu_score_after) in score_pairs
+                        )
+                    ]
+                    if c:
+                        filtered = c
+                        constrained = True
+
+                if _OPENS_SCORING_RE.search(txt_low):
+                    c = [g for g in filtered if g.nu_score_after == 1]
+                    if c:
+                        filtered = c
+                        constrained = True
+
+                # Match if constraints narrow to 1 goal, OR if explicit goal clip & only 1 unmatched goal left in game
+                if len(filtered) == 1 and (constrained or bool(_GOAL_SIGNAL_RE.search(txt_low))):
+                    g = filtered[0]
+                    goal_key = f"{g.date}|{g.period}|{g.time}|{g.scorer}"
+                    clip_entry["matched_scorer"] = g.scorer
+                    clip_entry["matched_period"] = g.period
+                    clip_entry["matched_time"] = g.time
+                    goal_clips[goal_key] = clip_entry
 
     # Sort each game's clips by priority then likes
     for d_str, lst in game_clips.items():
@@ -744,9 +1098,11 @@ def load_snapshot_file(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
-def _is_valid_clip_text(text: str) -> bool:
-    if not text or _EXCLUDE_PROMO_RE.search(text):
+def _is_valid_clip_text(text: str, *, has_matched_scorer: bool = False) -> bool:
+    if not text or _EXCLUDE_PROMO_RE.search(text) or _EXCLUDE_WOMEN_RE.search(text):
         return False
+    if has_matched_scorer:
+        return True
     return bool(
         _GOAL_SIGNAL_RE.search(text)
         or _SAVE_SIGNAL_RE.search(text)
@@ -771,7 +1127,10 @@ def merge_moment_clips(
                 continue
             kept: list[dict[str, Any]] = []
             for c in lst:
-                if isinstance(c, dict) and _is_valid_clip_text(str(c.get("text") or "")):
+                if isinstance(c, dict) and _is_valid_clip_text(
+                    str(c.get("text") or ""),
+                    has_matched_scorer=bool(c.get("matched_scorer")),
+                ):
                     kept.append(c)
                 elif isinstance(c, dict) and c.get("post_id"):
                     pruned_post_ids.add(str(c["post_id"]))

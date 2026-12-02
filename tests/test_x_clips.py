@@ -315,6 +315,147 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         by_id = {c["post_id"]: c for c in game_clips["2026-10-31"]}
         self.assertEqual(by_id["2116685760573157551"]["clip_type"], "save")
 
+    def test_matches_handles_initials_captain_jersey_and_multi_goal_chronologically(self) -> None:
+        games_by_date = {
+            dt.date(2024, 11, 25): [
+                {"date": "2024-11-25", "season": "2024-25", "opponent": "Boston University"}
+            ]
+        }
+        goals_by_date = {
+            "2024-11-25": [
+                fxc.GoalEvent(
+                    date="2024-11-25",
+                    season="2024-25",
+                    opponent="Boston University",
+                    period="1st",
+                    time="04:10",
+                    team="Northeastern",
+                    scorer="Jack Williams",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=False,
+                    nu_score_after=1,
+                    opp_score_after=0,
+                ),
+                fxc.GoalEvent(
+                    date="2024-11-25",
+                    season="2024-25",
+                    opponent="Boston University",
+                    period="2nd",
+                    time="11:00",
+                    team="Northeastern",
+                    scorer="Jack Williams",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="PP",
+                    is_gwg=False,
+                    nu_score_after=2,
+                    opp_score_after=0,
+                ),
+                fxc.GoalEvent(
+                    date="2024-11-25",
+                    season="2024-25",
+                    opponent="Boston University",
+                    period="3rd",
+                    time="02:30",
+                    team="Northeastern",
+                    scorer="Dylan Compton",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=False,
+                    nu_score_after=3,
+                    opp_score_after=0,
+                ),
+                fxc.GoalEvent(
+                    date="2024-11-25",
+                    season="2024-25",
+                    opponent="Boston University",
+                    period="3rd",
+                    time="10:15",
+                    team="Northeastern",
+                    scorer="Noah Jones",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=False,
+                    nu_score_after=4,
+                    opp_score_after=0,
+                ),
+            ]
+        }
+        meta = fxc.RosterMeta(
+            jersey_to_players={("2024-25", "11"): {"dylan compton"}},
+            captains_by_season={"2024-25": {"jack williams"}},
+            goalie_lasts_by_season={"2024-25": {"whitehead"}},
+        )
+        posts = [
+            fxc.XPost(
+                post_id="1",
+                post_url="https://x.com/GoNUmhockey/status/1",
+                handle="GoNUmhockey",
+                text="@j91williams puts NU on the board!",
+                date_posted="2024-11-26T00:15:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=50,
+                views=1000,
+            ),
+            fxc.XPost(
+                post_id="2",
+                post_url="https://x.com/GoNUmhockey/status/2",
+                handle="GoNUmhockey",
+                text="CAP on the power play!",
+                date_posted="2024-11-26T01:05:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=60,
+                views=1200,
+            ),
+            fxc.XPost(
+                post_id="3",
+                post_url="https://x.com/GoNUmhockey/status/3",
+                handle="GoNUmhockey",
+                text="DC buries the one-timer!",
+                date_posted="2024-11-26T01:40:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=40,
+                views=900,
+            ),
+            fxc.XPost(
+                post_id="4",
+                post_url="https://x.com/GoNUmhockey/status/4",
+                handle="GoNUmhockey",
+                text="Electric finish from Jonesy!",
+                date_posted="2024-11-26T01:55:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=45,
+                views=950,
+            ),
+            fxc.XPost(
+                post_id="5",
+                post_url="https://x.com/hockey_east/status/5",
+                handle="hockey_east",
+                text="Incredible save for @UVMwhockey over Northeastern!",
+                date_posted="2024-11-26T02:00:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=10,
+                views=200,
+            ),
+        ]
+        game_clips, goal_clips = fxc.match_posts_to_games_and_goals(
+            posts, games_by_date, goals_by_date, require_video=True, roster_meta=meta
+        )
+        self.assertEqual(len(game_clips["2024-11-25"]), 4)  # @UVMwhockey excluded
+        self.assertEqual(goal_clips["2024-11-25|1st|04:10|Jack Williams"]["post_id"], "1")
+        self.assertEqual(goal_clips["2024-11-25|2nd|11:00|Jack Williams"]["post_id"], "2")
+        self.assertEqual(goal_clips["2024-11-25|3rd|02:30|Dylan Compton"]["post_id"], "3")
+        self.assertEqual(goal_clips["2024-11-25|3rd|10:15|Noah Jones"]["post_id"], "4")
+
 
 if __name__ == "__main__":
     unittest.main()
