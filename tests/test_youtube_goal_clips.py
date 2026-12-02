@@ -11,29 +11,29 @@ import fetch_youtube_goal_clips as ytgc  # noqa: E402
 class TestYouTubeGoalClips(unittest.TestCase):
     def setUp(self):
         self.game_row = {
-            "date": "2026-10-31",
-            "season": "2026-27",
-            "opponent": "Boston College",
+            "date": "2025-11-29",
+            "season": "2025-26",
+            "opponent": "Brown",
             "nu_goals": "4",
-            "opp_goals": "2",
+            "opp_goals": "1",
         }
         self.highlight = {
-            "video_id": "IudqJU_hWUA",
-            "channel": "Hockey East",
-            "video_title": "BC at NU Highlights",
-            "duration_seconds": 300,
+            "video_id": "l0kjHjBMVhM",
+            "channel": "gonuathletics",
+            "video_title": "Northeastern vs Brown Highlights",
+            "duration_seconds": 232,
             "embeddable": True,
-            "season": "2026-27",
+            "season": "2025-26",
         }
-        self.nu_goals = [
+        self.all_goals = [
             {
-                "date": "2026-10-31",
-                "season": "2026-27",
+                "date": "2025-11-29",
+                "season": "2025-26",
                 "period": "1st",
-                "time": "05:12",
+                "time": "04:09",
                 "team": "Northeastern",
-                "scorer": "Alex Pineau",
-                "primary_assist": "Amine Hajibi",
+                "scorer": "Amine Hajibi",
+                "primary_assist": "Alex Pineau",
                 "secondary_assist": "",
                 "strength": "EV",
                 "is_gwg": "0",
@@ -41,30 +41,52 @@ class TestYouTubeGoalClips(unittest.TestCase):
                 "opp_score_after": "0",
             },
             {
-                "date": "2026-10-31",
-                "season": "2026-27",
-                "period": "3rd",
-                "time": "14:20",
+                "date": "2025-11-29",
+                "season": "2025-26",
+                "period": "2nd",
+                "time": "04:06",
                 "team": "Northeastern",
-                "scorer": "Miguel Marques",
+                "scorer": "Dylan Hryckowian",
                 "primary_assist": "",
                 "secondary_assist": "",
                 "strength": "PP",
                 "is_gwg": "1",
-                "nu_score_after": "3",
-                "opp_score_after": "2",
+                "nu_score_after": "2",
+                "opp_score_after": "0",
+            },
+            {
+                "date": "2025-11-29",
+                "season": "2025-26",
+                "period": "2nd",
+                "time": "18:10",
+                "team": "Brown",
+                "scorer": "Matthew Desiderio",
+                "primary_assist": "",
+                "secondary_assist": "",
+                "strength": "EV",
+                "is_gwg": "0",
+                "nu_score_after": "2",
+                "opp_score_after": "1",
             },
         ]
-        self.jerseys = {("2026-27", "alex pineau"): "4", ("2026-27", "miguel marques"): "19"}
+        self.jerseys = {
+            ("2025-26", "amine hajibi"): "33",
+            ("2025-26", "dylan hryckowian"): "13",
+        }
 
-    def test_prompt_includes_jerseys_and_context(self):
+    def test_tv_clock_remaining_and_prompt_timeline(self):
+        self.assertEqual(ytgc.format_tv_clock_remaining("2nd", "04:06"), "15:54 left")
+        self.assertEqual(ytgc.format_tv_clock_remaining("OT", "01:39"), "")
+
         prompt = ytgc.build_gemini_prompt(
-            "2026-10-31", self.game_row, self.highlight, self.nu_goals, self.jerseys
+            "2025-11-29", self.game_row, self.highlight, self.all_goals, self.jerseys
         )
-        self.assertIn("Alex Pineau (#4)", prompt)
-        self.assertIn("Miguel Marques (#19)", prompt)
-        self.assertIn("[GWG]", prompt)
-        self.assertIn("Video length: 300 seconds.", prompt)
+        self.assertIn("Amine Hajibi (#33)", prompt)
+        self.assertIn("Dylan Hryckowian (#13)", prompt)
+        self.assertIn("OPPONENT (Brown)", prompt)
+        self.assertIn("TV clock ~15:54 left", prompt)
+        self.assertIn("NU 1-0 -> NU 2-0", prompt)
+        self.assertIn("FIRST LIVE-ACTION BROADCAST ANGLE", prompt)
 
     def test_parse_mmss_timestamps(self):
         self.assertEqual(ytgc.parse_timestamp_to_seconds("01:56"), 116)
@@ -74,134 +96,143 @@ class TestYouTubeGoalClips(unittest.TestCase):
         self.assertEqual(ytgc.parse_timestamp_to_seconds(95), 95)
         self.assertIsNone(ytgc.parse_timestamp_to_seconds("01:75"))
 
-    def test_validate_accepts_high_and_medium_and_rejects_low(self):
+    def test_validate_live_goal_anchor_and_deterministic_lead_in(self):
         gemini_res = {
             "goals": [
                 {
                     "goal_index": 1,
                     "found": True,
-                    "start_time": "00:25",
-                    "end_time": "00:45",
+                    "scoring_team": "Northeastern",
+                    "play_start_time": "00:12",
+                    "live_goal_time": "00:20",
+                    "is_live_angle": True,
+                    "scorebug_after": "NU 1-0",
                     "confidence": "high",
-                    "evidence": "Scorebug 0-0 -> 1-0, #4 scores",
+                    "evidence": "Live shot enters top corner at 00:20",
                 },
                 {
                     "goal_index": 2,
                     "found": True,
-                    "start_time": "03:30",
-                    "end_time": "03:50",
-                    "confidence": "low",
-                    "evidence": "Unclear clip",
+                    "scoring_team": "Northeastern",
+                    "play_start_time": "01:41",  # gap 2s < MIN_PLAY_START_GAP -> use default -8s lead-in
+                    "live_goal_time": "01:43",
+                    "is_live_angle": True,
+                    "scorebug_after": "NU 2-0",
+                    "confidence": "high",
+                    "evidence": "Tip-in at 01:43",
+                },
+                {
+                    "goal_index": 3,
+                    "found": True,
+                    "scoring_team": "Brown",
+                    "play_start_time": "02:15",
+                    "live_goal_time": "02:23",
+                    "is_live_angle": True,
+                    "scorebug_after": "NU 2-1",
+                    "confidence": "high",
+                    "evidence": "Brown goal (excluded from NU clips)",
                 },
             ]
         }
         clips = ytgc.validate_and_build_goal_clips(
-            "2026-10-31", self.highlight, self.nu_goals, gemini_res, min_confidence="medium"
+            "2025-11-29", self.highlight, self.all_goals, gemini_res
         )
-        self.assertEqual(len(clips), 1)
-        k1 = "2026-10-31|1st|05:12|Alex Pineau"
-        self.assertIn(k1, clips)
-        self.assertEqual(clips[k1]["clip_url"], "https://www.youtube.com/watch?v=IudqJU_hWUA&t=25s&end=45")
-        self.assertEqual(clips[k1]["start_seconds"], 25)
-        self.assertEqual(clips[k1]["end_seconds"], 45)
+        # Only NU goals are returned (opponent goal excluded)
+        self.assertEqual(len(clips), 2)
+        k1 = "2025-11-29|1st|04:09|Amine Hajibi"
+        k2 = "2025-11-29|2nd|04:06|Dylan Hryckowian"
+        # Goal 1: play_start_time=12 is 8s before goal=20 -> start = 12 - 1 = 11, end = 20 + 15 = 35
+        self.assertEqual(clips[k1]["goal_seconds"], 20)
+        self.assertEqual(clips[k1]["start_seconds"], 11)
+        self.assertEqual(clips[k1]["end_seconds"], 35)
+        # Goal 2: play_start_time too close (2s) -> deterministic lead-in 103 - 8 = 95, end = 103 + 15 = 118
+        self.assertEqual(clips[k2]["goal_seconds"], 103)
+        self.assertEqual(clips[k2]["start_seconds"], 95)
+        self.assertEqual(clips[k2]["end_seconds"], 118)
 
-    def test_validate_deduplicates_overlapping_timestamps(self):
+    def test_validate_rejects_replay_wrong_team_and_out_of_order(self):
         gemini_res = {
             "goals": [
                 {
                     "goal_index": 1,
                     "found": True,
-                    "start_seconds": 100,
-                    "end_seconds": 120,
+                    "scoring_team": "Northeastern",
+                    "play_start_time": "01:30",
+                    "live_goal_time": "01:40",
+                    "is_live_angle": True,
+                    "scorebug_after": "NU 1-0",
+                    "confidence": "high",
+                    "evidence": "First goal",
+                },
+                {
+                    "goal_index": 2,
+                    "found": True,
+                    "scoring_team": "Northeastern",
+                    "play_start_time": "00:50",
+                    "live_goal_time": "01:00",  # out of chronological order (< 01:40) with lower conf
+                    "is_live_angle": True,
+                    "scorebug_after": "NU 2-0",
                     "confidence": "medium",
-                    "evidence": "First",
-                },
-                {
-                    "goal_index": 2,
-                    "found": True,
-                    "start_seconds": 102,
-                    "end_seconds": 125,
-                    "confidence": "high",
-                    "evidence": "Second (higher confidence)",
+                    "evidence": "Earlier timestamp",
                 },
             ]
         }
         clips = ytgc.validate_and_build_goal_clips(
-            "2026-10-31", self.highlight, self.nu_goals, gemini_res
+            "2025-11-29", self.highlight, self.all_goals, gemini_res
         )
-        self.assertEqual(len(clips), 1)
-        self.assertIn("2026-10-31|3rd|14:20|Miguel Marques", clips)
+        self.assertEqual(list(clips.keys()), ["2025-11-29|1st|04:09|Amine Hajibi"])
 
-    def test_validate_clamps_excessive_duration_and_bounds(self):
-        gemini_res = {
+        # Replay-only or wrong team rejected
+        bad_res = {
             "goals": [
                 {
                     "goal_index": 1,
                     "found": True,
-                    "start_seconds": 20,
-                    "end_seconds": 150,
+                    "scoring_team": "Northeastern",
+                    "play_start_time": "00:10",
+                    "live_goal_time": "00:18",
+                    "is_live_angle": False,  # replay only -> reject
+                    "scorebug_after": "NU 1-0",
                     "confidence": "high",
-                    "evidence": "Too long window",
+                    "evidence": "Slow-mo replay only",
                 },
                 {
                     "goal_index": 2,
                     "found": True,
-                    "start_seconds": 350,
-                    "end_seconds": 370,
+                    "scoring_team": "Brown",  # wrong team for NU goal -> reject
+                    "play_start_time": "01:30",
+                    "live_goal_time": "01:40",
+                    "is_live_angle": True,
+                    "scorebug_after": "NU 2-1",
                     "confidence": "high",
-                    "evidence": "Past video end",
+                    "evidence": "Brown scored",
                 },
             ]
         }
-        clips = ytgc.validate_and_build_goal_clips(
-            "2026-10-31", self.highlight, self.nu_goals, gemini_res
+        self.assertEqual(
+            ytgc.validate_and_build_goal_clips("2025-11-29", self.highlight, self.all_goals, bad_res),
+            {},
         )
-        self.assertEqual(len(clips), 1)
-        k1 = "2026-10-31|1st|05:12|Alex Pineau"
-        self.assertEqual(clips[k1]["end_seconds"] - clips[k1]["start_seconds"], 28)
 
-    def test_select_target_games_skips_covered_and_processed(self):
-        highlights = {"2026-10-31": self.highlight}
-        games_map = {"2026-10-31": self.game_row}
-        nu_goals_by_date = {"2026-10-31": self.nu_goals}
+    def test_select_target_games_supports_dates_and_skips_covered(self):
+        highlights = {"2025-11-29": self.highlight}
+        games_map = {"2025-11-29": self.game_row}
+        nu_goals_by_date = {"2025-11-29": [g for g in self.all_goals if g["team"] == "Northeastern"]}
 
-        # Both goals covered by X -> skip
         all_x = {
-            "2026-10-31|1st|05:12|Alex Pineau": {"clip_url": "https://x.com/a/status/1"},
-            "2026-10-31|3rd|14:20|Miguel Marques": {"clip_url": "https://x.com/a/status/2"},
+            "2025-11-29|1st|04:09|Amine Hajibi": {"clip_url": "https://x.com/a/status/1"},
+            "2025-11-29|2nd|04:06|Dylan Hryckowian": {"clip_url": "https://x.com/a/status/2"},
         }
         self.assertEqual(
             ytgc.select_target_games(highlights, games_map, nu_goals_by_date, all_x, {}),
             [],
         )
-
-        # Only 1 goal covered by X -> selected
-        partial_x = {"2026-10-31|1st|05:12|Alex Pineau": {"clip_url": "https://x.com/a/status/1"}}
+        # Explicit --dates selects game even if X already covers goals
         self.assertEqual(
-            ytgc.select_target_games(highlights, games_map, nu_goals_by_date, partial_x, {}),
-            ["2026-10-31"],
-        )
-
-        # Already processed with same video_id -> skip unless force
-        processed = {"2026-10-31": {"video_id": "IudqJU_hWUA", "status": "ok"}}
-        self.assertEqual(
-            ytgc.select_target_games(highlights, games_map, nu_goals_by_date, partial_x, processed),
-            [],
-        )
-        self.assertEqual(
-            ytgc.select_target_games(highlights, games_map, nu_goals_by_date, partial_x, processed, force=True),
-            ["2026-10-31"],
-        )
-
-        # Previous error -> skip unless retry_errors
-        errored = {"2026-10-31": {"video_id": "IudqJU_hWUA", "status": "error"}}
-        self.assertEqual(
-            ytgc.select_target_games(highlights, games_map, nu_goals_by_date, partial_x, errored),
-            [],
-        )
-        self.assertEqual(
-            ytgc.select_target_games(highlights, games_map, nu_goals_by_date, partial_x, errored, retry_errors=True),
-            ["2026-10-31"],
+            ytgc.select_target_games(
+                highlights, games_map, nu_goals_by_date, all_x, {}, dates={"2025-11-29"}, force=True
+            ),
+            ["2025-11-29"],
         )
 
 

@@ -41,6 +41,11 @@ on:
         required: false
         type: string
         default: ''
+      youtube_goal_clips_dates:
+        description: '(Optional) Exact YYYY-MM-DD dates to (re-)extract, e.g. 2025-11-29,2025-11-21,2025-10-04,2025-03-20'
+        required: false
+        type: string
+        default: ''
       youtube_goal_clips_max_games:
         description: '(Optional) Max YouTube games to analyze in this run (default 35 on backfill, 0 = unlimited)'
         required: false
@@ -141,6 +146,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YT_GOAL_MODE: ${{ inputs.youtube_goal_clips_mode }}
           YT_GOAL_SEASON: ${{ inputs.youtube_goal_clips_season }}
+          YT_GOAL_DATES: ${{ inputs.youtube_goal_clips_dates }}
           YT_GOAL_MAX_GAMES: ${{ inputs.youtube_goal_clips_max_games }}
         run: |
           MODE="${YT_GOAL_MODE:-auto}"
@@ -153,7 +159,9 @@ jobs:
             exit 0
           fi
           ARGS=()
-          if [ -n "$YT_GOAL_SEASON" ]; then
+          if [ -n "$YT_GOAL_DATES" ]; then
+            ARGS+=(--dates "$YT_GOAL_DATES" --force)
+          elif [ -n "$YT_GOAL_SEASON" ]; then
             ARGS+=(--season "$YT_GOAL_SEASON")
           elif [ "$MODE" = "backfill" ]; then
             ARGS+=(--backfill --retry-errors)

@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
 """YouTube Goal Clip Timestamp Extractor for Northeastern Men's Ice Hockey.
 
-Uses Gemini's native YouTube video understanding (visual scorebug, jerseys,
-lower-third graphics, and broadcast commentary) to locate exact timestamps for
-Northeastern goals inside full-game YouTube highlight videos indexed in
-`backend/game_highlights.json`.
+Uses Gemini's native YouTube video understanding (`gemini-3.8-flash` at medium
+frame resolution) to locate exact live-action goal timestamps inside full-game
+YouTube highlight videos indexed in `backend/game_highlights.json`.
 
-Writes matched goal clips to `backend/youtube_goal_clips.json` so they fill in
-goals that do not already have an X/Twitter clip in `backend/moment_clips.json`.
+Design for high timestamp accuracy:
+  1. Supplies the COMPLETE chronological scoring log for the game (BOTH
+     Northeastern and opponent goals) with pre-computed TV scorebug clock
+     remaining (`20:00 - elapsed`) and `score_before -> score_after`.
+  2. Anchors every goal on `live_goal_time` (exact `MM:SS` when the puck enters
+     the net on the FIRST live broadcast angle — never a slow-mo replay) and
+     computes deterministic lead-in/trail-out padding in Python.
+  3. Validates `MM:SS` parsing, `is_live_angle`, `scoring_team`, and strict
+     chronological monotonicity across the entire game before accepting clips.
+
+Writes matched NU goal clips to `backend/youtube_goal_clips.json` so they fill
+in goals without an X/Twitter clip in `backend/moment_clips.json`.
 
 Usage examples:
   python3 scripts/fetch_youtube_goal_clips.py --dry-run --backfill
-  GEMINI_API_KEY=... python3 scripts/fetch_youtube_goal_clips.py --since-days 21
-  GEMINI_API_KEY=... python3 scripts/fetch_youtube_goal_clips.py --backfill --max-games 30
-  GEMINI_API_KEY=... python3 scripts/fetch_youtube_goal_clips.py --season 2025-26,2024-25
+  GEMINI_API_KEY=... python3 scripts/fetch_youtube_goal_clips.py --dates 2025-11-29,2025-11-21,2025-10-04,2025-03-20 --force
+  GEMINI_API_KEY=... python3 scripts/fetch_youtube_goal_clips.py --backfill --max-games 35
 """
 
 from __future__ import annotations
@@ -41,12 +49,20 @@ DEFAULT_MOMENT_CLIPS_JSON = REPO_ROOT / "backend" / "moment_clips.json"
 DEFAULT_OUTPUT_JSON = REPO_ROOT / "backend" / "youtube_goal_clips.json"
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_MODEL = os.getenv("GEMINI_VIDEO_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+DEFAULT_MODEL_LADDER: tuple[str, ...] = (
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite",
+)
+DEFAULT_MODEL = os.getenv("GEMINI_VIDEO_MODEL", DEFAULT_MODEL_LADDER[0]).strip() or DEFAULT_MODEL_LADDER[0]
 USER_AGENT = "NortheasternHockeyStats/1.0 (+https://northeasternhockeystats.com)"
 
-
-class FatalGeminiError(RuntimeError):
-    """Raised on fatal API key / model errors so we abort instead of recording per-game errors."""
+# Deterministic clip padding around the live goal moment (seconds)
+DEFAULT_LEAD_IN_SECONDS = 8
+MIN_PLAY_START_GAP = 5
+MAX_PLAY_START_GAP = 14
+DEFAULT_TRAIL_OUT_SECONDS = 15
 
 CONFIDENCE_RANK = {"high": 3, "medium": 2, "low": 1}
 
@@ -60,8 +76,11 @@ RESPONSE_SCHEMA: dict[str, Any] = {
                 "properties": {
                     "goal_index": {"type": "INTEGER"},
                     "found": {"type": "BOOLEAN"},
-                    "start_time": {"type": "STRING"},
-                    "end_time": {"type": "STRING"},
+                    "scoring_team": {"type": "STRING"},
+                    "play_start_time": {"type": "STRING"},
+                    "live_goal_time": {"type": "STRING"},
+                    "is_live_angle": {"type": "BOOLEAN"},
+                    "scorebug_after": {"type": "STRING"},
                     "confidence": {
                         "type": "STRING",
                         "enum": ["high", "medium", "low"],
@@ -71,8 +90,11 @@ RESPONSE_SCHEMA: dict[str, Any] = {
                 "required": [
                     "goal_index",
                     "found",
-                    "start_time",
-                    "end_time",
+                    "scoring_team",
+                    "play_start_time",
+                    "live_goal_time",
+                    "is_live_angle",
+                    "scorebug_after",
                     "confidence",
                     "evidence",
                 ],
@@ -81,6 +103,14 @@ RESPONSE_SCHEMA: dict[str, Any] = {
     },
     "required": ["goals"],
 }
+
+
+class FatalGeminiError(RuntimeError):
+    """Raised on fatal API key / auth errors so we abort instead of recording per-game errors."""
+
+
+class ModelUnavailableError(RuntimeError):
+    """Raised when a specific model ID is 404/unavailable so the ladder can try the next model."""
 
 
 def parse_timestamp_to_seconds(val: Any) -> int | None:
@@ -105,7 +135,25 @@ def parse_timestamp_to_seconds(val: Any) -> int | None:
     return None
 
 
-def _is_northeastern_team(team: str) -> bool:
+def format_mmss(seconds: int) -> str:
+    s = max(0, int(seconds))
+    return f"{s // 60:02d}:{s % 60:02d}"
+
+
+def format_tv_clock_remaining(period: str, elapsed_time: str) -> str:
+    """Convert elapsed period time (e.g. '04:06' in '2nd') to NCAA TV countdown clock ('15:54 left')."""
+    per = (period or "").strip().lower()
+    if per not in ("1st", "2nd", "3rd"):
+        return ""
+    m = re.match(r"^(\d{1,2}):(\d{2})(?:\.\d+)?$", (elapsed_time or "").strip())
+    if not m:
+        return ""
+    elapsed_s = int(m.group(1)) * 60 + int(m.group(2))
+    rem_s = max(0, 20 * 60 - elapsed_s)
+    return f"{rem_s // 60:02d}:{rem_s % 60:02d} left"
+
+
+def is_northeastern_team(team: str) -> bool:
     low = (team or "").strip().lower()
     return "northeastern" in low or low in ("nu", "neu", "huskies")
 
@@ -126,19 +174,25 @@ def load_games(games_csv: Path) -> dict[str, dict[str, str]]:
     return games
 
 
-def load_nu_goals_by_date(goals_csv: Path) -> dict[str, list[dict[str, str]]]:
+def load_all_goals_by_date(goals_csv: Path) -> dict[str, list[dict[str, str]]]:
+    """Load ALL goals (both Northeastern and opponent) per date in chronological boxscore order."""
     by_date: dict[str, list[dict[str, str]]] = {}
     if not goals_csv.is_file():
         return by_date
     with goals_csv.open("r", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
-            if not _is_northeastern_team(row.get("team", "")):
-                continue
             d = (row.get("date") or "").strip()
-            if not d:
-                continue
-            by_date.setdefault(d, []).append(row)
+            if d:
+                by_date.setdefault(d, []).append(row)
     return by_date
+
+
+def load_nu_goals_by_date(goals_csv: Path) -> dict[str, list[dict[str, str]]]:
+    all_by_date = load_all_goals_by_date(goals_csv)
+    return {
+        d: [g for g in glist if is_northeastern_team(g.get("team", ""))]
+        for d, glist in all_by_date.items()
+    }
 
 
 def load_roster_jerseys(rosters_csv: Path) -> dict[tuple[str, str], str]:
@@ -170,7 +224,7 @@ def build_gemini_prompt(
     date_str: str,
     game_row: dict[str, str],
     highlight: dict[str, Any],
-    nu_goals: list[dict[str, str]],
+    all_goals: list[dict[str, str]],
     jerseys: dict[tuple[str, str], str],
 ) -> str:
     season = (game_row.get("season") or highlight.get("season") or "").strip()
@@ -178,41 +232,65 @@ def build_gemini_prompt(
     nu_score = (game_row.get("nu_goals") or "").strip()
     opp_score = (game_row.get("opp_goals") or "").strip()
     duration = highlight.get("duration_seconds")
-    dur_note = f"Video length: {int(duration)} seconds.\n" if isinstance(duration, (int, float)) and duration > 0 else ""
+    dur_note = (
+        f"Video length: {format_mmss(int(duration))} ({int(duration)} seconds)."
+        if isinstance(duration, (int, float)) and duration > 0
+        else ""
+    )
 
     lines = [
-        "You are an expert NCAA Men's Ice Hockey video analyst.",
-        f"Watch this YouTube highlight video for Northeastern vs. {opponent} on {date_str} (Final: Northeastern {nu_score} - {opponent} {opp_score}).",
-        dur_note.rstrip(),
+        "You are a precision NCAA Men's Ice Hockey video logger.",
+        f"Watch this full YouTube highlight video for Northeastern vs. {opponent} on {date_str} (Final: Northeastern {nu_score} - {opponent} {opp_score}).",
+        dur_note,
         "",
-        "Locate the EXACT timestamp window in this video for each of the following Northeastern goals (listed in chronological game order):",
+        "Below is the COMPLETE chronological scoring timeline of the game (BOTH Northeastern and opponent goals).",
+        "Locate EVERY goal that appears in the video in chronological order so the scorebug progression stays 100% aligned:",
     ]
 
-    for idx, g in enumerate(nu_goals, start=1):
+    prev_nu = 0
+    prev_opp = 0
+    for idx, g in enumerate(all_goals, start=1):
+        is_nu = is_northeastern_team(g.get("team", ""))
+        team_tag = "NORTHEASTERN" if is_nu else f"OPPONENT ({opponent})"
         scorer = (g.get("scorer") or "").strip()
-        num = jerseys.get((season, scorer.lower()), "")
+        num = jerseys.get((season, scorer.lower()), "") if is_nu else ""
         num_str = f" (#{num})" if num else ""
         a1 = (g.get("primary_assist") or "").strip()
         a2 = (g.get("secondary_assist") or "").strip()
         assists = ", ".join(a for a in (a1, a2) if a) or "Unassisted"
         strength = (g.get("strength") or "EV").strip()
         gwg = " [GWG]" if str(g.get("is_gwg") or "0").strip() == "1" else ""
-        score_after = f"NU {g.get('nu_score_after', '?')}-{g.get('opp_score_after', '?')} {opponent}"
+        per = (g.get("period") or "").strip()
+        tm = (g.get("time") or "").strip()
+        tv_rem = format_tv_clock_remaining(per, tm)
+        clock_str = f"{per} {tm} elapsed (TV clock ~{tv_rem})" if tv_rem else f"{per} {tm}"
+
+        try:
+            nu_after = int(g.get("nu_score_after") or prev_nu)
+            opp_after = int(g.get("opp_score_after") or prev_opp)
+        except ValueError:
+            nu_after, opp_after = prev_nu, prev_opp
+
+        score_prog = f"NU {prev_nu}-{prev_opp} -> NU {nu_after}-{opp_after}"
         lines.append(
-            f"{idx}. Period: {g.get('period', '')} | Game Clock: {g.get('time', '')} | "
-            f"Scorer: {scorer}{num_str} | Assists: {assists} | Strength: {strength}{gwg} | Score after goal: {score_after}"
+            f"{idx}. [{team_tag}] {clock_str} | {scorer}{num_str} (Assists: {assists}) | {strength}{gwg} | Score: {score_prog}"
         )
+        prev_nu, prev_opp = nu_after, opp_after
 
     lines.extend([
         "",
-        "STRICT RULES:",
-        "- Use BOTH visual cues (on-screen scorebug changes, jersey numbers, period/clock overlay, goal celebration, lower-third scorer graphic) AND audio play-by-play commentary when available.",
-        "- Set `start_time` (in exact `MM:SS` video timestamp format, e.g. `01:42`) to 3 to 5 seconds BEFORE the puck enters the net (showing the setup/shot).",
-        "- Set `end_time` (in exact `MM:SS` video timestamp format, e.g. `02:00`) to 10 to 18 seconds AFTER the goal (including celebration/replay, max 35 seconds total).",
-        "- Do NOT guess. If a goal is NOT shown in this highlight video (e.g., skipped in a short recap), set `found: false`, `start_time: \"00:00\"`, `end_time: \"00:00\"`, `confidence: \"low\"`.",
-        "- Do NOT confuse opponent goals with Northeastern goals. Verify the scorebug or commentary confirms Northeastern scored.",
-        "- Do NOT map two different goals to the same video timestamp.",
-        "- Return JSON matching the schema with one entry per `goal_index` (1..N).",
+        "CRITICAL TIMING & ACCURACY RULES:",
+        "1. ALL timestamps MUST be exact `MM:SS` video player timestamps (e.g. `01:41`, `04:54`, `07:23`). Never output raw seconds.",
+        "2. `live_goal_time`: Report the EXACT `MM:SS` second when the puck crosses the goal line / enters the net on the **FIRST LIVE-ACTION BROADCAST ANGLE**.",
+        "   - NEVER report a slow-motion replay angle, a second camera replay, a bench celebration, or a later scoreboard graphic!",
+        "   - Highlight videos frequently show the live goal followed 10–25 seconds later by slow-motion replays. You MUST rewind mentally to the FIRST live-action shot where the puck goes in!",
+        "3. `play_start_time`: Report the EXACT `MM:SS` when that live highlight clip / offensive rush starts (typically 5–10 seconds BEFORE `live_goal_time`).",
+        "4. `is_live_angle`: Set `true` ONLY if you clearly saw the FIRST live-action shot entering the net. Set `false` if only a replay or celebration was shown.",
+        "5. `scoring_team`: Must match the team that ACTUALLY scored on screen (`\"Northeastern\"` or the opponent name). Verify via jersey colors, which net the puck enters, scorebug increment, and commentary. NEVER label an opponent goal as Northeastern!",
+        "6. `scorebug_after`: Write the exact score visible on the TV scorebug right after the goal (or `\"not visible\"` if no scorebug is on screen).",
+        "7. Chronological order: Highlights play chronologically through the game, so `live_goal_time` MUST strictly increase as `goal_index` increases.",
+        "8. Do NOT guess. If a goal is skipped in the highlight video, set `found: false`, `play_start_time: \"00:00\"`, `live_goal_time: \"00:00\"`, `is_live_angle: false`, `confidence: \"low\"`.",
+        "9. Return JSON matching the schema with one entry for every `goal_index` (1..N).",
     ])
     return "\n".join(line for line in lines if line is not None)
 
@@ -222,33 +300,40 @@ def call_gemini_for_video(
     model: str,
     video_url: str,
     prompt: str,
+    *,
+    media_resolution: str | None = "MEDIA_RESOLUTION_MEDIUM",
     max_retries: int = 3,
-    timeout: int = 180,
+    timeout: int = 240,
 ) -> dict[str, Any]:
     endpoint = f"{GEMINI_API_BASE}/{urllib.parse.quote(model, safe='')}:generateContent?key={urllib.parse.quote(api_key, safe='')}"
-    payload = {
-        "contents": [
-            {
-                "role": "user",
-                "parts": [
-                    {"fileData": {"fileUri": video_url}},
-                    {"text": prompt},
-                ],
-            }
-        ],
-        "generationConfig": {
-            "temperature": 0.1,
+
+    def _build_body(use_media_res: bool) -> bytes:
+        gen_cfg: dict[str, Any] = {
             "responseMimeType": "application/json",
             "responseSchema": RESPONSE_SCHEMA,
-        },
-    }
-    body = json.dumps(payload).encode("utf-8")
+        }
+        if use_media_res and media_resolution:
+            gen_cfg["mediaResolution"] = media_resolution
+        payload = {
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {"fileData": {"fileUri": video_url}},
+                        {"text": prompt},
+                    ],
+                }
+            ],
+            "generationConfig": gen_cfg,
+        }
+        return json.dumps(payload).encode("utf-8")
 
+    use_media_res = bool(media_resolution)
     last_err: Exception | None = None
     for attempt in range(max_retries):
         req = urllib.request.Request(
             endpoint,
-            data=body,
+            data=_build_body(use_media_res),
             headers={
                 "Content-Type": "application/json",
                 "User-Agent": USER_AGENT,
@@ -262,24 +347,34 @@ def call_gemini_for_video(
             if not candidates:
                 raise RuntimeError(f"Gemini returned no candidates: {str(raw)[:300]}")
             parts = candidates[0].get("content", {}).get("parts") or []
-            text = "".join(str(p.get("text") or "") for p in parts).strip()
+            # Skip thinking parts (thought: true) and concatenate output text parts
+            text = "".join(
+                str(p.get("text") or "")
+                for p in parts
+                if not p.get("thought")
+            ).strip()
             if not text:
                 raise RuntimeError("Gemini returned empty response text")
-            # Strip markdown fences if any slipped through
             text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE | re.DOTALL).strip()
             return json.loads(text)
         except urllib.error.HTTPError as e:
             err_body = ""
             try:
-                err_body = e.read().decode("utf-8", errors="ignore")[:400]
+                err_body = e.read().decode("utf-8", errors="ignore")[:500]
             except Exception:
                 pass
-            last_err = RuntimeError(f"HTTP {e.code}: {err_body}")
-            if e.code in (401, 403) or (e.code == 404 and "models/" in err_body):
+            if e.code == 400 and use_media_res and "mediaResolution" in err_body:
+                print(f"  [fallback] {model} rejected mediaResolution, retrying with default resolution...", flush=True)
+                use_media_res = False
+                continue
+            if e.code in (401, 403):
                 raise FatalGeminiError(f"HTTP {e.code}: {err_body}") from e
+            if e.code == 404 and "models/" in err_body:
+                raise ModelUnavailableError(f"HTTP 404: {err_body}") from e
+            last_err = RuntimeError(f"HTTP {e.code}: {err_body}")
             if e.code in (429, 500, 502, 503, 504) and attempt + 1 < max_retries:
                 backoff = min(60.0, 5.0 * (2 ** attempt))
-                print(f"  [retry] Gemini HTTP {e.code}, waiting {backoff:.0f}s...", flush=True)
+                print(f"  [retry] {model} HTTP {e.code}, waiting {backoff:.0f}s...", flush=True)
                 time.sleep(backoff)
                 continue
             raise last_err from e
@@ -295,14 +390,81 @@ def call_gemini_for_video(
     raise RuntimeError(f"Gemini request failed: {last_err}")
 
 
+def call_gemini_with_fallback(
+    api_key: str,
+    model_ladder: list[str],
+    video_url: str,
+    prompt: str,
+    *,
+    media_resolution: str | None = "MEDIA_RESOLUTION_MEDIUM",
+) -> tuple[str, dict[str, Any]]:
+    """Try models in order; fall back only when a model is unavailable (404) or rate-limited (429)."""
+    last_err: Exception | None = None
+    for idx, model in enumerate(model_ladder):
+        try:
+            res = call_gemini_for_video(
+                api_key,
+                model,
+                video_url,
+                prompt,
+                media_resolution=media_resolution,
+            )
+            return model, res
+        except FatalGeminiError:
+            raise
+        except ModelUnavailableError as e:
+            last_err = e
+            print(f"  [model fallback] {model} unavailable: {e}", flush=True)
+            continue
+        except RuntimeError as e:
+            last_err = e
+            if "HTTP 429" in str(e) and idx + 1 < len(model_ladder):
+                print(f"  [model fallback] {model} rate-limited, trying next model...", flush=True)
+                continue
+            raise
+    raise FatalGeminiError(f"All models in ladder failed ({model_ladder}): {last_err}")
+
+
+def compute_clip_window(
+    goal_s: int,
+    play_start_s: int | None,
+    duration: int | None,
+    *,
+    prev_goal_s: int | None = None,
+    next_goal_s: int | None = None,
+) -> tuple[int, int]:
+    """Compute deterministic [start_s, end_s] around live_goal_time."""
+    if play_start_s is not None and MIN_PLAY_START_GAP <= (goal_s - play_start_s) <= MAX_PLAY_START_GAP:
+        # Subtract 1 extra second so the viewer never misses the start of the pass/shot
+        start_s = max(0, play_start_s - 1)
+    else:
+        start_s = max(0, goal_s - DEFAULT_LEAD_IN_SECONDS)
+
+    if prev_goal_s is not None:
+        # Never bleed back into the previous goal moment
+        start_s = max(start_s, prev_goal_s + 2)
+        if start_s > goal_s:
+            start_s = max(0, goal_s - 3)
+
+    end_s = goal_s + DEFAULT_TRAIL_OUT_SECONDS
+    if next_goal_s is not None and next_goal_s > goal_s:
+        # Don't run past the next goal's lead-in
+        end_s = min(end_s, max(goal_s + 5, next_goal_s - DEFAULT_LEAD_IN_SECONDS))
+    if duration is not None and end_s > duration:
+        end_s = duration
+    if end_s <= start_s:
+        end_s = min(duration, start_s + 15) if duration is not None else start_s + 15
+    return start_s, end_s
+
+
 def validate_and_build_goal_clips(
     date_str: str,
     highlight: dict[str, Any],
-    nu_goals: list[dict[str, str]],
+    all_goals: list[dict[str, str]],
     gemini_result: dict[str, Any],
     min_confidence: str = "medium",
 ) -> dict[str, dict[str, Any]]:
-    """Validate Gemini goal timestamps and return {goal_key: clip_dict}."""
+    """Validate full-game Gemini goal timestamps and return NU-only {goal_key: clip_dict}."""
     min_rank = CONFIDENCE_RANK.get(min_confidence.lower(), 2)
     video_id = str(highlight.get("video_id") or "").strip()
     channel = str(highlight.get("channel") or "").strip()
@@ -315,42 +477,86 @@ def validate_and_build_goal_clips(
     if not isinstance(raw_items, list):
         return {}
 
-    candidates: list[tuple[int, str, dict[str, Any]]] = []
+    # 1. Parse all found goals (NU + opponent) for chronological verification
+    parsed_all: dict[int, dict[str, Any]] = {}
     for item in raw_items:
         if not isinstance(item, dict) or not item.get("found"):
             continue
         idx = item.get("goal_index")
-        if not isinstance(idx, int) or idx < 1 or idx > len(nu_goals):
+        if not isinstance(idx, int) or idx < 1 or idx > len(all_goals):
             continue
         conf = str(item.get("confidence") or "low").strip().lower()
         if CONFIDENCE_RANK.get(conf, 0) < min_rank:
             continue
 
-        start_s = parse_timestamp_to_seconds(
-            item.get("start_time") if item.get("start_time") is not None else item.get("start_seconds")
-        )
-        end_s = parse_timestamp_to_seconds(
-            item.get("end_time") if item.get("end_time") is not None else item.get("end_seconds")
-        )
-        if start_s is None or end_s is None:
+        # Support both new schema (live_goal_time / play_start_time) and legacy fallback
+        raw_goal_ts = item.get("live_goal_time")
+        raw_play_ts = item.get("play_start_time")
+        if raw_goal_ts is None:
+            raw_goal_ts = item.get("start_time") if item.get("start_time") is not None else item.get("start_seconds")
+
+        goal_s = parse_timestamp_to_seconds(raw_goal_ts)
+        play_s = parse_timestamp_to_seconds(raw_play_ts)
+        if goal_s is None or goal_s < 0:
+            continue
+        if duration is not None and goal_s >= duration:
             continue
 
-        if start_s < 0:
-            start_s = 0
-        if duration is not None and start_s >= duration:
+        is_live = item.get("is_live_angle")
+        if is_live is False:
             continue
-        if end_s <= start_s:
-            end_s = start_s + 18
-        if end_s - start_s < 5:
-            end_s = start_s + 15
-        if end_s - start_s > 60:
-            end_s = start_s + 28
-        if duration is not None and end_s > duration:
-            end_s = duration
+
+        g_row = all_goals[idx - 1]
+        is_nu_box = is_northeastern_team(g_row.get("team", ""))
+        reported_team = str(item.get("scoring_team") or "").strip()
+        if is_nu_box and reported_team and not is_northeastern_team(reported_team):
+            # Model itself noticed this clip was an opponent goal -> reject
+            continue
+
+        parsed_all[idx] = {
+            "idx": idx,
+            "is_nu": is_nu_box,
+            "goal_row": g_row,
+            "goal_s": goal_s,
+            "play_s": play_s,
+            "conf": conf,
+            "scorebug_after": str(item.get("scorebug_after") or "").strip()[:80],
+            "evidence": str(item.get("evidence") or "").strip()[:240],
+        }
+
+    # 2. Enforce strict chronological ordering across ALL matched goals (longest increasing pass)
+    #    Drop any goal whose timestamp goes backwards relative to a higher-confidence earlier goal.
+    ordered_indices = sorted(parsed_all.keys())
+    monotonic: list[dict[str, Any]] = []
+    for idx in ordered_indices:
+        cur = parsed_all[idx]
+        if monotonic and cur["goal_s"] <= monotonic[-1]["goal_s"] + 2:
+            # Conflict with previous goal timestamp: keep the higher-confidence one
+            prev = monotonic[-1]
+            if CONFIDENCE_RANK.get(cur["conf"], 0) > CONFIDENCE_RANK.get(prev["conf"], 0):
+                if len(monotonic) < 2 or cur["goal_s"] > monotonic[-2]["goal_s"] + 2:
+                    monotonic[-1] = cur
+            continue
+        monotonic.append(cur)
+
+    # 3. Build NU-only goal clips using neighbors from full timeline to avoid bleed
+    accepted: dict[str, dict[str, Any]] = {}
+    for pos, entry in enumerate(monotonic):
+        if not entry["is_nu"]:
+            continue
+        prev_goal_s = monotonic[pos - 1]["goal_s"] if pos > 0 else None
+        next_goal_s = monotonic[pos + 1]["goal_s"] if pos + 1 < len(monotonic) else None
+        start_s, end_s = compute_clip_window(
+            entry["goal_s"],
+            entry["play_s"],
+            duration,
+            prev_goal_s=prev_goal_s,
+            next_goal_s=next_goal_s,
+        )
         if end_s <= start_s:
             continue
 
-        g = nu_goals[idx - 1]
+        g = entry["goal_row"]
         g_key = make_goal_key(
             date_str,
             str(g.get("period") or ""),
@@ -358,37 +564,23 @@ def validate_and_build_goal_clips(
             str(g.get("scorer") or ""),
         )
         clip_url = f"https://www.youtube.com/watch?v={video_id}&t={start_s}s&end={end_s}"
-        evidence = str(item.get("evidence") or "").strip()[:240]
-
-        clip_entry = {
+        accepted[g_key] = {
             "source": "youtube",
             "video_id": video_id,
             "clip_url": clip_url,
+            "goal_seconds": entry["goal_s"],
             "start_seconds": start_s,
             "end_seconds": end_s,
             "channel": channel,
             "video_title": video_title,
             "embeddable": embeddable,
-            "confidence": conf,
-            "evidence": evidence,
+            "confidence": entry["conf"],
+            "scorebug_after": entry["scorebug_after"],
+            "evidence": entry["evidence"],
             "matched_scorer": str(g.get("scorer") or "").strip(),
             "matched_period": str(g.get("period") or "").strip(),
             "matched_time": str(g.get("time") or "").strip(),
         }
-        candidates.append((idx, g_key, clip_entry))
-
-    # Deduplicate overlapping timestamps (two different goals mapped within <= 3s of each other)
-    candidates.sort(key=lambda x: (-CONFIDENCE_RANK.get(x[2]["confidence"], 0), x[0]))
-    accepted: dict[str, dict[str, Any]] = {}
-    used_starts: list[int] = []
-    for _idx, g_key, clip_entry in candidates:
-        if g_key in accepted:
-            continue
-        s = clip_entry["start_seconds"]
-        if any(abs(s - prev) <= 3 for prev in used_starts):
-            continue
-        accepted[g_key] = clip_entry
-        used_starts.append(s)
 
     return accepted
 
@@ -402,18 +594,21 @@ def select_target_games(
     *,
     since_days: int | None = None,
     seasons: set[str] | None = None,
+    dates: set[str] | None = None,
     force: bool = False,
     retry_errors: bool = False,
     include_already_x_covered: bool = False,
 ) -> list[str]:
     """Return sorted (most recent first) list of game dates to process."""
     cutoff_date: str | None = None
-    if since_days is not None and since_days > 0:
+    if since_days is not None and since_days > 0 and not dates:
         cutoff = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=since_days)
         cutoff_date = cutoff.isoformat()
 
     targets: list[str] = []
     for date_str in sorted(highlights.keys(), reverse=True):
+        if dates and date_str not in dates:
+            continue
         if cutoff_date and date_str < cutoff_date:
             continue
         hl = highlights.get(date_str)
@@ -429,7 +624,7 @@ def select_target_games(
         if not nu_goals:
             continue
 
-        if not include_already_x_covered:
+        if not include_already_x_covered and not dates:
             missing_x = [
                 g for g in nu_goals
                 if make_goal_key(date_str, g.get("period", ""), g.get("time", ""), g.get("scorer", "")) not in x_goals_map
@@ -458,7 +653,7 @@ def build_manifest(
     sorted_processed = dict(sorted(processed_games.items(), reverse=True))
     sorted_goals = dict(sorted(goals_map.items(), reverse=True))
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "model": model,
         "stats": {
@@ -481,10 +676,12 @@ def save_manifest(path: Path, manifest: dict[str, Any]) -> None:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Extract timestamped NU goal clips from YouTube highlight videos via Gemini.")
     p.add_argument("--backfill", action="store_true", help="Process all historical games with YouTube highlights and missing X goal clips.")
-    p.add_argument("--since-days", type=int, default=21, help="Incremental lookback window in days (ignored when --backfill or --season is set).")
+    p.add_argument("--since-days", type=int, default=21, help="Incremental lookback window in days (ignored when --backfill, --season, or --dates is set).")
     p.add_argument("--season", type=str, default="", help="Comma-separated season filter, e.g. 2025-26,2024-25.")
+    p.add_argument("--dates", type=str, default="", help="Comma-separated exact YYYY-MM-DD game dates to process (e.g. 2025-11-29,2025-11-21).")
     p.add_argument("--max-games", type=int, default=0, help="Maximum number of games to query in this run (0 = unlimited).")
-    p.add_argument("--model", type=str, default=DEFAULT_MODEL, help=f"Gemini model ID (default: {DEFAULT_MODEL}).")
+    p.add_argument("--model", type=str, default=DEFAULT_MODEL, help=f"Primary Gemini model ID (default: {DEFAULT_MODEL}).")
+    p.add_argument("--media-resolution", type=str, default="MEDIA_RESOLUTION_MEDIUM", help="Gemini mediaResolution enum (MEDIA_RESOLUTION_LOW, MEDIA_RESOLUTION_MEDIUM, MEDIA_RESOLUTION_HIGH, or empty for default).")
     p.add_argument("--min-confidence", choices=("high", "medium", "low"), default="medium", help="Minimum confidence to accept a goal clip.")
     p.add_argument("--delay", type=float, default=3.0, help="Seconds to sleep between Gemini API requests.")
     p.add_argument("--force", action="store_true", help="Re-process games even if already processed.")
@@ -498,10 +695,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     seasons = {s.strip() for s in args.season.split(",") if s.strip()} or None
-    since_days = None if (args.backfill or seasons) else args.since_days
+    dates = {d.strip() for d in args.dates.split(",") if d.strip()} or None
+    since_days = None if (args.backfill or seasons or dates) else args.since_days
 
     games_map = load_games(DEFAULT_GAMES_CSV)
-    nu_goals_by_date = load_nu_goals_by_date(DEFAULT_GOALS_CSV)
+    all_goals_by_date = load_all_goals_by_date(DEFAULT_GOALS_CSV)
+    nu_goals_by_date = {
+        d: [g for g in glist if is_northeastern_team(g.get("team", ""))]
+        for d, glist in all_goals_by_date.items()
+    }
     jerseys = load_roster_jerseys(DEFAULT_ROSTERS_CSV)
     highlights_data = load_json_safe(DEFAULT_HIGHLIGHTS_JSON)
     highlights = highlights_data.get("games") if isinstance(highlights_data.get("games"), dict) else {}
@@ -520,6 +722,7 @@ def main(argv: list[str] | None = None) -> int:
         processed_games,
         since_days=since_days,
         seasons=seasons,
+        dates=dates,
         force=args.force,
         retry_errors=args.retry_errors,
         include_already_x_covered=args.all_goals,
@@ -542,13 +745,14 @@ def main(argv: list[str] | None = None) -> int:
         for d in targets[:25]:
             gm = games_map.get(d, {})
             hl = highlights[d]
-            n_all = len(nu_goals_by_date.get(d, []))
+            n_nu = len(nu_goals_by_date.get(d, []))
+            n_all = len(all_goals_by_date.get(d, []))
             n_miss = sum(
                 1
                 for g in nu_goals_by_date.get(d, [])
                 if make_goal_key(d, g.get("period", ""), g.get("time", ""), g.get("scorer", "")) not in x_goals_map
             )
-            print(f"  {d} ({gm.get('season', '')}) vs {gm.get('opponent', '')}: {n_miss}/{n_all} missing X | {hl.get('video_id')} ({hl.get('channel', '')})")
+            print(f"  {d} ({gm.get('season', '')}) vs {gm.get('opponent', '')}: {n_miss}/{n_nu} missing X ({n_all} total goals) | {hl.get('video_id')} ({hl.get('channel', '')})")
         if len(targets) > 25:
             print(f"  ... and {len(targets) - 25} more game(s).")
         return 0
@@ -563,39 +767,60 @@ def main(argv: list[str] | None = None) -> int:
         print("ERROR: GEMINI_API_KEY (or GOOGLE_API_KEY) environment variable is not set.", file=sys.stderr)
         return 1
 
+    model_ladder = [args.model] + [m for m in DEFAULT_MODEL_LADDER if m != args.model]
+    media_res = args.media_resolution.strip() or None
+    last_used_model = args.model
     matched_total = 0
+
     for i, date_str in enumerate(targets, start=1):
         hl = highlights[date_str]
         gm = games_map.get(date_str, {})
+        all_goals = all_goals_by_date.get(date_str, [])
         nu_goals = nu_goals_by_date.get(date_str, [])
         vid = str(hl.get("video_id") or "").strip()
         vurl = f"https://www.youtube.com/watch?v={vid}"
-        print(f"[{i}/{len(targets)}] {date_str} vs {gm.get('opponent', '')} ({vid}, {len(nu_goals)} NU goal(s))...", flush=True)
+        print(
+            f"[{i}/{len(targets)}] {date_str} vs {gm.get('opponent', '')} ({vid}, {len(nu_goals)} NU / {len(all_goals)} total goals)...",
+            flush=True,
+        )
 
-        prompt = build_gemini_prompt(date_str, gm, hl, nu_goals, jerseys)
+        prompt = build_gemini_prompt(date_str, gm, hl, all_goals, jerseys)
         now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         try:
-            raw_res = call_gemini_for_video(api_key, args.model, vurl, prompt)
+            used_model, raw_res = call_gemini_with_fallback(
+                api_key,
+                model_ladder,
+                vurl,
+                prompt,
+                media_resolution=media_res,
+            )
+            last_used_model = used_model
             new_clips = validate_and_build_goal_clips(
                 date_str,
                 hl,
-                nu_goals,
+                all_goals,
                 raw_res,
                 min_confidence=args.min_confidence,
             )
-            # Replace any stale clips from this same date before writing fresh results
             for existing_key in [k for k in goals_map if k.startswith(f"{date_str}|")]:
                 goals_map.pop(existing_key, None)
             goals_map.update(new_clips)
             matched_total += len(new_clips)
             processed_games[date_str] = {
                 "video_id": vid,
+                "model": used_model,
                 "processed_at": now_iso,
                 "goals_requested": len(nu_goals),
                 "goals_matched": len(new_clips),
                 "status": "ok",
             }
-            print(f"  -> matched {len(new_clips)}/{len(nu_goals)} goal clip(s)", flush=True)
+            print(f"  -> [{used_model}] matched {len(new_clips)}/{len(nu_goals)} NU goal clip(s)", flush=True)
+            for gk, c in new_clips.items():
+                scorer = gk.split("|")[3]
+                print(
+                    f"     • {scorer}: goal@{format_mmss(c['goal_seconds'])} -> clip {format_mmss(c['start_seconds'])}-{format_mmss(c['end_seconds'])} ({c['confidence']}, scorebug={c.get('scorebug_after') or '?'})",
+                    flush=True,
+                )
         except FatalGeminiError as e:
             print(f"  -> FATAL GEMINI ERROR (aborting run): {e}", file=sys.stderr, flush=True)
             return 1
@@ -610,8 +835,7 @@ def main(argv: list[str] | None = None) -> int:
                 "error": str(e)[:200],
             }
 
-        # Checkpoint after every game so partial runs are 100% resumable
-        save_manifest(args.output, build_manifest(processed_games, goals_map, args.model))
+        save_manifest(args.output, build_manifest(processed_games, goals_map, last_used_model))
 
         if i < len(targets) and args.delay > 0:
             time.sleep(args.delay)
