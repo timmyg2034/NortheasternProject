@@ -232,6 +232,89 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         self.assertEqual(len(multi_slices), 2)
         self.assertEqual([s.year for s, _ in multi_slices], [2025, 2024])
 
+    def test_matches_plural_surname_and_period_fallback_while_excluding_saves(self) -> None:
+        games_by_date = {
+            dt.date(2026, 10, 31): [
+                {"date": "2026-10-31", "season": "2026-27", "opponent": "Boston College"}
+            ]
+        }
+        goals_by_date = {
+            "2026-10-31": [
+                fxc.GoalEvent(
+                    date="2026-10-31",
+                    season="2026-27",
+                    opponent="Boston College",
+                    period="2nd",
+                    time="08:29",
+                    team="Northeastern",
+                    scorer="Jacob Mathieu",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=False,
+                    nu_score_after=1,
+                    opp_score_after=1,
+                ),
+                fxc.GoalEvent(
+                    date="2026-10-31",
+                    season="2026-27",
+                    opponent="Boston College",
+                    period="2nd",
+                    time="13:20",
+                    team="Northeastern",
+                    scorer="Amine Hajibi",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=False,
+                    nu_score_after=2,
+                    opp_score_after=1,
+                ),
+            ]
+        }
+        posts = [
+            fxc.XPost(
+                post_id="2116687510352875662",
+                post_url="https://x.com/GoNUmhockey/status/2116687510352875662",
+                handle="GoNUmhockey",
+                text="2nd | There's a case of the heebie-Hajibis going around this weekend.",
+                date_posted="2026-11-01T00:15:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=50,
+                views=2000,
+            ),
+            fxc.XPost(
+                post_id="2116685760573157551",
+                post_url="https://x.com/GoNUmhockey/status/2116685760573157551",
+                handle="GoNUmhockey",
+                text="2nd | LZ's going as a brick wall for Halloween.",
+                date_posted="2026-11-01T00:10:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=40,
+                views=1500,
+            ),
+            fxc.XPost(
+                post_id="2116684331686973474",
+                post_url="https://x.com/GoNUmhockey/status/2116684331686973474",
+                handle="GoNUmhockey",
+                text="2nd | Put that one where mom keeps the extra candy.",
+                date_posted="2026-11-01T00:05:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=60,
+                views=2500,
+            ),
+        ]
+        game_clips, goal_clips = fxc.match_posts_to_games_and_goals(
+            posts, games_by_date, goals_by_date, require_video=True
+        )
+        self.assertIn("2026-10-31|2nd|13:20|Amine Hajibi", goal_clips)
+        self.assertIn("2026-10-31|2nd|08:29|Jacob Mathieu", goal_clips)
+        by_id = {c["post_id"]: c for c in game_clips["2026-10-31"]}
+        self.assertEqual(by_id["2116685760573157551"]["clip_type"], "save")
+
 
 if __name__ == "__main__":
     unittest.main()
