@@ -445,7 +445,7 @@ def _compute_dataset_version(data_dir: Path) -> str:
         stat = csv_path.stat()
         h.update(f"{csv_path.name}:{stat.st_size}:{stat.st_mtime_ns}|".encode("utf-8"))
     backend_dir = Path(__file__).resolve().parent
-    for clip_file in ("moment_clips.json", "game_highlights.json"):
+    for clip_file in ("moment_clips.json", "game_highlights.json", "youtube_goal_clips.json"):
         p = backend_dir / clip_file
         if p.is_file():
             stat = p.stat()
@@ -3599,6 +3599,10 @@ _MOMENT_CLIPS_PATH = Path(__file__).resolve().parent / "moment_clips.json"
 _MOMENT_CLIPS_CACHE: dict[str, Any] = {"mtime": None, "data": None}
 _MOMENT_CLIPS_LOCK = threading.Lock()
 
+_YOUTUBE_GOAL_CLIPS_PATH = Path(__file__).resolve().parent / "youtube_goal_clips.json"
+_YOUTUBE_GOAL_CLIPS_CACHE: dict[str, Any] = {"mtime": None, "data": None}
+_YOUTUBE_GOAL_CLIPS_LOCK = threading.Lock()
+
 
 def _get_moment_clips_data() -> dict[str, Any]:
     """Return mtime-cached X/Twitter moment clips manifest ({games: ..., goals: ...})."""
@@ -3628,23 +3632,74 @@ def _get_moment_clips_data() -> dict[str, Any]:
         return data
 
 
+def _get_youtube_goal_clips_data() -> dict[str, Any]:
+    """Return mtime-cached YouTube timestamped goal clips manifest ({goals: ...})."""
+    try:
+        mtime = _YOUTUBE_GOAL_CLIPS_PATH.stat().st_mtime if _YOUTUBE_GOAL_CLIPS_PATH.is_file() else None
+    except OSError:
+        mtime = None
+
+    with _YOUTUBE_GOAL_CLIPS_LOCK:
+        if _YOUTUBE_GOAL_CLIPS_CACHE["data"] is not None and _YOUTUBE_GOAL_CLIPS_CACHE["mtime"] == mtime:
+            return _YOUTUBE_GOAL_CLIPS_CACHE["data"]
+
+        data: dict[str, Any] = {"goals": {}}
+        if mtime is not None:
+            try:
+                raw = json.loads(_YOUTUBE_GOAL_CLIPS_PATH.read_text(encoding="utf-8"))
+                if isinstance(raw, dict) and isinstance(raw.get("goals"), dict):
+                    data["goals"] = raw["goals"]
+            except Exception:
+                pass
+
+        _YOUTUBE_GOAL_CLIPS_CACHE["mtime"] = mtime
+        _YOUTUBE_GOAL_CLIPS_CACHE["data"] = data
+        return data
+
+
+def _format_yt_timestamp(seconds: Any) -> str:
+    try:
+        s = max(0, int(seconds))
+    except (TypeError, ValueError):
+        return ""
+    return f"{s // 60}:{s % 60:02d}"
+
+
 def _attach_moment_clips_to_boxscore(
     date_str: str,
     goals_records: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Attach matched X/Twitter clip URLs onto boxscore goal rows and return game-level clips."""
+    """Attach matched X/Twitter (primary) or timestamped YouTube (fallback) clip URLs onto boxscore goal rows."""
     clips_data = _get_moment_clips_data()
     goals_map = clips_data.get("goals") or {}
     games_map = clips_data.get("games") or {}
+    yt_goals_map = (_get_youtube_goal_clips_data().get("goals") or {})
 
     for gl in goals_records:
         g_key = f"{date_str}|{str(gl.get('period', '')).strip()}|{str(gl.get('time', '')).strip()}|{str(gl.get('scorer', '')).strip()}"
         clip = goals_map.get(g_key)
         if isinstance(clip, dict) and clip.get("clip_url"):
+            gl["clip_source"] = "x"
             gl["clip_url"] = str(clip["clip_url"])
             gl["clip_post_id"] = str(clip.get("post_id") or "")
             gl["clip_handle"] = str(clip.get("handle") or "")
             gl["clip_text"] = str(clip.get("text") or "")
+            continue
+
+        yt_clip = yt_goals_map.get(g_key)
+        if isinstance(yt_clip, dict) and yt_clip.get("clip_url") and yt_clip.get("video_id"):
+            start_s = yt_clip.get("start_seconds")
+            end_s = yt_clip.get("end_seconds")
+            ts_label = _format_yt_timestamp(start_s)
+            ch = str(yt_clip.get("channel") or "YouTube")
+            gl["clip_source"] = "youtube"
+            gl["clip_url"] = str(yt_clip["clip_url"])
+            gl["clip_video_id"] = str(yt_clip["video_id"])
+            gl["clip_start"] = int(start_s) if start_s is not None else None
+            gl["clip_end"] = int(end_s) if end_s is not None else None
+            gl["clip_embeddable"] = bool(yt_clip.get("embeddable", True))
+            gl["clip_handle"] = ch
+            gl["clip_text"] = f"YouTube Highlights ({ts_label}) • {ch}" if ts_label else f"YouTube Highlights • {ch}"
 
     raw_game_clips = games_map.get(date_str)
     game_clips: list[dict[str, Any]] = []
@@ -3681,10 +3736,11 @@ def _get_player_clips(
     ds: HockeyDatasets,
     goalie_dates: set[str],
 ) -> list[dict[str, Any]]:
-    """Return reverse-chronological list of X video clips for a player (goals for skaters, saves/goals for goalies)."""
+    """Return reverse-chronological list of X and timestamped YouTube video clips for a player."""
     clips_data = _get_moment_clips_data()
     goals_map = clips_data.get("goals") or {}
     games_map = clips_data.get("games") or {}
+    yt_goals_map = (_get_youtube_goal_clips_data().get("goals") or {})
     target_low = canonical_name.strip().lower()
 
     game_lookup: dict[str, dict[str, str]] = {}
@@ -3717,6 +3773,7 @@ def _get_player_clips(
 
     results: list[dict[str, Any]] = []
     seen_post_ids: set[str] = set()
+    seen_goal_keys: set[str] = set()
 
     for gk, c in goals_map.items():
         if not isinstance(c, dict) or not c.get("clip_url"):
@@ -3727,12 +3784,14 @@ def _get_player_clips(
         d_str, per, tm, scorer = parts[0], parts[1], parts[2], parts[3]
         if scorer.strip().lower() != target_low:
             continue
+        seen_goal_keys.add(str(gk))
         pid = str(c.get("post_id") or "")
         if pid:
             seen_post_ids.add(pid)
         gm = game_lookup.get(d_str, {})
         ev = goal_ev_lookup.get(gk, {})
         results.append({
+            "source": "x",
             "date": d_str,
             "season": ev.get("season") or gm.get("season") or "",
             "opponent": ev.get("opponent") or gm.get("opponent") or "",
@@ -3748,6 +3807,47 @@ def _get_player_clips(
             "clip_url": str(c["clip_url"]),
             "handle": str(c.get("handle") or ""),
             "text": str(c.get("text") or ""),
+        })
+
+    for gk, c in yt_goals_map.items():
+        if str(gk) in seen_goal_keys:
+            continue
+        if not isinstance(c, dict) or not c.get("clip_url") or not c.get("video_id"):
+            continue
+        parts = str(gk).split("|")
+        if len(parts) < 4:
+            continue
+        d_str, per, tm, scorer = parts[0], parts[1], parts[2], parts[3]
+        if scorer.strip().lower() != target_low:
+            continue
+        seen_goal_keys.add(str(gk))
+        gm = game_lookup.get(d_str, {})
+        ev = goal_ev_lookup.get(gk, {})
+        start_s = c.get("start_seconds")
+        end_s = c.get("end_seconds")
+        ts_label = _format_yt_timestamp(start_s)
+        ch = str(c.get("channel") or "YouTube")
+        results.append({
+            "source": "youtube",
+            "date": d_str,
+            "season": ev.get("season") or gm.get("season") or "",
+            "opponent": ev.get("opponent") or gm.get("opponent") or "",
+            "outcome": gm.get("outcome") or "",
+            "nu_goals": gm.get("nu_goals") or "",
+            "opp_goals": gm.get("opp_goals") or "",
+            "clip_type": "goal",
+            "period": per,
+            "time": tm,
+            "strength": ev.get("strength") or "EV",
+            "is_gwg": bool(ev.get("is_gwg", False)),
+            "post_id": "",
+            "video_id": str(c["video_id"]),
+            "clip_start": int(start_s) if start_s is not None else None,
+            "clip_end": int(end_s) if end_s is not None else None,
+            "embeddable": bool(c.get("embeddable", True)),
+            "clip_url": str(c["clip_url"]),
+            "handle": ch,
+            "text": f"YouTube Highlights ({ts_label}) • {ch}" if ts_label else f"YouTube Highlights • {ch}",
         })
 
     if is_goalie and goalie_dates:

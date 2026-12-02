@@ -263,6 +263,17 @@ function parseMinutesToFloat(val) {
   return Number(text) || 0;
 }
 
+function parseYouTubeSeconds(raw) {
+  if (!raw) return null;
+  const s = String(raw).trim();
+  if (/^\d+s?$/i.test(s)) return parseInt(s, 10);
+  const m = s.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);
+  if (m && (m[1] || m[2] || m[3])) {
+    return (parseInt(m[1] || "0", 10) * 3600) + (parseInt(m[2] || "0", 10) * 60) + parseInt(m[3] || "0", 10);
+  }
+  return null;
+}
+
 function parseEmbeddableVideoUrl(url) {
   const safe = safeExternalUrl(url);
   if (!safe) return null;
@@ -280,16 +291,30 @@ function parseEmbeddableVideoUrl(url) {
         };
       }
     }
+    const ytStart = parseYouTubeSeconds(parsed.searchParams.get("t") || parsed.searchParams.get("start"));
+    const ytEnd = parseYouTubeSeconds(parsed.searchParams.get("end"));
     if (host === "youtube.com" || host === "m.youtube.com") {
       const vid = parsed.searchParams.get("v");
       if (vid && /^[A-Za-z0-9_-]{6,20}$/.test(vid)) {
-        return { source: "youtube", video_id: vid, video_url: safe };
+        return {
+          source: "youtube",
+          video_id: vid,
+          video_url: safe,
+          clip_start: ytStart,
+          clip_end: ytEnd,
+        };
       }
     }
     if (host === "youtu.be") {
       const vid = parsed.pathname.replace(/^\/+/, "").split("/")[0];
       if (vid && /^[A-Za-z0-9_-]{6,20}$/.test(vid)) {
-        return { source: "youtube", video_id: vid, video_url: safe };
+        return {
+          source: "youtube",
+          video_id: vid,
+          video_url: safe,
+          clip_start: ytStart,
+          clip_end: ytEnd,
+        };
       }
     }
   } catch {
@@ -792,12 +817,14 @@ export default function App() {
         } else if (vid.source === "youtube") {
           setBeanpotClipModal({
             source: "youtube",
-            type: "Game Highlights",
+            type: vid.clip_start != null ? "Goal Clip" : "Game Highlights",
             date: "",
             headline: (label || "Northeastern Game Highlights").replace(/^▶\s*/i, ""),
             video_id: vid.video_id,
             video_url: vid.video_url,
             video_embeddable: true,
+            clip_start: vid.clip_start ?? null,
+            clip_end: vid.clip_end ?? null,
           });
         }
       }),
@@ -2713,17 +2740,30 @@ export default function App() {
                                         className="link-btn"
                                         style={{ fontWeight: 700, whiteSpace: "nowrap" }}
                                         onClick={() =>
-                                          setBeanpotClipModal({
-                                            source: "x",
-                                            type: isSave ? "Save Clip" : "Goal Clip",
-                                            date: c.date,
-                                            headline: `${displayName} (${momentLabel}) vs. ${c.opponent}`,
-                                            post_id: c.post_id || "",
-                                            video_url: c.clip_url,
-                                            video_channel: c.handle ? `@${c.handle}` : "",
-                                            clip_handle: c.handle || "",
-                                            clip_text: c.text || "",
-                                          })
+                                          c.source === "youtube"
+                                            ? setBeanpotClipModal({
+                                                source: "youtube",
+                                                type: isSave ? "Save Clip" : "Goal Clip",
+                                                date: c.date,
+                                                headline: `${displayName} (${momentLabel}) vs. ${c.opponent}`,
+                                                video_id: c.video_id || "",
+                                                video_url: c.clip_url,
+                                                video_channel: c.handle || "YouTube",
+                                                video_embeddable: c.embeddable !== false,
+                                                clip_start: c.clip_start ?? null,
+                                                clip_end: c.clip_end ?? null,
+                                              })
+                                            : setBeanpotClipModal({
+                                                source: "x",
+                                                type: isSave ? "Save Clip" : "Goal Clip",
+                                                date: c.date,
+                                                headline: `${displayName} (${momentLabel}) vs. ${c.opponent}`,
+                                                post_id: c.post_id || "",
+                                                video_url: c.clip_url,
+                                                video_channel: c.handle ? `@${c.handle}` : "",
+                                                clip_handle: c.handle || "",
+                                                clip_text: c.text || "",
+                                              })
                                         }
                                       >
                                         ▶ Watch
@@ -7457,17 +7497,30 @@ export default function App() {
                                           title={gl.clip_text || (gl.clip_handle ? `Watch clip from @${gl.clip_handle}` : "Watch video clip")}
                                           style={{ fontSize: 12, fontWeight: 600 }}
                                           onClick={() =>
-                                            setBeanpotClipModal({
-                                              source: "x",
-                                              type: "Goal Clip",
-                                              date: boxscoreData.game?.date || boxscoreModal.date,
-                                              headline: `${gl.scorer} (${gl.period} • ${gl.time}) vs. ${boxscoreData.game?.opponent || boxscoreModal.opponent}`,
-                                              post_id: gl.clip_post_id || "",
-                                              video_url: gl.clip_url,
-                                              video_channel: gl.clip_handle ? `@${gl.clip_handle}` : "",
-                                              clip_handle: gl.clip_handle || "",
-                                              clip_text: gl.clip_text || "",
-                                            })
+                                            gl.clip_source === "youtube"
+                                              ? setBeanpotClipModal({
+                                                  source: "youtube",
+                                                  type: "Goal Clip",
+                                                  date: boxscoreData.game?.date || boxscoreModal.date,
+                                                  headline: `${gl.scorer} (${gl.period} • ${gl.time}) vs. ${boxscoreData.game?.opponent || boxscoreModal.opponent}`,
+                                                  video_id: gl.clip_video_id || "",
+                                                  video_url: gl.clip_url,
+                                                  video_channel: gl.clip_handle || "YouTube",
+                                                  video_embeddable: gl.clip_embeddable !== false,
+                                                  clip_start: gl.clip_start ?? null,
+                                                  clip_end: gl.clip_end ?? null,
+                                                })
+                                              : setBeanpotClipModal({
+                                                  source: "x",
+                                                  type: "Goal Clip",
+                                                  date: boxscoreData.game?.date || boxscoreModal.date,
+                                                  headline: `${gl.scorer} (${gl.period} • ${gl.time}) vs. ${boxscoreData.game?.opponent || boxscoreModal.opponent}`,
+                                                  post_id: gl.clip_post_id || "",
+                                                  video_url: gl.clip_url,
+                                                  video_channel: gl.clip_handle ? `@${gl.clip_handle}` : "",
+                                                  clip_handle: gl.clip_handle || "",
+                                                  clip_text: gl.clip_text || "",
+                                                })
                                           }
                                         >
                                           ▶ Clip

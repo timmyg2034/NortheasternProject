@@ -27,6 +27,25 @@ on:
         required: false
         type: string
         default: ''
+      youtube_goal_clips_mode:
+        description: 'YouTube goal clips via Gemini (auto = recent 21 days, backfill = all missing goals, skip = off)'
+        required: false
+        type: choice
+        default: 'auto'
+        options:
+          - auto
+          - backfill
+          - skip
+      youtube_goal_clips_season:
+        description: '(Optional) Season filter for YouTube goal clips, e.g. 2025-26 or 2024-25,2025-26'
+        required: false
+        type: string
+        default: ''
+      youtube_goal_clips_max_games:
+        description: '(Optional) Max YouTube games to analyze in this run (default 35 on backfill, 0 = unlimited)'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -116,6 +135,38 @@ jobs:
             python scripts/fetch_x_clips.py --mode profile
           fi
 
+      - name: Extract YouTube goal clips (Gemini)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_GOAL_MODE: ${{ inputs.youtube_goal_clips_mode }}
+          YT_GOAL_SEASON: ${{ inputs.youtube_goal_clips_season }}
+          YT_GOAL_MAX_GAMES: ${{ inputs.youtube_goal_clips_max_games }}
+        run: |
+          MODE="${YT_GOAL_MODE:-auto}"
+          if [ "$MODE" = "skip" ]; then
+            echo "YouTube goal clips extraction skipped by input."
+            exit 0
+          fi
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY not set; skipping YouTube goal clips extraction."
+            exit 0
+          fi
+          ARGS=()
+          if [ -n "$YT_GOAL_SEASON" ]; then
+            ARGS+=(--season "$YT_GOAL_SEASON")
+          elif [ "$MODE" = "backfill" ]; then
+            ARGS+=(--backfill)
+            MAX_G="${YT_GOAL_MAX_GAMES:-35}"
+            ARGS+=(--max-games "$MAX_G")
+          else
+            ARGS+=(--since-days 21)
+            if [ -n "$YT_GOAL_MAX_GAMES" ]; then
+              ARGS+=(--max-games "$YT_GOAL_MAX_GAMES")
+            fi
+          fi
+          python scripts/fetch_youtube_goal_clips.py "${ARGS[@]}"
+
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
@@ -131,7 +182,8 @@ jobs:
                   northeastern_rosters.csv \
                   northeastern_season_stats.csv \
                   backend/game_highlights.json \
-                  backend/moment_clips.json
+                  backend/moment_clips.json \
+                  backend/youtube_goal_clips.json
           
           if ! git diff --cached --quiet; then
             TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")

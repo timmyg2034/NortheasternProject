@@ -449,6 +449,7 @@ def _build_video_clips_df(
 
     rows: list[dict[str, Any]] = []
     seen_x_post_ids: set[str] = set()
+    seen_goal_keys: set[str] = set()
 
     mc = _load_json("moment_clips.json")
     goals_map = mc.get("goals") if isinstance(mc.get("goals"), dict) else {}
@@ -459,6 +460,7 @@ def _build_video_clips_df(
         if len(parts) < 4:
             continue
         d_str, per, tm, scorer = parts[0], parts[1], parts[2], parts[3]
+        seen_goal_keys.add(str(gk))
         pid = str(c.get("post_id") or "")
         if pid:
             seen_x_post_ids.add(pid)
@@ -480,6 +482,41 @@ def _build_video_clips_df(
             "post_id": pid,
             "handle": str(c.get("handle") or ""),
             "text": str(c.get("text") or ""),
+        })
+
+    yt_gc = _load_json("youtube_goal_clips.json")
+    yt_goals_map = yt_gc.get("goals") if isinstance(yt_gc.get("goals"), dict) else {}
+    for gk, c in yt_goals_map.items():
+        if str(gk) in seen_goal_keys:
+            continue
+        if not isinstance(c, dict) or not c.get("clip_url") or not c.get("video_id"):
+            continue
+        parts = str(gk).split("|")
+        if len(parts) < 4:
+            continue
+        d_str, per, tm, scorer = parts[0], parts[1], parts[2], parts[3]
+        seen_goal_keys.add(str(gk))
+        gm = game_meta.get(d_str, {})
+        ev = goal_meta.get(gk, {})
+        start_s = c.get("start_seconds")
+        ts_str = f"{int(start_s)//60}:{int(start_s)%60:02d}" if isinstance(start_s, (int, float)) else ""
+        ch = str(c.get("channel") or "YouTube")
+        rows.append({
+            "date": d_str,
+            "season": ev.get("season") or gm.get("season") or date_to_season(d_str),
+            "opponent": ev.get("opponent") or gm.get("opponent") or "",
+            "game_type": gm.get("game_type") or "Regular Season",
+            "source": "youtube",
+            "clip_type": "goal",
+            "player_name": scorer,
+            "period": per,
+            "time": tm,
+            "strength": ev.get("strength") or "EV",
+            "is_gwg": int(ev.get("is_gwg") or 0),
+            "clip_url": str(c.get("clip_url") or ""),
+            "post_id": str(c.get("video_id") or ""),
+            "handle": ch,
+            "text": f"YouTube Highlights ({ts_str}) • {ch}" if ts_str else f"YouTube Highlights • {ch}",
         })
 
     games_map = mc.get("games") if isinstance(mc.get("games"), dict) else {}
@@ -1559,10 +1596,10 @@ def answer_question(
         "9. `df9` (all-time Beanpot tournament history, champions, MVPs & Eberly Award winners, 1952–present): columns = ['year', 'edition', 'season', 'champion', 'nu_finish', 'mvp', 'mvp_player', 'mvp_school', 'eberly', 'eberly_player', 'eberly_school', 'eberly_save_pct', 'semi_date', 'semi_opponent', 'semi_nu_goals', 'semi_opp_goals', 'semi_outcome', 'semi_ot', 'round2_label', 'round2_date', 'round2_opponent', 'round2_nu_goals', 'round2_opp_goals', 'round2_outcome', 'round2_ot']\n"
         "   - Use `df9` for ALL-TIME Beanpot questions (1952–present), Beanpot MVP winners (`mvp_player`, `mvp_school`), Eberly Award winners (`eberly_player`, `eberly_school`, `eberly_save_pct` — awarded since 1974 to the goalie with highest SV% playing both games), tournament `champion`, and Northeastern's `nu_finish` ('Champion', 'Runner-Up', '3rd Place', '4th Place').\n"
         "   - Note: `df9` has tournament-level results and awards back to 1952 (no tournament in 1953; 2021 cancelled due to COVID-19). Per-player Beanpot box-score stats (goals, assists, saves in `df1`–`df2`) are only available from 2000 onward.\n"
-        "10. `df10` (indexed video clips & full-game highlights, 2016–present): columns = ['date', 'season', 'opponent', 'game_type', 'source', 'clip_type', 'player_name', 'period', 'time', 'strength', 'is_gwg', 'clip_url', 'post_id', 'handle', 'text']\n"
+        "10. `df10` (indexed video clips & full-game highlights, 2010–present): columns = ['date', 'season', 'opponent', 'game_type', 'source', 'clip_type', 'player_name', 'period', 'time', 'strength', 'is_gwg', 'clip_url', 'post_id', 'handle', 'text']\n"
         "   - Use `df10` whenever the user asks for video clips, goal clips, save clips, or game highlights (e.g., 'Show me Jacob Mathieu goal clips', 'clips of overtime winners', 'Devon Levi saves', 'highlights vs BU', 'clip of the game-winning goal').\n"
-        "   - `source`: `'x'` (short X/Twitter goal, save, and moment video clips) or `'youtube'` (full-game highlight recaps).\n"
-        "   - `clip_type`: `'goal'`, `'save'`, `'highlights'` (X game/player reels), or `'game_highlights'` (YouTube full-game recaps).\n"
+        "   - `source`: `'x'` (short X/Twitter goal, save, and moment video clips) or `'youtube'` (timestamped YouTube goal clips and full-game highlight recaps).\n"
+        "   - `clip_type`: `'goal'` (X or timestamped YouTube goal clips), `'save'`, `'highlights'` (X game/player reels), or `'game_highlights'` (YouTube full-game recaps).\n"
         "   - `player_name`: scorer name for `'goal'` clips or goalie name for `'save'` clips (filter with `.str.contains(..., case=False, na=False)`).\n"
         "   - `period` ('1st', '2nd', '3rd', 'OT'), `time`, `strength` ('EV', 'PP', 'SH', 'EN'), `is_gwg` (1 if game-winning goal, 0 otherwise).\n"
         "   - ALWAYS print `clip_url` along with `date`, `opponent`, `player_name`, `clip_type`, `period`, `time`, `strength`, and `is_gwg` (limit to 15–20 most relevant/recent clips if there are many, and print the total count).\n\n"
