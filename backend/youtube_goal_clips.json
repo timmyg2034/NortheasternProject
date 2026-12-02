@@ -1,12 +1,293 @@
 {
   "schema_version": 1,
-  "generated_at": "",
+  "generated_at": "2026-12-02T15:50:11Z",
   "model": "gemini-2.5-flash",
   "stats": {
     "games_processed": 0,
     "games_with_goal_clips": 0,
     "matched_goal_clips": 0
   },
-  "processed_games": {},
+  "processed_games": {
+    "2026-10-31": {
+      "video_id": "IudqJU_hWUA",
+      "processed_at": "2026-12-02T15:48:23Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2026-10-23": {
+      "video_id": "Mlkg96dgzu8",
+      "processed_at": "2026-12-02T15:48:26Z",
+      "goals_requested": 1,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2026-02-21": {
+      "video_id": "RS2fD27C8Dg",
+      "processed_at": "2026-12-02T15:48:29Z",
+      "goals_requested": 8,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2026-02-20": {
+      "video_id": "VdLp5WrthOU",
+      "processed_at": "2026-12-02T15:48:32Z",
+      "goals_requested": 2,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2026-02-13": {
+      "video_id": "maUPwmpGgG4",
+      "processed_at": "2026-12-02T15:48:35Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2026-01-16": {
+      "video_id": "COx0-S7bh2Q",
+      "processed_at": "2026-12-02T15:48:39Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-12-06": {
+      "video_id": "o862QXjjKas",
+      "processed_at": "2026-12-02T15:48:42Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-11-29": {
+      "video_id": "l0kjHjBMVhM",
+      "processed_at": "2026-12-02T15:48:45Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-11-21": {
+      "video_id": "6rLjgMwkksg",
+      "processed_at": "2026-12-02T15:48:48Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-11-08": {
+      "video_id": "qCI6-U_4LQo",
+      "processed_at": "2026-12-02T15:48:51Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-10-18": {
+      "video_id": "ljv5mJY-Uh0",
+      "processed_at": "2026-12-02T15:48:54Z",
+      "goals_requested": 2,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-10-04": {
+      "video_id": "exIXPo2LlL0",
+      "processed_at": "2026-12-02T15:48:58Z",
+      "goals_requested": 6,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-03-20": {
+      "video_id": "0MBLD2H4GIA",
+      "processed_at": "2026-12-02T15:49:01Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-02-21": {
+      "video_id": "QG4Lqbe0JTY",
+      "processed_at": "2026-12-02T15:49:04Z",
+      "goals_requested": 5,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-02-14": {
+      "video_id": "cLSQ32z7hjY",
+      "processed_at": "2026-12-02T15:49:07Z",
+      "goals_requested": 2,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-02-03": {
+      "video_id": "US5k69E3Iu8",
+      "processed_at": "2026-12-02T15:49:10Z",
+      "goals_requested": 2,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2025-01-31": {
+      "video_id": "VaagT4BFtEg",
+      "processed_at": "2026-12-02T15:49:14Z",
+      "goals_requested": 1,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-12-01": {
+      "video_id": "7mqbHkp4zjY",
+      "processed_at": "2026-12-02T15:49:17Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-11-23": {
+      "video_id": "y1gWyiLbIeE",
+      "processed_at": "2026-12-02T15:49:20Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-11-15": {
+      "video_id": "QAp2EZv_z3E",
+      "processed_at": "2026-12-02T15:49:23Z",
+      "goals_requested": 1,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-10-19": {
+      "video_id": "XqiWQtvcrQg",
+      "processed_at": "2026-12-02T15:49:26Z",
+      "goals_requested": 2,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-10-18": {
+      "video_id": "bVV6EQzyb64",
+      "processed_at": "2026-12-02T15:49:29Z",
+      "goals_requested": 2,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-10-06": {
+      "video_id": "-Z4PP4_7AzU",
+      "processed_at": "2026-12-02T15:49:33Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-03-16": {
+      "video_id": "pZyAtrif5NE",
+      "processed_at": "2026-12-02T15:49:36Z",
+      "goals_requested": 2,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-03-13": {
+      "video_id": "7Q0qbNxbuEQ",
+      "processed_at": "2026-12-02T15:49:39Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-02-17": {
+      "video_id": "nouDl6-vVN8",
+      "processed_at": "2026-12-02T15:49:42Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-02-12": {
+      "video_id": "-yT83Ns1cAo",
+      "processed_at": "2026-12-02T15:49:45Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-02-05": {
+      "video_id": "Cef_PX98IYI",
+      "processed_at": "2026-12-02T15:49:48Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-02-02": {
+      "video_id": "LIE_73T6_04",
+      "processed_at": "2026-12-02T15:49:52Z",
+      "goals_requested": 6,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-01-26": {
+      "video_id": "os_LNeIXLlU",
+      "processed_at": "2026-12-02T15:49:55Z",
+      "goals_requested": 5,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-01-13": {
+      "video_id": "EV5ClvVnhF4",
+      "processed_at": "2026-12-02T15:49:58Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2024-01-09": {
+      "video_id": "fXPsMVLJza0",
+      "processed_at": "2026-12-02T15:50:01Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2023-12-02": {
+      "video_id": "CNWdeZ_tiV8",
+      "processed_at": "2026-12-02T15:50:04Z",
+      "goals_requested": 1,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2023-10-14": {
+      "video_id": "GqjBPdhyd1Y",
+      "processed_at": "2026-12-02T15:50:07Z",
+      "goals_requested": 5,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    },
+    "2023-10-07": {
+      "video_id": "6lqKf5fLSeU",
+      "processed_at": "2026-12-02T15:50:11Z",
+      "goals_requested": 7,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the la"
+    }
+  },
   "goals": {}
 }
