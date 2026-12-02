@@ -87,7 +87,7 @@ _EXCLUDE_PROMO_RE = re.compile(
     re.IGNORECASE,
 )
 _NON_GOAL_EVENT_RE = re.compile(
-    r"\b(?:penalty\s+kill|shootout)\b",
+    r"\b(?:penalty\s+kill|shootout|heads?\s+to\s+the\s+(?:penalty\s+)?box)\b",
     re.IGNORECASE,
 )
 _GOAL_SIGNAL_RE = re.compile(
@@ -1044,7 +1044,7 @@ def fetch_twitterapi_io(
         since_ts = int(dt.datetime(start_d.year, start_d.month, start_d.day, tzinfo=dt.timezone.utc).timestamp())
         until_ts = int(dt.datetime(end_d.year, end_d.month, end_d.day, 23, 59, 59, tzinfo=dt.timezone.utc).timestamp())
         use_native_filter = start_d >= dt.date(2020, 10, 1)
-        filter_tok = "filter:native_video " if use_native_filter else ""
+        filter_tok = "filter:native_video " if use_native_filter else "filter:media "
         query = (
             f"(from:GoNUmhockey OR (from:hockey_east Northeastern)) "
             f"{filter_tok}since_time:{since_ts} until_time:{until_ts}"
