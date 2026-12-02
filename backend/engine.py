@@ -501,6 +501,8 @@ def _build_video_clips_df(
         start_s = c.get("start_seconds")
         ts_str = f"{int(start_s)//60}:{int(start_s)%60:02d}" if isinstance(start_s, (int, float)) else ""
         ch = str(c.get("channel") or "YouTube")
+        base_txt = f"YouTube Highlights ({ts_str}) • {ch}" if ts_str else f"YouTube Highlights • {ch}"
+        curated_ev = str(c.get("evidence") or "").strip() if c.get("curated") else ""
         rows.append({
             "date": d_str,
             "season": ev.get("season") or gm.get("season") or date_to_season(d_str),
@@ -511,12 +513,12 @@ def _build_video_clips_df(
             "player_name": scorer,
             "period": per,
             "time": tm,
-            "strength": ev.get("strength") or "EV",
-            "is_gwg": int(ev.get("is_gwg") or 0),
+            "strength": ev.get("strength") or str(c.get("strength") or "EV"),
+            "is_gwg": int(ev.get("is_gwg") or c.get("is_gwg") or 0),
             "clip_url": str(c.get("clip_url") or ""),
             "post_id": str(c.get("video_id") or ""),
             "handle": ch,
-            "text": f"YouTube Highlights ({ts_str}) • {ch}" if ts_str else f"YouTube Highlights • {ch}",
+            "text": f"{curated_ev} • {base_txt}" if curated_ev else base_txt,
         })
 
     games_map = mc.get("games") if isinstance(mc.get("games"), dict) else {}

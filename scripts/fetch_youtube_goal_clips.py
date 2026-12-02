@@ -871,7 +871,10 @@ def main(argv: list[str] | None = None) -> int:
                 raw_res,
                 min_confidence=args.min_confidence,
             )
-            for existing_key in [k for k in goals_map if k.startswith(f"{date_str}|")]:
+            for existing_key in [
+                k for k, v in goals_map.items()
+                if k.startswith(f"{date_str}|") and not (isinstance(v, dict) and v.get("curated"))
+            ]:
                 goals_map.pop(existing_key, None)
             goals_map.update(new_clips)
             matched_total += len(new_clips)

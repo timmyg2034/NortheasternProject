@@ -3827,6 +3827,8 @@ def _get_player_clips(
         end_s = c.get("end_seconds")
         ts_label = _format_yt_timestamp(start_s)
         ch = str(c.get("channel") or "YouTube")
+        base_txt = f"YouTube Highlights ({ts_label}) • {ch}" if ts_label else f"YouTube Highlights • {ch}"
+        curated_ev = str(c.get("evidence") or "").strip() if c.get("curated") else ""
         results.append({
             "source": "youtube",
             "date": d_str,
@@ -3838,8 +3840,8 @@ def _get_player_clips(
             "clip_type": "goal",
             "period": per,
             "time": tm,
-            "strength": ev.get("strength") or "EV",
-            "is_gwg": bool(ev.get("is_gwg", False)),
+            "strength": ev.get("strength") or str(c.get("strength") or "EV"),
+            "is_gwg": bool(ev.get("is_gwg") or c.get("is_gwg")),
             "post_id": "",
             "video_id": str(c["video_id"]),
             "clip_start": int(start_s) if start_s is not None else None,
@@ -3847,7 +3849,7 @@ def _get_player_clips(
             "embeddable": bool(c.get("embeddable", True)),
             "clip_url": str(c["clip_url"]),
             "handle": ch,
-            "text": f"YouTube Highlights ({ts_label}) • {ch}" if ts_label else f"YouTube Highlights • {ch}",
+            "text": f"{curated_ev} • {base_txt}" if curated_ev else base_txt,
         })
 
     if is_goalie and goalie_dates:

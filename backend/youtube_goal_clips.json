@@ -5,7 +5,7 @@
   "stats": {
     "games_processed": 108,
     "games_with_goal_clips": 104,
-    "matched_goal_clips": 363
+    "matched_goal_clips": 364
   },
   "processed_games": {
     "2026-10-31": {
@@ -4035,6 +4035,26 @@
       "matched_scorer": "Tyler Madden",
       "matched_period": "2nd",
       "matched_time": "02:53"
+    },
+    "2020-02-10|2OT|14:33|Jordan Harris": {
+      "source": "youtube",
+      "video_id": "9KsztqO2_jo",
+      "clip_url": "https://www.youtube.com/watch?v=9KsztqO2_jo&t=790s",
+      "goal_seconds": 798,
+      "start_seconds": 790,
+      "end_seconds": 814,
+      "channel": "Curated Beanpot Archive",
+      "video_title": "2020 Beanpot Finals: Northeastern vs. Boston University Highlights",
+      "embeddable": true,
+      "confidence": "high",
+      "curated": true,
+      "strength": "PP",
+      "is_gwg": 1,
+      "scorebug_after": "NU 5 - BU 4 (2OT)",
+      "evidence": "Jordan Harris scores the 2OT power-play game-winning goal (5-4) vs. Boston University to clinch the 2020 Beanpot Championship three-peat",
+      "matched_scorer": "Jordan Harris",
+      "matched_period": "2OT",
+      "matched_time": "14:33"
     },
     "2020-02-03|3rd|19:09|Ryan Shea": {
       "source": "youtube",
