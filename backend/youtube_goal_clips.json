@@ -1,12 +1,45 @@
 {
   "schema_version": 2,
-  "generated_at": "",
+  "generated_at": "2026-12-02T17:04:17Z",
   "model": "gemini-3.8-flash",
   "stats": {
     "games_processed": 0,
     "games_with_goal_clips": 0,
     "matched_goal_clips": 0
   },
-  "processed_games": {},
+  "processed_games": {
+    "2025-11-29": {
+      "video_id": "l0kjHjBMVhM",
+      "processed_at": "2026-12-02T16:58:29Z",
+      "goals_requested": 4,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+    },
+    "2025-11-21": {
+      "video_id": "6rLjgMwkksg",
+      "processed_at": "2026-12-02T16:58:59Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+    },
+    "2025-10-04": {
+      "video_id": "exIXPo2LlL0",
+      "processed_at": "2026-12-02T16:59:26Z",
+      "goals_requested": 6,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+    },
+    "2025-03-20": {
+      "video_id": "0MBLD2H4GIA",
+      "processed_at": "2026-12-02T16:59:56Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "The read operation timed out"
+    }
+  },
   "goals": {}
 }
