@@ -13,17 +13,16 @@ on:
         type: boolean
         default: false
       x_clips_mode:
-        description: 'X/Twitter clips sync via Bright Data (serp = Google SERP + Posts API, profile = recent posts, discover = profile-window, skip = off)'
+        description: 'X/Twitter clips sync via Bright Data (profile = recent posts, discover = game-window backfill, skip = off)'
         required: false
         type: choice
         default: 'profile'
         options:
-          - serp
           - profile
           - discover
           - skip
       x_clips_season:
-        description: '(Optional) Season filter for X serp/discover backfill, e.g. 2026-27'
+        description: '(Optional) Season filter for X discover backfill, e.g. 2025-26'
         required: false
         type: string
         default: ''
@@ -79,7 +78,6 @@ jobs:
         continue-on-error: true
         env:
           BRIGHTDATA_API_KEY: ${{ secrets.BRIGHTDATA_API_KEY }}
-          BRIGHTDATA_SERP_ZONE: ${{ secrets.BRIGHTDATA_SERP_ZONE }}
           X_CLIPS_MODE: ${{ inputs.x_clips_mode }}
           X_CLIPS_SEASON: ${{ inputs.x_clips_season }}
         run: |
@@ -92,11 +90,11 @@ jobs:
             echo "X clips sync skipped by input."
             exit 0
           fi
-          if [ "$MODE" = "serp" ] || [ "$MODE" = "discover" ]; then
+          if [ "$MODE" = "discover" ]; then
             if [ -n "$X_CLIPS_SEASON" ]; then
-              python scripts/fetch_x_clips.py --mode "$MODE" --season "$X_CLIPS_SEASON"
+              python scripts/fetch_x_clips.py --mode discover --season "$X_CLIPS_SEASON"
             else
-              python scripts/fetch_x_clips.py --mode "$MODE"
+              python scripts/fetch_x_clips.py --mode discover
             fi
           else
             python scripts/fetch_x_clips.py --mode profile
