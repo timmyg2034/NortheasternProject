@@ -182,11 +182,20 @@ def _parse_post_datetime(date_str: str) -> dt.datetime | None:
             parsed = parsed.replace(tzinfo=dt.timezone.utc)
         return parsed
     except ValueError:
-        m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
-        if m:
-            d = dt.date.fromisoformat(m.group(1))
-            return dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc)
-        return None
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+        parsed = parsedate_to_datetime(s)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed
+    except Exception:
+        pass
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+    if m:
+        d = dt.date.fromisoformat(m.group(1))
+        return dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc)
+    return None
 
 
 def _extract_handle_from_url(url: str) -> str:
@@ -205,9 +214,15 @@ def _record_has_video(raw: dict[str, Any]) -> bool:
                     return True
         elif isinstance(val, dict) and val:
             return True
+    # TwitterAPI.io schema: extendedEntities.media / entities.media
+    for ent_key in ("extendedEntities", "entities"):
+        ent = raw.get(ent_key)
+        if isinstance(ent, dict) and isinstance(ent.get("media"), list):
+            for m in ent["media"]:
+                if isinstance(m, dict) and str(m.get("type", "")).lower() in ("video", "animated_gif"):
+                    return True
     if raw.get("video_url") or raw.get("has_video"):
         return True
-    # Bright Data profile-level posts sometimes omit media arrays; accept if post has video URL in external_url
     ext = str(raw.get("external_url") or "")
     if "video.twimg.com" in ext:
         return True
@@ -228,11 +243,19 @@ def _extract_thumbnail(raw: dict[str, Any]) -> str:
             v = videos[0].get(k)
             if isinstance(v, str) and v.startswith("https://"):
                 return v
+    for ent_key in ("extendedEntities", "entities"):
+        ent = raw.get(ent_key)
+        if isinstance(ent, dict) and isinstance(ent.get("media"), list):
+            for m in ent["media"]:
+                if isinstance(m, dict):
+                    v = m.get("media_url_https") or m.get("media_url")
+                    if isinstance(v, str) and v.startswith("https://"):
+                        return v
     return ""
 
 
 def normalize_brightdata_records(raw_records: list[dict[str, Any]]) -> list[XPost]:
-    """Flatten both Post records and Profile-with-posts records into XPost objects."""
+    """Flatten Bright Data & TwitterAPI.io tweet records into XPost objects."""
     posts: list[XPost] = []
     seen_ids: set[str] = set()
 
@@ -249,9 +272,11 @@ def normalize_brightdata_records(raw_records: list[dict[str, Any]]) -> list[XPos
             return
         seen_ids.add(post_id)
 
+        author_obj = rec.get("author") if isinstance(rec.get("author"), dict) else {}
         handle = str(
             rec.get("user_posted")
             or rec.get("author_handle")
+            or author_obj.get("userName")
             or _extract_handle_from_url(post_url)
             or fallback_handle
         ).lstrip("@")
@@ -261,7 +286,7 @@ def normalize_brightdata_records(raw_records: list[dict[str, Any]]) -> list[XPos
             post_url = post_url.replace("https://twitter.com/", "https://x.com/")
 
         text = str(rec.get("description") or rec.get("text") or rec.get("full_text") or "").strip()
-        date_posted = str(rec.get("date_posted") or rec.get("created_at") or "").strip()
+        date_posted = str(rec.get("date_posted") or rec.get("created_at") or rec.get("createdAt") or "").strip()
 
         def _num(v: Any) -> int:
             try:
@@ -278,8 +303,8 @@ def normalize_brightdata_records(raw_records: list[dict[str, Any]]) -> list[XPos
                 date_posted=date_posted,
                 has_video=_record_has_video(rec),
                 thumbnail_url=_extract_thumbnail(rec),
-                likes=_num(rec.get("likes")),
-                views=_num(rec.get("views")),
+                likes=_num(rec.get("likes") if rec.get("likes") is not None else rec.get("likeCount")),
+                views=_num(rec.get("views") if rec.get("views") is not None else rec.get("viewCount")),
             )
         )
 
@@ -287,7 +312,10 @@ def normalize_brightdata_records(raw_records: list[dict[str, Any]]) -> list[XPos
         if not isinstance(item, dict):
             continue
         if isinstance(item.get("posts"), list):
-            prof_handle = str(item.get("id") or item.get("profile_name") or "").lstrip("@")
+            prof_url = str(item.get("url") or "").strip()
+            m_prof = re.search(r"(?:x\.com|twitter\.com)/([A-Za-z0-9_]+)(?:[/?#]|$)", prof_url, re.IGNORECASE)
+            raw_id = str(item.get("id") or "").lstrip("@")
+            prof_handle = m_prof.group(1) if m_prof else ("" if raw_id.isdigit() else raw_id)
             for sub in item["posts"]:
                 if isinstance(sub, dict):
                     _add_post(sub, fallback_handle=prof_handle)
@@ -523,6 +551,119 @@ def fetch_brightdata_discover(
     return poll_and_download_snapshot(snapshot_id, api_key, timeout_sec=600)
 
 
+TWITTERAPI_IO_BASE = "https://api.twitterapi.io/twitter/tweet/advanced_search"
+
+
+def _twitterapi_get(url: str, api_key: str, timeout: int = 30) -> dict[str, Any]:
+    req = urllib.request.Request(
+        url,
+        headers={"X-API-Key": api_key, "User-Agent": USER_AGENT},
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _build_time_slices(
+    games_by_date: dict[dt.date, list[dict[str, str]]],
+    *,
+    season: str | None,
+    since_days: int | None,
+) -> list[tuple[dt.date, dt.date]]:
+    """Group target game dates into compact monthly [start, end] slices to minimize API calls."""
+    today = dt.date.today()
+    cutoff = (today - dt.timedelta(days=since_days)) if since_days else None
+    target_dates: list[dt.date] = []
+    for g_date in sorted(games_by_date.keys()):
+        if cutoff and g_date < cutoff:
+            continue
+        rows = games_by_date[g_date]
+        if season and not any(r.get("season") == season for r in rows):
+            continue
+        target_dates.append(g_date)
+
+    if not target_dates:
+        return []
+
+    if since_days is not None:
+        return [(max(min(target_dates) - dt.timedelta(days=1), cutoff or min(target_dates)), today + dt.timedelta(days=1))]
+
+    # Group into calendar months covering only months that actually have NU games
+    by_ym: dict[tuple[int, int], list[dt.date]] = {}
+    for d in target_dates:
+        by_ym.setdefault((d.year, d.month), []).append(d)
+
+    slices: list[tuple[dt.date, dt.date]] = []
+    for (_, _), ds in sorted(by_ym.items(), reverse=True):
+        slices.append((min(ds) - dt.timedelta(days=1), max(ds) + dt.timedelta(days=2)))
+    return slices
+
+
+def fetch_twitterapi_io(
+    api_key: str,
+    games_by_date: dict[dt.date, list[dict[str, str]]],
+    *,
+    season: str | None,
+    since_days: int | None,
+    max_pages_per_slice: int = 10,
+) -> list[dict[str, Any]]:
+    """Fetch X video tweets via TwitterAPI.io `/twitter/tweet/advanced_search`."""
+    slices = _build_time_slices(games_by_date, season=season, since_days=since_days)
+    if not slices:
+        return []
+
+    all_tweets: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    total_pages = 0
+
+    for start_d, end_d in slices:
+        since_ts = int(dt.datetime(start_d.year, start_d.month, start_d.day, tzinfo=dt.timezone.utc).timestamp())
+        until_ts = int(dt.datetime(end_d.year, end_d.month, end_d.day, 23, 59, 59, tzinfo=dt.timezone.utc).timestamp())
+        query = (
+            f"(from:GoNUmhockey OR (from:hockey_east Northeastern)) "
+            f"filter:native_video since_time:{since_ts} until_time:{until_ts}"
+        )
+
+        cursor = ""
+        for _ in range(max_pages_per_slice):
+            params: dict[str, str] = {"query": query, "queryType": "Latest"}
+            if cursor:
+                params["cursor"] = cursor
+            url = f"{TWITTERAPI_IO_BASE}?{urllib.parse.urlencode(params)}"
+
+            # Retry once on transient 429/503
+            data: dict[str, Any] = {}
+            for attempt in range(2):
+                try:
+                    data = _twitterapi_get(url, api_key)
+                    break
+                except urllib.error.HTTPError as exc:
+                    if exc.code in (429, 503) and attempt == 0:
+                        time.sleep(3)
+                        continue
+                    raise
+
+            total_pages += 1
+            page_tweets = data.get("tweets") or []
+            if isinstance(page_tweets, list):
+                for tw in page_tweets:
+                    if isinstance(tw, dict):
+                        tid = str(tw.get("id") or "")
+                        if tid and tid not in seen_ids:
+                            seen_ids.add(tid)
+                            all_tweets.append(tw)
+
+            if not data.get("has_next_page") or not data.get("next_cursor"):
+                break
+            cursor = str(data["next_cursor"])
+
+    print(
+        f"TwitterAPI.io queried {len(slices)} time slice(s), {total_pages} page(s) "
+        f"-> {len(all_tweets)} unique video tweets"
+    )
+    return all_tweets
+
+
 def load_snapshot_file(path: Path) -> list[dict[str, Any]]:
     text = path.read_text(encoding="utf-8").strip()
     if not text:
@@ -591,14 +732,14 @@ def merge_moment_clips(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Index X/Twitter highlight & goal clips via Bright Data.")
-    parser.add_argument("--mode", choices=("profile", "discover", "file"), default="profile")
+    parser = argparse.ArgumentParser(description="Index X/Twitter highlight & goal clips.")
+    parser.add_argument("--mode", choices=("twitterapi", "profile", "discover", "file"), default="twitterapi")
     parser.add_argument("--games-csv", type=Path, default=DEFAULT_GAMES_CSV)
     parser.add_argument("--goals-csv", type=Path, default=DEFAULT_GOALS_CSV)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_JSON)
     parser.add_argument("--input-file", type=Path, default=None, help="Snapshot JSON/NDJSON file for --mode file")
-    parser.add_argument("--season", type=str, default=None, help="(discover mode) Filter to season e.g. 2025-26")
-    parser.add_argument("--since-days", type=int, default=None, help="(discover mode) Only recent N days")
+    parser.add_argument("--season", type=str, default=None, help="Filter to season e.g. 2025-26")
+    parser.add_argument("--since-days", type=int, default=None, help="Only recent N days")
     parser.add_argument("--max-windows", type=int, default=45, help="(discover mode) Max game windows per run")
     parser.add_argument("--include-text-posts", action="store_true", help="Do not require video attachment")
     parser.add_argument("--dry-run", action="store_true")
@@ -613,6 +754,22 @@ def main(argv: list[str] | None = None) -> int:
             print("ERROR: --mode file requires a valid --input-file path.", file=sys.stderr)
             return 2
         raw_records = load_snapshot_file(args.input_file)
+    elif args.mode == "twitterapi":
+        api_key = (os.environ.get("TWITTERAPI_IO_API_KEY") or "").strip()
+        if not api_key:
+            print("ERROR: TWITTERAPI_IO_API_KEY is not set in the environment.", file=sys.stderr)
+            return 2
+        try:
+            raw_records = fetch_twitterapi_io(
+                api_key,
+                games_by_date,
+                season=args.season,
+                since_days=args.since_days,
+            )
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="ignore")[:500]
+            print(f"TwitterAPI.io HTTP {exc.code}: {err_body}", file=sys.stderr)
+            return 1
     else:
         api_key = (os.environ.get("BRIGHTDATA_API_KEY") or "").strip()
         if not api_key:

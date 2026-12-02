@@ -112,6 +112,39 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         self.assertEqual(game_clips, {})
         self.assertEqual(goal_clips, {})
 
+    def test_normalizes_twitterapi_io_tweet_and_matches_goal(self) -> None:
+        raw = [
+            {
+                "id": "2000000000000000099",
+                "url": "https://x.com/GoNUmhockey/status/2000000000000000099",
+                "text": "GOAL! Joe Connor on the power play in the 2nd makes it 4-2!",
+                "createdAt": "Wed Nov 25 01:15:00 +0000 2026",
+                "likeCount": 88,
+                "viewCount": 4200,
+                "author": {"userName": "GoNUmhockey"},
+                "extendedEntities": {
+                    "media": [
+                        {
+                            "type": "video",
+                            "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/abc.jpg",
+                        }
+                    ]
+                },
+            }
+        ]
+        posts = fxc.normalize_brightdata_records(raw)
+        self.assertEqual(len(posts), 1)
+        self.assertTrue(posts[0].has_video)
+        self.assertEqual(posts[0].handle, "GoNUmhockey")
+        self.assertEqual(posts[0].likes, 88)
+        self.assertEqual(posts[0].thumbnail_url, "https://pbs.twimg.com/ext_tw_video_thumb/abc.jpg")
+
+        game_clips, goal_clips = fxc.match_posts_to_games_and_goals(
+            posts, self.games_by_date, self.goals_by_date, require_video=True
+        )
+        self.assertIn("2026-11-24", game_clips)
+        self.assertIn("2026-11-24|2nd|14:22|Joe Connor", goal_clips)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -13,16 +13,17 @@ on:
         type: boolean
         default: false
       x_clips_mode:
-        description: 'X/Twitter clips sync via Bright Data (profile = recent posts, discover = game-window backfill, skip = off)'
+        description: 'X/Twitter clips sync (twitterapi = TwitterAPI.io search, profile/discover = Bright Data, skip = off)'
         required: false
         type: choice
-        default: 'profile'
+        default: 'twitterapi'
         options:
+          - twitterapi
           - profile
           - discover
           - skip
       x_clips_season:
-        description: '(Optional) Season filter for X discover backfill, e.g. 2025-26'
+        description: '(Optional) Season filter for X backfill, e.g. 2025-26 (leave empty for recent 14 days on twitterapi)'
         required: false
         type: string
         default: ''
@@ -74,29 +75,44 @@ jobs:
             python scripts/fetch_youtube_highlights.py --mode auto --since-days 21
           fi
 
-      - name: Refresh X/Twitter highlight clips via Bright Data
+      - name: Refresh X/Twitter highlight clips
         continue-on-error: true
         env:
+          TWITTERAPI_IO_API_KEY: ${{ secrets.TWITTERAPI_IO_API_KEY }}
           BRIGHTDATA_API_KEY: ${{ secrets.BRIGHTDATA_API_KEY }}
           X_CLIPS_MODE: ${{ inputs.x_clips_mode }}
           X_CLIPS_SEASON: ${{ inputs.x_clips_season }}
         run: |
-          if [ -z "$BRIGHTDATA_API_KEY" ]; then
-            echo "BRIGHTDATA_API_KEY not set; skipping X clips sync."
-            exit 0
-          fi
-          MODE="${X_CLIPS_MODE:-profile}"
+          MODE="${X_CLIPS_MODE:-twitterapi}"
           if [ "$MODE" = "skip" ]; then
             echo "X clips sync skipped by input."
             exit 0
           fi
-          if [ "$MODE" = "discover" ]; then
+          if [ "$MODE" = "twitterapi" ]; then
+            if [ -z "$TWITTERAPI_IO_API_KEY" ]; then
+              echo "TWITTERAPI_IO_API_KEY not set; skipping TwitterAPI.io sync."
+              exit 0
+            fi
+            if [ -n "$X_CLIPS_SEASON" ]; then
+              python scripts/fetch_x_clips.py --mode twitterapi --season "$X_CLIPS_SEASON"
+            else
+              python scripts/fetch_x_clips.py --mode twitterapi --since-days 14
+            fi
+          elif [ "$MODE" = "discover" ]; then
+            if [ -z "$BRIGHTDATA_API_KEY" ]; then
+              echo "BRIGHTDATA_API_KEY not set; skipping."
+              exit 0
+            fi
             if [ -n "$X_CLIPS_SEASON" ]; then
               python scripts/fetch_x_clips.py --mode discover --season "$X_CLIPS_SEASON"
             else
               python scripts/fetch_x_clips.py --mode discover
             fi
           else
+            if [ -z "$BRIGHTDATA_API_KEY" ]; then
+              echo "BRIGHTDATA_API_KEY not set; skipping."
+              exit 0
+            fi
             python scripts/fetch_x_clips.py --mode profile
           fi
 
