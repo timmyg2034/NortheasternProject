@@ -352,7 +352,7 @@ def _record_has_video(raw: dict[str, Any]) -> bool:
             if key in ("videos", "video"):
                 return True
             for item in val:
-                if isinstance(item, dict) and str(item.get("type", "")).lower() in ("video", "animated_gif"):
+                if isinstance(item, dict) and str(item.get("type", "")).lower() == "video":
                     return True
         elif isinstance(val, dict) and val:
             return True
@@ -361,7 +361,7 @@ def _record_has_video(raw: dict[str, Any]) -> bool:
         ent = raw.get(ent_key)
         if isinstance(ent, dict) and isinstance(ent.get("media"), list):
             for m in ent["media"]:
-                if isinstance(m, dict) and str(m.get("type", "")).lower() in ("video", "animated_gif"):
+                if isinstance(m, dict) and str(m.get("type", "")).lower() == "video":
                     return True
     if raw.get("video_url") or raw.get("has_video"):
         return True
@@ -1128,9 +1128,14 @@ def merge_moment_clips(
                 continue
             kept: list[dict[str, Any]] = []
             for c in lst:
-                if isinstance(c, dict) and _is_valid_clip_text(
-                    str(c.get("text") or ""),
-                    has_matched_scorer=bool(c.get("matched_scorer")),
+                thumb = str(c.get("thumbnail_url") or "") if isinstance(c, dict) else ""
+                if (
+                    isinstance(c, dict)
+                    and "tweet_video_thumb" not in thumb
+                    and _is_valid_clip_text(
+                        str(c.get("text") or ""),
+                        has_matched_scorer=bool(c.get("matched_scorer")),
+                    )
                 ):
                     kept.append(c)
                 elif isinstance(c, dict) and c.get("post_id"):

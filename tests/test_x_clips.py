@@ -478,6 +478,51 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         self.assertNotIn("native_video", seen_urls[0])
         self.assertNotIn("native_video", seen_urls[1])
 
+    def test_excludes_animated_gif_from_videos_and_prunes_gif_thumbs(self) -> None:
+        raw = [
+            {
+                "id": "9001",
+                "url": "https://x.com/GoNUmhockey/status/9001",
+                "text": "GOAL! Joe Connor scores!",
+                "createdAt": "Wed Nov 25 01:15:00 +0000 2026",
+                "author": {"userName": "GoNUmhockey"},
+                "extendedEntities": {
+                    "media": [
+                        {
+                            "type": "animated_gif",
+                            "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/abc.jpg",
+                        }
+                    ]
+                },
+            }
+        ]
+        posts = fxc.normalize_brightdata_records(raw)
+        self.assertTrue(len(posts) == 0 or not posts[0].has_video)
+
+        existing = {
+            "schema_version": 1,
+            "generated_at": "2026-12-01T00:00:00Z",
+            "games": {
+                "2026-11-24": [
+                    {
+                        "post_id": "9001",
+                        "clip_url": "https://x.com/GoNUmhockey/status/9001",
+                        "text": "GOAL! Joe Connor scores!",
+                        "thumbnail_url": "https://pbs.twimg.com/tweet_video_thumb/abc.jpg",
+                    }
+                ]
+            },
+            "goals": {
+                "2026-11-24|2nd|14:22|Joe Connor": {
+                    "post_id": "9001",
+                    "clip_url": "https://x.com/GoNUmhockey/status/9001",
+                }
+            },
+        }
+        merged = fxc.merge_moment_clips(existing, {}, {}, mode="twitterapi")
+        self.assertNotIn("2026-11-24", merged["games"])
+        self.assertEqual(merged["goals"], {})
+
 
 if __name__ == "__main__":
     unittest.main()
