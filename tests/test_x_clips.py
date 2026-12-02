@@ -145,6 +145,93 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         self.assertIn("2026-11-24", game_clips)
         self.assertIn("2026-11-24|2nd|14:22|Joe Connor", goal_clips)
 
+    def test_matches_period_prefix_and_player_nickname_without_goal_word(self) -> None:
+        games_by_date = {
+            dt.date(2026, 11, 20): [
+                {"date": "2026-11-20", "season": "2026-27", "opponent": "Maine"}
+            ]
+        }
+        goals_by_date = {
+            "2026-11-20": [
+                fxc.GoalEvent(
+                    date="2026-11-20",
+                    season="2026-27",
+                    opponent="Maine",
+                    period="1st",
+                    time="05:10",
+                    team="Northeastern",
+                    scorer="Jacob Mathieu",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=False,
+                    nu_score_after=1,
+                    opp_score_after=0,
+                )
+            ]
+        }
+        posts = [
+            fxc.XPost(
+                post_id="2000000000000000101",
+                post_url="https://x.com/GoNUmhockey/status/2000000000000000101",
+                handle="GoNUmhockey",
+                text="1st | Chewy makes it 1-0!",
+                date_posted="2026-11-21T00:25:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=55,
+                views=2100,
+            )
+        ]
+        game_clips, goal_clips = fxc.match_posts_to_games_and_goals(
+            posts, games_by_date, goals_by_date, require_video=True
+        )
+        self.assertIn("2026-11-20", game_clips)
+        self.assertEqual(game_clips["2026-11-20"][0]["clip_type"], "goal")
+        self.assertIn("2026-11-20|1st|05:10|Jacob Mathieu", goal_clips)
+
+    def test_merge_moment_clips_prunes_promo_entries(self) -> None:
+        existing = {
+            "schema_version": 1,
+            "generated_at": "2026-12-01T00:00:00Z",
+            "games": {
+                "2022-01-22": [
+                    {
+                        "post_id": "1484999999999999999",
+                        "clip_url": "https://x.com/GoNUmhockey/status/1484999999999999999",
+                        "text": "🚨YOU ARE BACK🚨 Spectators welcome at Matthews Arena!",
+                    }
+                ],
+                "2026-11-19": [
+                    {
+                        "post_id": "2123580511436042243",
+                        "clip_url": "https://x.com/GoNUmhockey/status/2123580511436042243",
+                        "text": "2nd | Dawson Sharkey FIN-ishes this one off!",
+                    }
+                ],
+            },
+            "goals": {},
+        }
+        merged = fxc.merge_moment_clips(existing, {}, {}, mode="twitterapi")
+        self.assertNotIn("2022-01-22", merged["games"])
+        self.assertIn("2026-11-19", merged["games"])
+
+    def test_build_time_slices_supports_all_and_comma_separated_seasons(self) -> None:
+        games_by_date = {
+            dt.date(2015, 11, 1): [{"date": "2015-11-01", "season": "2015-16", "opponent": "BU"}],
+            dt.date(2016, 10, 7): [{"date": "2016-10-07", "season": "2016-17", "opponent": "Quinnipiac"}],
+            dt.date(2024, 10, 12): [{"date": "2024-10-12", "season": "2024-25", "opponent": "Stonehill"}],
+            dt.date(2025, 11, 14): [{"date": "2025-11-14", "season": "2025-26", "opponent": "BC"}],
+            dt.date(2026, 10, 10): [{"date": "2026-10-10", "season": "2026-27", "opponent": "UNH"}],
+        }
+        all_slices = fxc._build_time_slices(games_by_date, season="all", since_days=None)
+        self.assertEqual(len(all_slices), 4)
+        self.assertTrue(all(s >= dt.date(2016, 10, 1) for s, _ in all_slices))
+
+        multi_slices = fxc._build_time_slices(games_by_date, season="2024-25, 2025-26", since_days=None)
+        self.assertEqual(len(multi_slices), 2)
+        self.assertEqual([s.year for s, _ in multi_slices], [2025, 2024])
+
 
 if __name__ == "__main__":
     unittest.main()

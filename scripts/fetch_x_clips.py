@@ -77,11 +77,24 @@ _EXCLUDE_WOMEN_RE = re.compile(
     r"\b(?:women'?s?|whky|whea|wih|gonuwhockey|lady)\b",
     re.IGNORECASE,
 )
-_GOAL_SIGNAL_RE = re.compile(
-    r"\b(?:goal|scores?|scored|ppg|shg|gwg|ot\s+winner|power\s+play|short[\s-]?handed|"
-    r"empty\s+net|hat\s+trick|ties\s+it|takes\s+the\s+lead|on\s+the\s+board)\b|🚨",
+_EXCLUDE_PROMO_RE = re.compile(
+    r"\b(?:spectators|vaccination|booster|tickets?|parking|merch|giveaway|auction|"
+    r"podcast|presser|press\s+conference|puck\s+drop\s+in|starting\s+lineup|tonight'?s\s+lines)\b",
     re.IGNORECASE,
 )
+_GOAL_SIGNAL_RE = re.compile(
+    r"\b(?:goal|scores?|scored|ppg|shg|gwg|ot\s+winner|power\s+play|short[\s-]?handed|"
+    r"empty\s+net|hat\s+trick|ties\s+it|takes\s+the\s+lead|on\s+the\s+board|buries|pots|nets)\b",
+    re.IGNORECASE,
+)
+_PERIOD_PREFIX_RE = re.compile(r"^\s*(?:1st|2nd|3rd|ot|1ot|2ot|so)\s*[|:•\-]", re.IGNORECASE | re.MULTILINE)
+_SCORE_CHANGE_RE = re.compile(
+    r"\b(?:makes\s+it|cuts\s+it|ties\s+it|extends|leads?|up)\s+\d+-\d+\b|\b\d+-\d+\s+(?:lead|huskies|northeastern|nu)\b",
+    re.IGNORECASE,
+)
+_PLAYER_NICKNAMES: dict[str, tuple[str, ...]] = {
+    "jacob mathieu": ("chewy",),
+}
 _SAVE_SIGNAL_RE = re.compile(
     r"\b(?:save|saves|robbery|robbed|pad\s+save|glove\s+save|shutout|denies|stops?)\b",
     re.IGNORECASE,
@@ -369,7 +382,7 @@ def match_posts_to_games_and_goals(
     for post in posts:
         if require_video and not post.has_video:
             continue
-        if _EXCLUDE_WOMEN_RE.search(post.text):
+        if _EXCLUDE_WOMEN_RE.search(post.text) or _EXCLUDE_PROMO_RE.search(post.text):
             continue
 
         acc = _account_for_handle(post.handle)
@@ -392,7 +405,24 @@ def match_posts_to_games_and_goals(
             continue
 
         game_date_str = str(matched_game["date"])
-        is_goal = bool(_GOAL_SIGNAL_RE.search(post.text))
+        nu_goals = [g for g in goals_by_date.get(game_date_str, []) if g.team == "Northeastern"]
+        text_low = post.text.lower()
+
+        def _mentions_nu_scorer() -> bool:
+            for g in nu_goals:
+                last = _scorer_last_name(g.scorer)
+                if last and len(last) >= 3 and re.search(rf"\b{re.escape(last.lower())}\b", text_low):
+                    return True
+                for nick in _PLAYER_NICKNAMES.get((g.scorer or "").lower(), ()):
+                    if re.search(rf"\b{re.escape(nick)}\b", text_low):
+                        return True
+            return False
+
+        is_goal = bool(
+            _GOAL_SIGNAL_RE.search(post.text)
+            or _SCORE_CHANGE_RE.search(post.text)
+            or (is_nu and post.has_video and (_PERIOD_PREFIX_RE.search(post.text) or _mentions_nu_scorer()))
+        )
         is_save = bool(_SAVE_SIGNAL_RE.search(post.text))
         is_hl = bool(_HIGHLIGHT_SIGNAL_RE.search(post.text))
         if not (is_goal or is_save or is_hl):
@@ -414,16 +444,17 @@ def match_posts_to_games_and_goals(
 
         # Try matching to a specific Northeastern goal row in northeastern_goal_events.csv
         if is_goal:
-            nu_goals = [g for g in goals_by_date.get(game_date_str, []) if g.team == "Northeastern"]
             best_goal: GoalEvent | None = None
             best_score = 0
-            text_low = post.text.lower()
 
             for g in nu_goals:
                 score = 0
                 last = _scorer_last_name(g.scorer)
                 if last and len(last) >= 3 and re.search(rf"\b{re.escape(last.lower())}\b", text_low):
                     score += 10
+                for nick in _PLAYER_NICKNAMES.get((g.scorer or "").lower(), ()):
+                    if re.search(rf"\b{re.escape(nick)}\b", text_low):
+                        score += 10
                 if g.scorer and g.scorer.lower() in text_low:
                     score += 5
                 if g.nu_score_after is not None and g.opp_score_after is not None:
@@ -573,12 +604,21 @@ def _build_time_slices(
     """Group target game dates into compact monthly [start, end] slices to minimize API calls."""
     today = dt.date.today()
     cutoff = (today - dt.timedelta(days=since_days)) if since_days else None
+    season_raw = (season or "").strip()
+    is_all = season_raw.lower() == "all"
+    season_set = (
+        {s.strip() for s in season_raw.split(",") if s.strip()}
+        if (season_raw and not is_all)
+        else set()
+    )
     target_dates: list[dt.date] = []
     for g_date in sorted(games_by_date.keys()):
         if cutoff and g_date < cutoff:
             continue
+        if is_all and g_date < dt.date(2016, 10, 1):
+            continue
         rows = games_by_date[g_date]
-        if season and not any(r.get("season") == season for r in rows):
+        if season_set and not any(r.get("season") in season_set for r in rows):
             continue
         target_dates.append(g_date)
 
@@ -674,6 +714,18 @@ def load_snapshot_file(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
+def _is_valid_clip_text(text: str) -> bool:
+    if not text or _EXCLUDE_PROMO_RE.search(text):
+        return False
+    return bool(
+        _GOAL_SIGNAL_RE.search(text)
+        or _SAVE_SIGNAL_RE.search(text)
+        or _HIGHLIGHT_SIGNAL_RE.search(text)
+        or _PERIOD_PREFIX_RE.search(text)
+        or _SCORE_CHANGE_RE.search(text)
+    )
+
+
 def merge_moment_clips(
     existing: dict[str, Any] | None,
     new_game_clips: dict[str, list[dict[str, Any]]],
@@ -682,10 +734,19 @@ def merge_moment_clips(
     mode: str,
 ) -> dict[str, Any]:
     merged_games: dict[str, list[dict[str, Any]]] = {}
+    pruned_post_ids: set[str] = set()
     if existing and isinstance(existing.get("games"), dict):
         for d_str, lst in existing["games"].items():
-            if isinstance(lst, list):
-                merged_games[d_str] = list(lst)
+            if not isinstance(lst, list):
+                continue
+            kept: list[dict[str, Any]] = []
+            for c in lst:
+                if isinstance(c, dict) and _is_valid_clip_text(str(c.get("text") or "")):
+                    kept.append(c)
+                elif isinstance(c, dict) and c.get("post_id"):
+                    pruned_post_ids.add(str(c["post_id"]))
+            if kept:
+                merged_games[d_str] = kept
 
     for d_str, lst in new_game_clips.items():
         by_id = {c["post_id"]: c for c in merged_games.get(d_str, []) if c.get("post_id")}
@@ -698,7 +759,11 @@ def merge_moment_clips(
     merged_goals: dict[str, dict[str, Any]] = {}
     if existing and isinstance(existing.get("goals"), dict):
         for k, v in existing["goals"].items():
-            if isinstance(v, dict) and v.get("clip_url"):
+            if (
+                isinstance(v, dict)
+                and v.get("clip_url")
+                and str(v.get("post_id") or "") not in pruned_post_ids
+            ):
                 merged_goals[k] = dict(v)
     merged_goals.update(new_goal_clips)
 

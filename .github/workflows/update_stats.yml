@@ -23,7 +23,7 @@ on:
           - discover
           - skip
       x_clips_season:
-        description: '(Optional) Season filter for X backfill, e.g. 2025-26 (leave empty for recent 14 days on twitterapi)'
+        description: '(Optional) Season filter for X backfill, e.g. 2025-26, 2024-25,2025-26, or all (leave empty for recent 14 days on twitterapi)'
         required: false
         type: string
         default: ''
