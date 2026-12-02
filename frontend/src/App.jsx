@@ -7286,14 +7286,15 @@ export default function App() {
               <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: 10, background: "#000", marginTop: 12 }}>
                 <iframe
                   title={beanpotClipModal.headline}
-                  src={`https://www.youtube.com/embed/${encodeURIComponent(beanpotClipModal.video_id)}?${[
+                  src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(beanpotClipModal.video_id)}?${[
                     beanpotClipModal.clip_start != null ? `start=${beanpotClipModal.clip_start}` : "",
-                    beanpotClipModal.clip_end != null ? `end=${beanpotClipModal.clip_end}` : "",
                     "autoplay=1",
+                    "playsinline=1",
                     "rel=0",
                   ].filter(Boolean).join("&")}`}
                   style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
               </div>

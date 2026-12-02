@@ -626,7 +626,7 @@ def validate_and_build_goal_clips(
             str(g.get("time") or ""),
             str(g.get("scorer") or ""),
         )
-        clip_url = f"https://www.youtube.com/watch?v={video_id}&t={start_s}s&end={end_s}"
+        clip_url = f"https://www.youtube.com/watch?v={video_id}&t={start_s}s"
         accepted[g_key] = {
             "source": "youtube",
             "video_id": video_id,

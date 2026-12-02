@@ -461,7 +461,7 @@
     "2026-10-31|OT|02:06|Tyler Fukakusa": {
       "source": "youtube",
       "video_id": "IudqJU_hWUA",
-      "clip_url": "https://www.youtube.com/watch?v=IudqJU_hWUA&t=347s&end=369",
+      "clip_url": "https://www.youtube.com/watch?v=IudqJU_hWUA&t=347s",
       "goal_seconds": 354,
       "start_seconds": 347,
       "end_seconds": 369,
@@ -478,7 +478,7 @@
     "2026-10-31|3rd|03:00|Jacob Mathieu": {
       "source": "youtube",
       "video_id": "IudqJU_hWUA",
-      "clip_url": "https://www.youtube.com/watch?v=IudqJU_hWUA&t=290s&end=311",
+      "clip_url": "https://www.youtube.com/watch?v=IudqJU_hWUA&t=290s",
       "goal_seconds": 296,
       "start_seconds": 290,
       "end_seconds": 311,
@@ -495,7 +495,7 @@
     "2026-10-31|2nd|13:20|Amine Hajibi": {
       "source": "youtube",
       "video_id": "IudqJU_hWUA",
-      "clip_url": "https://www.youtube.com/watch?v=IudqJU_hWUA&t=129s&end=151",
+      "clip_url": "https://www.youtube.com/watch?v=IudqJU_hWUA&t=129s",
       "goal_seconds": 136,
       "start_seconds": 129,
       "end_seconds": 151,
@@ -512,7 +512,7 @@
     "2026-10-31|2nd|08:29|Jacob Mathieu": {
       "source": "youtube",
       "video_id": "IudqJU_hWUA",
-      "clip_url": "https://www.youtube.com/watch?v=IudqJU_hWUA&t=81s&end=104",
+      "clip_url": "https://www.youtube.com/watch?v=IudqJU_hWUA&t=81s",
       "goal_seconds": 89,
       "start_seconds": 81,
       "end_seconds": 104,
@@ -529,7 +529,7 @@
     "2026-10-23|1st|14:10|Jack Pechar": {
       "source": "youtube",
       "video_id": "Mlkg96dgzu8",
-      "clip_url": "https://www.youtube.com/watch?v=Mlkg96dgzu8&t=40s&end=55",
+      "clip_url": "https://www.youtube.com/watch?v=Mlkg96dgzu8&t=40s",
       "goal_seconds": 50,
       "start_seconds": 40,
       "end_seconds": 55,
@@ -546,7 +546,7 @@
     "2026-02-21|3rd|18:54|Matthew Perkins": {
       "source": "youtube",
       "video_id": "RS2fD27C8Dg",
-      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=124s&end=149",
+      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=124s",
       "goal_seconds": 134,
       "start_seconds": 124,
       "end_seconds": 149,
@@ -563,7 +563,7 @@
     "2026-02-21|3rd|16:06|Jack Pechar": {
       "source": "youtube",
       "video_id": "RS2fD27C8Dg",
-      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=111s&end=126",
+      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=111s",
       "goal_seconds": 119,
       "start_seconds": 111,
       "end_seconds": 126,
@@ -580,7 +580,7 @@
     "2026-02-21|3rd|09:17|Giacomo Martino": {
       "source": "youtube",
       "video_id": "RS2fD27C8Dg",
-      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=99s&end=111",
+      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=99s",
       "goal_seconds": 105,
       "start_seconds": 99,
       "end_seconds": 111,
@@ -597,7 +597,7 @@
     "2026-02-21|3rd|05:42|Austen May": {
       "source": "youtube",
       "video_id": "RS2fD27C8Dg",
-      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=82s&end=97",
+      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=82s",
       "goal_seconds": 91,
       "start_seconds": 82,
       "end_seconds": 97,
@@ -614,7 +614,7 @@
     "2026-02-21|2nd|08:29|Dylan Compton": {
       "source": "youtube",
       "video_id": "RS2fD27C8Dg",
-      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=51s&end=67",
+      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=51s",
       "goal_seconds": 62,
       "start_seconds": 51,
       "end_seconds": 67,
@@ -631,7 +631,7 @@
     "2026-02-21|1st|16:09|Noah Jones": {
       "source": "youtube",
       "video_id": "RS2fD27C8Dg",
-      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=39s&end=54",
+      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=39s",
       "goal_seconds": 47,
       "start_seconds": 39,
       "end_seconds": 54,
@@ -648,7 +648,7 @@
     "2026-02-21|1st|01:53|Joe Connor": {
       "source": "youtube",
       "video_id": "RS2fD27C8Dg",
-      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=28s&end=40",
+      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=28s",
       "goal_seconds": 35,
       "start_seconds": 28,
       "end_seconds": 40,
@@ -665,7 +665,7 @@
     "2026-02-21|1st|01:03|Eli Sebastian": {
       "source": "youtube",
       "video_id": "RS2fD27C8Dg",
-      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=18s&end=29",
+      "clip_url": "https://www.youtube.com/watch?v=RS2fD27C8Dg&t=18s",
       "goal_seconds": 24,
       "start_seconds": 18,
       "end_seconds": 29,
@@ -682,7 +682,7 @@
     "2026-02-20|3rd|19:32.8|Eli Sebastian": {
       "source": "youtube",
       "video_id": "VdLp5WrthOU",
-      "clip_url": "https://www.youtube.com/watch?v=VdLp5WrthOU&t=98s&end=119",
+      "clip_url": "https://www.youtube.com/watch?v=VdLp5WrthOU&t=98s",
       "goal_seconds": 104,
       "start_seconds": 98,
       "end_seconds": 119,
@@ -699,7 +699,7 @@
     "2026-02-20|2nd|13:11|Jack Henry": {
       "source": "youtube",
       "video_id": "VdLp5WrthOU",
-      "clip_url": "https://www.youtube.com/watch?v=VdLp5WrthOU&t=59s&end=81",
+      "clip_url": "https://www.youtube.com/watch?v=VdLp5WrthOU&t=59s",
       "goal_seconds": 66,
       "start_seconds": 59,
       "end_seconds": 81,
@@ -716,7 +716,7 @@
     "2026-02-13|3rd|19:05.7|Jacob Mathieu": {
       "source": "youtube",
       "video_id": "maUPwmpGgG4",
-      "clip_url": "https://www.youtube.com/watch?v=maUPwmpGgG4&t=367s&end=390",
+      "clip_url": "https://www.youtube.com/watch?v=maUPwmpGgG4&t=367s",
       "goal_seconds": 375,
       "start_seconds": 367,
       "end_seconds": 390,
@@ -733,7 +733,7 @@
     "2026-02-13|3rd|12:49|Jacob Mathieu": {
       "source": "youtube",
       "video_id": "maUPwmpGgG4",
-      "clip_url": "https://www.youtube.com/watch?v=maUPwmpGgG4&t=282s&end=311",
+      "clip_url": "https://www.youtube.com/watch?v=maUPwmpGgG4&t=282s",
       "goal_seconds": 296,
       "start_seconds": 282,
       "end_seconds": 311,
@@ -750,7 +750,7 @@
     "2026-02-13|1st|15:36|Joe Connor": {
       "source": "youtube",
       "video_id": "maUPwmpGgG4",
-      "clip_url": "https://www.youtube.com/watch?v=maUPwmpGgG4&t=98s&end=126",
+      "clip_url": "https://www.youtube.com/watch?v=maUPwmpGgG4&t=98s",
       "goal_seconds": 111,
       "start_seconds": 98,
       "end_seconds": 126,
@@ -767,7 +767,7 @@
     "2026-02-13|1st|14:44|Giacomo Martino": {
       "source": "youtube",
       "video_id": "maUPwmpGgG4",
-      "clip_url": "https://www.youtube.com/watch?v=maUPwmpGgG4&t=56s&end=78",
+      "clip_url": "https://www.youtube.com/watch?v=maUPwmpGgG4&t=56s",
       "goal_seconds": 63,
       "start_seconds": 56,
       "end_seconds": 78,
@@ -784,7 +784,7 @@
     "2026-01-16|3rd|17:11|Andy Moore": {
       "source": "youtube",
       "video_id": "COx0-S7bh2Q",
-      "clip_url": "https://www.youtube.com/watch?v=COx0-S7bh2Q&t=97s&end=122",
+      "clip_url": "https://www.youtube.com/watch?v=COx0-S7bh2Q&t=97s",
       "goal_seconds": 107,
       "start_seconds": 97,
       "end_seconds": 122,
@@ -801,7 +801,7 @@
     "2026-01-16|3rd|07:18|Jacob Mathieu": {
       "source": "youtube",
       "video_id": "COx0-S7bh2Q",
-      "clip_url": "https://www.youtube.com/watch?v=COx0-S7bh2Q&t=82s&end=99",
+      "clip_url": "https://www.youtube.com/watch?v=COx0-S7bh2Q&t=82s",
       "goal_seconds": 92,
       "start_seconds": 82,
       "end_seconds": 99,
@@ -818,7 +818,7 @@
     "2026-01-16|2nd|01:02|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "COx0-S7bh2Q",
-      "clip_url": "https://www.youtube.com/watch?v=COx0-S7bh2Q&t=45s&end=69",
+      "clip_url": "https://www.youtube.com/watch?v=COx0-S7bh2Q&t=45s",
       "goal_seconds": 54,
       "start_seconds": 45,
       "end_seconds": 69,
@@ -835,7 +835,7 @@
     "2026-01-16|1st|08:22|Griffin Erdman": {
       "source": "youtube",
       "video_id": "COx0-S7bh2Q",
-      "clip_url": "https://www.youtube.com/watch?v=COx0-S7bh2Q&t=22s&end=44",
+      "clip_url": "https://www.youtube.com/watch?v=COx0-S7bh2Q&t=22s",
       "goal_seconds": 29,
       "start_seconds": 22,
       "end_seconds": 44,
@@ -852,7 +852,7 @@
     "2025-12-06|OT|03:44|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "o862QXjjKas",
-      "clip_url": "https://www.youtube.com/watch?v=o862QXjjKas&t=201s&end=230",
+      "clip_url": "https://www.youtube.com/watch?v=o862QXjjKas&t=201s",
       "goal_seconds": 215,
       "start_seconds": 201,
       "end_seconds": 230,
@@ -869,7 +869,7 @@
     "2025-12-06|3rd|11:25|Vinny Borgesi": {
       "source": "youtube",
       "video_id": "o862QXjjKas",
-      "clip_url": "https://www.youtube.com/watch?v=o862QXjjKas&t=50s&end=80",
+      "clip_url": "https://www.youtube.com/watch?v=o862QXjjKas&t=50s",
       "goal_seconds": 65,
       "start_seconds": 50,
       "end_seconds": 80,
@@ -886,7 +886,7 @@
     "2025-12-06|1st|06:08|Jacob Mathieu": {
       "source": "youtube",
       "video_id": "o862QXjjKas",
-      "clip_url": "https://www.youtube.com/watch?v=o862QXjjKas&t=8s&end=33",
+      "clip_url": "https://www.youtube.com/watch?v=o862QXjjKas&t=8s",
       "goal_seconds": 18,
       "start_seconds": 8,
       "end_seconds": 33,
@@ -903,7 +903,7 @@
     "2025-11-29|3rd|18:40|Vinny Borgesi": {
       "source": "youtube",
       "video_id": "l0kjHjBMVhM",
-      "clip_url": "https://www.youtube.com/watch?v=l0kjHjBMVhM&t=175s&end=198",
+      "clip_url": "https://www.youtube.com/watch?v=l0kjHjBMVhM&t=175s",
       "goal_seconds": 183,
       "start_seconds": 175,
       "end_seconds": 198,
@@ -920,7 +920,7 @@
     "2025-11-29|2nd|04:06|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "l0kjHjBMVhM",
-      "clip_url": "https://www.youtube.com/watch?v=l0kjHjBMVhM&t=98s&end=121",
+      "clip_url": "https://www.youtube.com/watch?v=l0kjHjBMVhM&t=98s",
       "goal_seconds": 106,
       "start_seconds": 98,
       "end_seconds": 121,
@@ -937,7 +937,7 @@
     "2025-11-29|1st|04:47|Joe Connor": {
       "source": "youtube",
       "video_id": "l0kjHjBMVhM",
-      "clip_url": "https://www.youtube.com/watch?v=l0kjHjBMVhM&t=48s&end=72",
+      "clip_url": "https://www.youtube.com/watch?v=l0kjHjBMVhM&t=48s",
       "goal_seconds": 57,
       "start_seconds": 48,
       "end_seconds": 72,
@@ -954,7 +954,7 @@
     "2025-11-29|1st|04:09|Amine Hajibi": {
       "source": "youtube",
       "video_id": "l0kjHjBMVhM",
-      "clip_url": "https://www.youtube.com/watch?v=l0kjHjBMVhM&t=7s&end=28",
+      "clip_url": "https://www.youtube.com/watch?v=l0kjHjBMVhM&t=7s",
       "goal_seconds": 13,
       "start_seconds": 7,
       "end_seconds": 28,
@@ -971,7 +971,7 @@
     "2025-11-21|3rd|18:53|Joe Connor": {
       "source": "youtube",
       "video_id": "6rLjgMwkksg",
-      "clip_url": "https://www.youtube.com/watch?v=6rLjgMwkksg&t=219s&end=242",
+      "clip_url": "https://www.youtube.com/watch?v=6rLjgMwkksg&t=219s",
       "goal_seconds": 227,
       "start_seconds": 219,
       "end_seconds": 242,
@@ -988,7 +988,7 @@
     "2025-11-21|2nd|02:17|Austen May": {
       "source": "youtube",
       "video_id": "6rLjgMwkksg",
-      "clip_url": "https://www.youtube.com/watch?v=6rLjgMwkksg&t=155s&end=178",
+      "clip_url": "https://www.youtube.com/watch?v=6rLjgMwkksg&t=155s",
       "goal_seconds": 163,
       "start_seconds": 155,
       "end_seconds": 178,
@@ -1005,7 +1005,7 @@
     "2025-11-21|1st|03:50|Andy Moore": {
       "source": "youtube",
       "video_id": "6rLjgMwkksg",
-      "clip_url": "https://www.youtube.com/watch?v=6rLjgMwkksg&t=57s&end=86",
+      "clip_url": "https://www.youtube.com/watch?v=6rLjgMwkksg&t=57s",
       "goal_seconds": 71,
       "start_seconds": 57,
       "end_seconds": 86,
@@ -1022,7 +1022,7 @@
     "2025-11-08|3rd|19:22.1|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "qCI6-U_4LQo",
-      "clip_url": "https://www.youtube.com/watch?v=qCI6-U_4LQo&t=242s&end=264",
+      "clip_url": "https://www.youtube.com/watch?v=qCI6-U_4LQo&t=242s",
       "goal_seconds": 249,
       "start_seconds": 242,
       "end_seconds": 264,
@@ -1039,7 +1039,7 @@
     "2025-11-08|3rd|05:59|Giacomo Martino": {
       "source": "youtube",
       "video_id": "qCI6-U_4LQo",
-      "clip_url": "https://www.youtube.com/watch?v=qCI6-U_4LQo&t=194s&end=219",
+      "clip_url": "https://www.youtube.com/watch?v=qCI6-U_4LQo&t=194s",
       "goal_seconds": 204,
       "start_seconds": 194,
       "end_seconds": 219,
@@ -1056,7 +1056,7 @@
     "2025-11-08|2nd|13:21|Giacomo Martino": {
       "source": "youtube",
       "video_id": "qCI6-U_4LQo",
-      "clip_url": "https://www.youtube.com/watch?v=qCI6-U_4LQo&t=113s&end=139",
+      "clip_url": "https://www.youtube.com/watch?v=qCI6-U_4LQo&t=113s",
       "goal_seconds": 124,
       "start_seconds": 113,
       "end_seconds": 139,
@@ -1073,7 +1073,7 @@
     "2025-11-08|1st|19:11.8|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "qCI6-U_4LQo",
-      "clip_url": "https://www.youtube.com/watch?v=qCI6-U_4LQo&t=67s&end=90",
+      "clip_url": "https://www.youtube.com/watch?v=qCI6-U_4LQo&t=67s",
       "goal_seconds": 75,
       "start_seconds": 67,
       "end_seconds": 90,
@@ -1090,7 +1090,7 @@
     "2025-10-18|2nd|08:57|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "ljv5mJY-Uh0",
-      "clip_url": "https://www.youtube.com/watch?v=ljv5mJY-Uh0&t=94s&end=120",
+      "clip_url": "https://www.youtube.com/watch?v=ljv5mJY-Uh0&t=94s",
       "goal_seconds": 105,
       "start_seconds": 94,
       "end_seconds": 120,
@@ -1107,7 +1107,7 @@
     "2025-10-18|1st|03:10|Amine Hajibi": {
       "source": "youtube",
       "video_id": "ljv5mJY-Uh0",
-      "clip_url": "https://www.youtube.com/watch?v=ljv5mJY-Uh0&t=13s&end=42",
+      "clip_url": "https://www.youtube.com/watch?v=ljv5mJY-Uh0&t=13s",
       "goal_seconds": 27,
       "start_seconds": 13,
       "end_seconds": 42,
@@ -1124,7 +1124,7 @@
     "2025-10-04|3rd|18:42|Jacob Mathieu": {
       "source": "youtube",
       "video_id": "exIXPo2LlL0",
-      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=350s&end=374",
+      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=350s",
       "goal_seconds": 359,
       "start_seconds": 350,
       "end_seconds": 374,
@@ -1141,7 +1141,7 @@
     "2025-10-04|3rd|17:22|Joe Connor": {
       "source": "youtube",
       "video_id": "exIXPo2LlL0",
-      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=288s&end=310",
+      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=288s",
       "goal_seconds": 295,
       "start_seconds": 288,
       "end_seconds": 310,
@@ -1158,7 +1158,7 @@
     "2025-10-04|2nd|03:02|Joe Connor": {
       "source": "youtube",
       "video_id": "exIXPo2LlL0",
-      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=198s&end=223",
+      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=198s",
       "goal_seconds": 208,
       "start_seconds": 198,
       "end_seconds": 223,
@@ -1175,7 +1175,7 @@
     "2025-10-04|1st|18:21|Matthew Perkins": {
       "source": "youtube",
       "video_id": "exIXPo2LlL0",
-      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=127s&end=153",
+      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=127s",
       "goal_seconds": 138,
       "start_seconds": 127,
       "end_seconds": 153,
@@ -1192,7 +1192,7 @@
     "2025-10-04|1st|16:30|Giacomo Martino": {
       "source": "youtube",
       "video_id": "exIXPo2LlL0",
-      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=88s&end=111",
+      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=88s",
       "goal_seconds": 96,
       "start_seconds": 88,
       "end_seconds": 111,
@@ -1209,7 +1209,7 @@
     "2025-10-04|1st|06:34|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "exIXPo2LlL0",
-      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=52s&end=79",
+      "clip_url": "https://www.youtube.com/watch?v=exIXPo2LlL0&t=52s",
       "goal_seconds": 64,
       "start_seconds": 52,
       "end_seconds": 79,
@@ -1226,7 +1226,7 @@
     "2025-03-20|3rd|04:29|Andy Moore": {
       "source": "youtube",
       "video_id": "0MBLD2H4GIA",
-      "clip_url": "https://www.youtube.com/watch?v=0MBLD2H4GIA&t=433s&end=459",
+      "clip_url": "https://www.youtube.com/watch?v=0MBLD2H4GIA&t=433s",
       "goal_seconds": 444,
       "start_seconds": 433,
       "end_seconds": 459,
@@ -1243,7 +1243,7 @@
     "2025-03-20|2nd|19:10.8|Cam Lund": {
       "source": "youtube",
       "video_id": "0MBLD2H4GIA",
-      "clip_url": "https://www.youtube.com/watch?v=0MBLD2H4GIA&t=378s&end=399",
+      "clip_url": "https://www.youtube.com/watch?v=0MBLD2H4GIA&t=378s",
       "goal_seconds": 384,
       "start_seconds": 378,
       "end_seconds": 399,
@@ -1260,7 +1260,7 @@
     "2025-03-20|2nd|04:01|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "0MBLD2H4GIA",
-      "clip_url": "https://www.youtube.com/watch?v=0MBLD2H4GIA&t=275s&end=305",
+      "clip_url": "https://www.youtube.com/watch?v=0MBLD2H4GIA&t=275s",
       "goal_seconds": 290,
       "start_seconds": 275,
       "end_seconds": 305,
@@ -1277,7 +1277,7 @@
     "2025-02-21|3rd|00:26|Jake Boltmann": {
       "source": "youtube",
       "video_id": "QG4Lqbe0JTY",
-      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=130s&end=160",
+      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=130s",
       "goal_seconds": 145,
       "start_seconds": 130,
       "end_seconds": 160,
@@ -1294,7 +1294,7 @@
     "2025-02-21|2nd|17:55|Jack Williams": {
       "source": "youtube",
       "video_id": "QG4Lqbe0JTY",
-      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=118s&end=137",
+      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=118s",
       "goal_seconds": 128,
       "start_seconds": 118,
       "end_seconds": 137,
@@ -1311,7 +1311,7 @@
     "2025-02-21|2nd|11:19|Ryan McGuire": {
       "source": "youtube",
       "video_id": "QG4Lqbe0JTY",
-      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=60s&end=81",
+      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=60s",
       "goal_seconds": 66,
       "start_seconds": 60,
       "end_seconds": 81,
@@ -1328,7 +1328,7 @@
     "2025-02-21|2nd|03:52|Cam Lund": {
       "source": "youtube",
       "video_id": "QG4Lqbe0JTY",
-      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=40s&end=58",
+      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=40s",
       "goal_seconds": 50,
       "start_seconds": 40,
       "end_seconds": 58,
@@ -1345,7 +1345,7 @@
     "2025-02-21|1st|14:17|Cam Lund": {
       "source": "youtube",
       "video_id": "QG4Lqbe0JTY",
-      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=22s&end=42",
+      "clip_url": "https://www.youtube.com/watch?v=QG4Lqbe0JTY&t=22s",
       "goal_seconds": 29,
       "start_seconds": 22,
       "end_seconds": 42,
@@ -1362,7 +1362,7 @@
     "2025-02-14|2nd|02:19|Joe Connor": {
       "source": "youtube",
       "video_id": "cLSQ32z7hjY",
-      "clip_url": "https://www.youtube.com/watch?v=cLSQ32z7hjY&t=97s&end=119",
+      "clip_url": "https://www.youtube.com/watch?v=cLSQ32z7hjY&t=97s",
       "goal_seconds": 104,
       "start_seconds": 97,
       "end_seconds": 119,
@@ -1379,7 +1379,7 @@
     "2025-02-14|1st|05:24|Joe Connor": {
       "source": "youtube",
       "video_id": "cLSQ32z7hjY",
-      "clip_url": "https://www.youtube.com/watch?v=cLSQ32z7hjY&t=28s&end=50",
+      "clip_url": "https://www.youtube.com/watch?v=cLSQ32z7hjY&t=28s",
       "goal_seconds": 35,
       "start_seconds": 28,
       "end_seconds": 50,
@@ -1396,7 +1396,7 @@
     "2025-02-03|3rd|15:25|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "US5k69E3Iu8",
-      "clip_url": "https://www.youtube.com/watch?v=US5k69E3Iu8&t=401s&end=427",
+      "clip_url": "https://www.youtube.com/watch?v=US5k69E3Iu8&t=401s",
       "goal_seconds": 412,
       "start_seconds": 401,
       "end_seconds": 427,
@@ -1413,7 +1413,7 @@
     "2025-02-03|1st|14:39|Ben Poitras": {
       "source": "youtube",
       "video_id": "US5k69E3Iu8",
-      "clip_url": "https://www.youtube.com/watch?v=US5k69E3Iu8&t=135s&end=158",
+      "clip_url": "https://www.youtube.com/watch?v=US5k69E3Iu8&t=135s",
       "goal_seconds": 143,
       "start_seconds": 135,
       "end_seconds": 158,
@@ -1430,7 +1430,7 @@
     "2025-01-31|2nd|05:07|Eli Sebastian": {
       "source": "youtube",
       "video_id": "VaagT4BFtEg",
-      "clip_url": "https://www.youtube.com/watch?v=VaagT4BFtEg&t=32s&end=45",
+      "clip_url": "https://www.youtube.com/watch?v=VaagT4BFtEg&t=32s",
       "goal_seconds": 40,
       "start_seconds": 32,
       "end_seconds": 45,
@@ -1447,7 +1447,7 @@
     "2024-12-01|3rd|18:18|Cam Lund": {
       "source": "youtube",
       "video_id": "7mqbHkp4zjY",
-      "clip_url": "https://www.youtube.com/watch?v=7mqbHkp4zjY&t=153s&end=175",
+      "clip_url": "https://www.youtube.com/watch?v=7mqbHkp4zjY&t=153s",
       "goal_seconds": 160,
       "start_seconds": 153,
       "end_seconds": 175,
@@ -1464,7 +1464,7 @@
     "2024-12-01|1st|14:42|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "7mqbHkp4zjY",
-      "clip_url": "https://www.youtube.com/watch?v=7mqbHkp4zjY&t=89s&end=113",
+      "clip_url": "https://www.youtube.com/watch?v=7mqbHkp4zjY&t=89s",
       "goal_seconds": 98,
       "start_seconds": 89,
       "end_seconds": 113,
@@ -1481,7 +1481,7 @@
     "2024-12-01|1st|02:16|Jack Williams": {
       "source": "youtube",
       "video_id": "7mqbHkp4zjY",
-      "clip_url": "https://www.youtube.com/watch?v=7mqbHkp4zjY&t=9s&end=30",
+      "clip_url": "https://www.youtube.com/watch?v=7mqbHkp4zjY&t=9s",
       "goal_seconds": 15,
       "start_seconds": 9,
       "end_seconds": 30,
@@ -1498,7 +1498,7 @@
     "2024-11-23|3rd|19:56.5|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "y1gWyiLbIeE",
-      "clip_url": "https://www.youtube.com/watch?v=y1gWyiLbIeE&t=186s&end=209",
+      "clip_url": "https://www.youtube.com/watch?v=y1gWyiLbIeE&t=186s",
       "goal_seconds": 194,
       "start_seconds": 186,
       "end_seconds": 209,
@@ -1515,7 +1515,7 @@
     "2024-11-23|1st|16:04|Jack Williams": {
       "source": "youtube",
       "video_id": "y1gWyiLbIeE",
-      "clip_url": "https://www.youtube.com/watch?v=y1gWyiLbIeE&t=93s&end=121",
+      "clip_url": "https://www.youtube.com/watch?v=y1gWyiLbIeE&t=93s",
       "goal_seconds": 106,
       "start_seconds": 93,
       "end_seconds": 121,
@@ -1532,7 +1532,7 @@
     "2024-11-23|1st|12:18|Jackson Dorrington": {
       "source": "youtube",
       "video_id": "y1gWyiLbIeE",
-      "clip_url": "https://www.youtube.com/watch?v=y1gWyiLbIeE&t=42s&end=66",
+      "clip_url": "https://www.youtube.com/watch?v=y1gWyiLbIeE&t=42s",
       "goal_seconds": 52,
       "start_seconds": 42,
       "end_seconds": 66,
@@ -1549,7 +1549,7 @@
     "2024-11-23|1st|10:19|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "y1gWyiLbIeE",
-      "clip_url": "https://www.youtube.com/watch?v=y1gWyiLbIeE&t=8s&end=37",
+      "clip_url": "https://www.youtube.com/watch?v=y1gWyiLbIeE&t=8s",
       "goal_seconds": 22,
       "start_seconds": 8,
       "end_seconds": 37,
@@ -1566,7 +1566,7 @@
     "2024-11-15|1st|01:54|Jake Higgins": {
       "source": "youtube",
       "video_id": "QAp2EZv_z3E",
-      "clip_url": "https://www.youtube.com/watch?v=QAp2EZv_z3E&t=0s&end=20",
+      "clip_url": "https://www.youtube.com/watch?v=QAp2EZv_z3E&t=0s",
       "goal_seconds": 6,
       "start_seconds": 0,
       "end_seconds": 20,
@@ -1583,7 +1583,7 @@
     "2024-10-19|3rd|07:45|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "XqiWQtvcrQg",
-      "clip_url": "https://www.youtube.com/watch?v=XqiWQtvcrQg&t=308s&end=331",
+      "clip_url": "https://www.youtube.com/watch?v=XqiWQtvcrQg&t=308s",
       "goal_seconds": 316,
       "start_seconds": 308,
       "end_seconds": 331,
@@ -1600,7 +1600,7 @@
     "2024-10-19|2nd|17:05|Cam Lund": {
       "source": "youtube",
       "video_id": "XqiWQtvcrQg",
-      "clip_url": "https://www.youtube.com/watch?v=XqiWQtvcrQg&t=192s&end=215",
+      "clip_url": "https://www.youtube.com/watch?v=XqiWQtvcrQg&t=192s",
       "goal_seconds": 200,
       "start_seconds": 192,
       "end_seconds": 215,
@@ -1617,7 +1617,7 @@
     "2024-10-18|3rd|11:08|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "bVV6EQzyb64",
-      "clip_url": "https://www.youtube.com/watch?v=bVV6EQzyb64&t=423s&end=446",
+      "clip_url": "https://www.youtube.com/watch?v=bVV6EQzyb64&t=423s",
       "goal_seconds": 431,
       "start_seconds": 423,
       "end_seconds": 446,
@@ -1634,7 +1634,7 @@
     "2024-10-18|2nd|04:29|Cam Lund": {
       "source": "youtube",
       "video_id": "bVV6EQzyb64",
-      "clip_url": "https://www.youtube.com/watch?v=bVV6EQzyb64&t=145s&end=167",
+      "clip_url": "https://www.youtube.com/watch?v=bVV6EQzyb64&t=145s",
       "goal_seconds": 152,
       "start_seconds": 145,
       "end_seconds": 167,
@@ -1651,7 +1651,7 @@
     "2024-10-06|2nd|15:24|James Fisher": {
       "source": "youtube",
       "video_id": "-Z4PP4_7AzU",
-      "clip_url": "https://www.youtube.com/watch?v=-Z4PP4_7AzU&t=188s&end=210",
+      "clip_url": "https://www.youtube.com/watch?v=-Z4PP4_7AzU&t=188s",
       "goal_seconds": 195,
       "start_seconds": 188,
       "end_seconds": 210,
@@ -1668,7 +1668,7 @@
     "2024-10-06|2nd|14:33|Cam Lund": {
       "source": "youtube",
       "video_id": "-Z4PP4_7AzU",
-      "clip_url": "https://www.youtube.com/watch?v=-Z4PP4_7AzU&t=91s&end=114",
+      "clip_url": "https://www.youtube.com/watch?v=-Z4PP4_7AzU&t=91s",
       "goal_seconds": 99,
       "start_seconds": 91,
       "end_seconds": 114,
@@ -1685,7 +1685,7 @@
     "2024-10-06|2nd|04:24|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "-Z4PP4_7AzU",
-      "clip_url": "https://www.youtube.com/watch?v=-Z4PP4_7AzU&t=46s&end=73",
+      "clip_url": "https://www.youtube.com/watch?v=-Z4PP4_7AzU&t=46s",
       "goal_seconds": 58,
       "start_seconds": 46,
       "end_seconds": 73,
@@ -1702,7 +1702,7 @@
     "2024-10-06|1st|04:50|Cristophe Tellier": {
       "source": "youtube",
       "video_id": "-Z4PP4_7AzU",
-      "clip_url": "https://www.youtube.com/watch?v=-Z4PP4_7AzU&t=2s&end=29",
+      "clip_url": "https://www.youtube.com/watch?v=-Z4PP4_7AzU&t=2s",
       "goal_seconds": 14,
       "start_seconds": 2,
       "end_seconds": 29,
@@ -1719,7 +1719,7 @@
     "2024-03-16|3rd|15:09|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "pZyAtrif5NE",
-      "clip_url": "https://www.youtube.com/watch?v=pZyAtrif5NE&t=160s&end=183",
+      "clip_url": "https://www.youtube.com/watch?v=pZyAtrif5NE&t=160s",
       "goal_seconds": 168,
       "start_seconds": 160,
       "end_seconds": 183,
@@ -1736,7 +1736,7 @@
     "2024-03-16|2nd|18:51|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "pZyAtrif5NE",
-      "clip_url": "https://www.youtube.com/watch?v=pZyAtrif5NE&t=126s&end=151",
+      "clip_url": "https://www.youtube.com/watch?v=pZyAtrif5NE&t=126s",
       "goal_seconds": 136,
       "start_seconds": 126,
       "end_seconds": 151,
@@ -1753,7 +1753,7 @@
     "2024-03-13|3rd|16:28|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "7Q0qbNxbuEQ",
-      "clip_url": "https://www.youtube.com/watch?v=7Q0qbNxbuEQ&t=144s&end=168",
+      "clip_url": "https://www.youtube.com/watch?v=7Q0qbNxbuEQ&t=144s",
       "goal_seconds": 153,
       "start_seconds": 144,
       "end_seconds": 168,
@@ -1770,7 +1770,7 @@
     "2024-03-13|2nd|16:28|Pito Walton": {
       "source": "youtube",
       "video_id": "7Q0qbNxbuEQ",
-      "clip_url": "https://www.youtube.com/watch?v=7Q0qbNxbuEQ&t=94s&end=122",
+      "clip_url": "https://www.youtube.com/watch?v=7Q0qbNxbuEQ&t=94s",
       "goal_seconds": 107,
       "start_seconds": 94,
       "end_seconds": 122,
@@ -1787,7 +1787,7 @@
     "2024-03-13|2nd|11:15|Vinny Borgesi": {
       "source": "youtube",
       "video_id": "7Q0qbNxbuEQ",
-      "clip_url": "https://www.youtube.com/watch?v=7Q0qbNxbuEQ&t=47s&end=71",
+      "clip_url": "https://www.youtube.com/watch?v=7Q0qbNxbuEQ&t=47s",
       "goal_seconds": 56,
       "start_seconds": 47,
       "end_seconds": 71,
@@ -1804,7 +1804,7 @@
     "2024-03-13|1st|03:15|Alex Campbell": {
       "source": "youtube",
       "video_id": "7Q0qbNxbuEQ",
-      "clip_url": "https://www.youtube.com/watch?v=7Q0qbNxbuEQ&t=7s&end=30",
+      "clip_url": "https://www.youtube.com/watch?v=7Q0qbNxbuEQ&t=7s",
       "goal_seconds": 15,
       "start_seconds": 7,
       "end_seconds": 30,
@@ -1821,7 +1821,7 @@
     "2024-02-17|3rd|12:28|Jack Williams": {
       "source": "youtube",
       "video_id": "nouDl6-vVN8",
-      "clip_url": "https://www.youtube.com/watch?v=nouDl6-vVN8&t=134s&end=157",
+      "clip_url": "https://www.youtube.com/watch?v=nouDl6-vVN8&t=134s",
       "goal_seconds": 142,
       "start_seconds": 134,
       "end_seconds": 157,
@@ -1838,7 +1838,7 @@
     "2024-02-17|3rd|02:10|Alex Campbell": {
       "source": "youtube",
       "video_id": "nouDl6-vVN8",
-      "clip_url": "https://www.youtube.com/watch?v=nouDl6-vVN8&t=74s&end=100",
+      "clip_url": "https://www.youtube.com/watch?v=nouDl6-vVN8&t=74s",
       "goal_seconds": 85,
       "start_seconds": 74,
       "end_seconds": 100,
@@ -1855,7 +1855,7 @@
     "2024-02-17|2nd|17:02|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "nouDl6-vVN8",
-      "clip_url": "https://www.youtube.com/watch?v=nouDl6-vVN8&t=25s&end=47",
+      "clip_url": "https://www.youtube.com/watch?v=nouDl6-vVN8&t=25s",
       "goal_seconds": 32,
       "start_seconds": 25,
       "end_seconds": 47,
@@ -1872,7 +1872,7 @@
     "2024-02-12|OT|04:31.4|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "-yT83Ns1cAo",
-      "clip_url": "https://www.youtube.com/watch?v=-yT83Ns1cAo&t=492s&end=522",
+      "clip_url": "https://www.youtube.com/watch?v=-yT83Ns1cAo&t=492s",
       "goal_seconds": 507,
       "start_seconds": 492,
       "end_seconds": 522,
@@ -1889,7 +1889,7 @@
     "2024-02-12|3rd|09:51|Jack Williams": {
       "source": "youtube",
       "video_id": "-yT83Ns1cAo",
-      "clip_url": "https://www.youtube.com/watch?v=-yT83Ns1cAo&t=367s&end=394",
+      "clip_url": "https://www.youtube.com/watch?v=-yT83Ns1cAo&t=367s",
       "goal_seconds": 379,
       "start_seconds": 367,
       "end_seconds": 394,
@@ -1906,7 +1906,7 @@
     "2024-02-12|2nd|09:40|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "-yT83Ns1cAo",
-      "clip_url": "https://www.youtube.com/watch?v=-yT83Ns1cAo&t=236s&end=261",
+      "clip_url": "https://www.youtube.com/watch?v=-yT83Ns1cAo&t=236s",
       "goal_seconds": 246,
       "start_seconds": 236,
       "end_seconds": 261,
@@ -1923,7 +1923,7 @@
     "2024-02-12|2nd|05:52|Matt DeMelis": {
       "source": "youtube",
       "video_id": "-yT83Ns1cAo",
-      "clip_url": "https://www.youtube.com/watch?v=-yT83Ns1cAo&t=120s&end=143",
+      "clip_url": "https://www.youtube.com/watch?v=-yT83Ns1cAo&t=120s",
       "goal_seconds": 128,
       "start_seconds": 120,
       "end_seconds": 143,
@@ -1940,7 +1940,7 @@
     "2024-02-05|OT|00:33|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "Cef_PX98IYI",
-      "clip_url": "https://www.youtube.com/watch?v=Cef_PX98IYI&t=257s&end=284",
+      "clip_url": "https://www.youtube.com/watch?v=Cef_PX98IYI&t=257s",
       "goal_seconds": 269,
       "start_seconds": 257,
       "end_seconds": 284,
@@ -1957,7 +1957,7 @@
     "2024-02-05|3rd|10:43|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "Cef_PX98IYI",
-      "clip_url": "https://www.youtube.com/watch?v=Cef_PX98IYI&t=204s&end=233",
+      "clip_url": "https://www.youtube.com/watch?v=Cef_PX98IYI&t=204s",
       "goal_seconds": 218,
       "start_seconds": 204,
       "end_seconds": 233,
@@ -1974,7 +1974,7 @@
     "2024-02-05|1st|07:08|Alex Campbell": {
       "source": "youtube",
       "video_id": "Cef_PX98IYI",
-      "clip_url": "https://www.youtube.com/watch?v=Cef_PX98IYI&t=9s&end=32",
+      "clip_url": "https://www.youtube.com/watch?v=Cef_PX98IYI&t=9s",
       "goal_seconds": 17,
       "start_seconds": 9,
       "end_seconds": 32,
@@ -1991,7 +1991,7 @@
     "2024-02-02|3rd|19:58.8|Vinny Borgesi": {
       "source": "youtube",
       "video_id": "LIE_73T6_04",
-      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=279s&end=303",
+      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=279s",
       "goal_seconds": 288,
       "start_seconds": 279,
       "end_seconds": 303,
@@ -2008,7 +2008,7 @@
     "2024-02-02|3rd|08:18|Jack Williams": {
       "source": "youtube",
       "video_id": "LIE_73T6_04",
-      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=211s&end=239",
+      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=211s",
       "goal_seconds": 224,
       "start_seconds": 211,
       "end_seconds": 239,
@@ -2025,7 +2025,7 @@
     "2024-02-02|3rd|07:04|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "LIE_73T6_04",
-      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=171s&end=198",
+      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=171s",
       "goal_seconds": 183,
       "start_seconds": 171,
       "end_seconds": 198,
@@ -2042,7 +2042,7 @@
     "2024-02-02|3rd|06:41|Alex Campbell": {
       "source": "youtube",
       "video_id": "LIE_73T6_04",
-      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=127s&end=151",
+      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=127s",
       "goal_seconds": 136,
       "start_seconds": 127,
       "end_seconds": 151,
@@ -2059,7 +2059,7 @@
     "2024-02-02|3rd|03:10|Hunter McDonald": {
       "source": "youtube",
       "video_id": "LIE_73T6_04",
-      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=93s&end=116",
+      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=93s",
       "goal_seconds": 101,
       "start_seconds": 93,
       "end_seconds": 116,
@@ -2076,7 +2076,7 @@
     "2024-02-02|1st|11:10|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "LIE_73T6_04",
-      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=15s&end=37",
+      "clip_url": "https://www.youtube.com/watch?v=LIE_73T6_04&t=15s",
       "goal_seconds": 22,
       "start_seconds": 15,
       "end_seconds": 37,
@@ -2093,7 +2093,7 @@
     "2024-01-26|3rd|00:55|Jack Williams": {
       "source": "youtube",
       "video_id": "os_LNeIXLlU",
-      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=227s&end=252",
+      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=227s",
       "goal_seconds": 237,
       "start_seconds": 227,
       "end_seconds": 252,
@@ -2110,7 +2110,7 @@
     "2024-01-26|2nd|07:21|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "os_LNeIXLlU",
-      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=184s&end=208",
+      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=184s",
       "goal_seconds": 193,
       "start_seconds": 184,
       "end_seconds": 208,
@@ -2127,7 +2127,7 @@
     "2024-01-26|2nd|01:59|Jack Williams": {
       "source": "youtube",
       "video_id": "os_LNeIXLlU",
-      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=140s&end=163",
+      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=140s",
       "goal_seconds": 148,
       "start_seconds": 140,
       "end_seconds": 163,
@@ -2144,7 +2144,7 @@
     "2024-01-26|2nd|01:10|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "os_LNeIXLlU",
-      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=90s&end=114",
+      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=90s",
       "goal_seconds": 99,
       "start_seconds": 90,
       "end_seconds": 114,
@@ -2161,7 +2161,7 @@
     "2024-01-26|1st|03:12|Cam Lund": {
       "source": "youtube",
       "video_id": "os_LNeIXLlU",
-      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=8s&end=37",
+      "clip_url": "https://www.youtube.com/watch?v=os_LNeIXLlU&t=8s",
       "goal_seconds": 22,
       "start_seconds": 8,
       "end_seconds": 37,
@@ -2178,7 +2178,7 @@
     "2024-01-13|3rd|19:50.3|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "EV5ClvVnhF4",
-      "clip_url": "https://www.youtube.com/watch?v=EV5ClvVnhF4&t=170s&end=191",
+      "clip_url": "https://www.youtube.com/watch?v=EV5ClvVnhF4&t=170s",
       "goal_seconds": 176,
       "start_seconds": 170,
       "end_seconds": 191,
@@ -2195,7 +2195,7 @@
     "2024-01-13|2nd|03:39|Matt Choupani": {
       "source": "youtube",
       "video_id": "EV5ClvVnhF4",
-      "clip_url": "https://www.youtube.com/watch?v=EV5ClvVnhF4&t=73s&end=95",
+      "clip_url": "https://www.youtube.com/watch?v=EV5ClvVnhF4&t=73s",
       "goal_seconds": 80,
       "start_seconds": 73,
       "end_seconds": 95,
@@ -2212,7 +2212,7 @@
     "2024-01-09|3rd|07:48|Alex Campbell": {
       "source": "youtube",
       "video_id": "fXPsMVLJza0",
-      "clip_url": "https://www.youtube.com/watch?v=fXPsMVLJza0&t=75s&end=98",
+      "clip_url": "https://www.youtube.com/watch?v=fXPsMVLJza0&t=75s",
       "goal_seconds": 83,
       "start_seconds": 75,
       "end_seconds": 98,
@@ -2229,7 +2229,7 @@
     "2024-01-09|2nd|12:38|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "fXPsMVLJza0",
-      "clip_url": "https://www.youtube.com/watch?v=fXPsMVLJza0&t=48s&end=61",
+      "clip_url": "https://www.youtube.com/watch?v=fXPsMVLJza0&t=48s",
       "goal_seconds": 56,
       "start_seconds": 48,
       "end_seconds": 61,
@@ -2246,7 +2246,7 @@
     "2024-01-09|2nd|11:41|Brett Edwards": {
       "source": "youtube",
       "video_id": "fXPsMVLJza0",
-      "clip_url": "https://www.youtube.com/watch?v=fXPsMVLJza0&t=37s&end=48",
+      "clip_url": "https://www.youtube.com/watch?v=fXPsMVLJza0&t=37s",
       "goal_seconds": 43,
       "start_seconds": 37,
       "end_seconds": 48,
@@ -2263,7 +2263,7 @@
     "2023-12-02|1st|16:12|Alex Campbell": {
       "source": "youtube",
       "video_id": "CNWdeZ_tiV8",
-      "clip_url": "https://www.youtube.com/watch?v=CNWdeZ_tiV8&t=11s&end=34",
+      "clip_url": "https://www.youtube.com/watch?v=CNWdeZ_tiV8&t=11s",
       "goal_seconds": 19,
       "start_seconds": 11,
       "end_seconds": 34,
@@ -2280,7 +2280,7 @@
     "2023-10-14|3rd|14:34|Pito Walton": {
       "source": "youtube",
       "video_id": "GqjBPdhyd1Y",
-      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=236s&end=259",
+      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=236s",
       "goal_seconds": 244,
       "start_seconds": 236,
       "end_seconds": 259,
@@ -2297,7 +2297,7 @@
     "2023-10-14|2nd|10:28|Dylan Hryckowian": {
       "source": "youtube",
       "video_id": "GqjBPdhyd1Y",
-      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=188s&end=210",
+      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=188s",
       "goal_seconds": 195,
       "start_seconds": 188,
       "end_seconds": 210,
@@ -2314,7 +2314,7 @@
     "2023-10-14|2nd|10:00|Matt DeMelis": {
       "source": "youtube",
       "video_id": "GqjBPdhyd1Y",
-      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=143s&end=165",
+      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=143s",
       "goal_seconds": 150,
       "start_seconds": 143,
       "end_seconds": 165,
@@ -2331,7 +2331,7 @@
     "2023-10-14|2nd|00:58|Jack Williams": {
       "source": "youtube",
       "video_id": "GqjBPdhyd1Y",
-      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=52s&end=73",
+      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=52s",
       "goal_seconds": 58,
       "start_seconds": 52,
       "end_seconds": 73,
@@ -2348,7 +2348,7 @@
     "2023-10-14|1st|16:42|Liam Walsh": {
       "source": "youtube",
       "video_id": "GqjBPdhyd1Y",
-      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=8s&end=31",
+      "clip_url": "https://www.youtube.com/watch?v=GqjBPdhyd1Y&t=8s",
       "goal_seconds": 16,
       "start_seconds": 8,
       "end_seconds": 31,
@@ -2365,7 +2365,7 @@
     "2023-10-07|3rd|13:05|Alex Campbell": {
       "source": "youtube",
       "video_id": "6lqKf5fLSeU",
-      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=223s&end=246",
+      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=223s",
       "goal_seconds": 231,
       "start_seconds": 223,
       "end_seconds": 246,
@@ -2382,7 +2382,7 @@
     "2023-10-07|3rd|00:09|Alex Campbell": {
       "source": "youtube",
       "video_id": "6lqKf5fLSeU",
-      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=184s&end=207",
+      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=184s",
       "goal_seconds": 192,
       "start_seconds": 184,
       "end_seconds": 207,
@@ -2399,7 +2399,7 @@
     "2023-10-07|2nd|09:38|Vinny Borgesi": {
       "source": "youtube",
       "video_id": "6lqKf5fLSeU",
-      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=149s&end=170",
+      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=149s",
       "goal_seconds": 155,
       "start_seconds": 149,
       "end_seconds": 170,
@@ -2416,7 +2416,7 @@
     "2023-10-07|2nd|02:30|Liam Walsh": {
       "source": "youtube",
       "video_id": "6lqKf5fLSeU",
-      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=107s&end=130",
+      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=107s",
       "goal_seconds": 115,
       "start_seconds": 107,
       "end_seconds": 130,
@@ -2433,7 +2433,7 @@
     "2023-10-07|1st|16:14|Cam Lund": {
       "source": "youtube",
       "video_id": "6lqKf5fLSeU",
-      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=78s&end=101",
+      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=78s",
       "goal_seconds": 86,
       "start_seconds": 78,
       "end_seconds": 101,
@@ -2450,7 +2450,7 @@
     "2023-10-07|1st|06:39|Jackson Dorrington": {
       "source": "youtube",
       "video_id": "6lqKf5fLSeU",
-      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=45s&end=68",
+      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=45s",
       "goal_seconds": 53,
       "start_seconds": 45,
       "end_seconds": 68,
@@ -2467,7 +2467,7 @@
     "2023-10-07|1st|05:17|Pito Walton": {
       "source": "youtube",
       "video_id": "6lqKf5fLSeU",
-      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=7s&end=30",
+      "clip_url": "https://www.youtube.com/watch?v=6lqKf5fLSeU&t=7s",
       "goal_seconds": 15,
       "start_seconds": 7,
       "end_seconds": 30,
@@ -2484,7 +2484,7 @@
     "2023-03-04|3rd|05:23|Alex Mella": {
       "source": "youtube",
       "video_id": "Ina0iGJ2Bhk",
-      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=380s&end=404",
+      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=380s",
       "goal_seconds": 389,
       "start_seconds": 380,
       "end_seconds": 404,
@@ -2501,7 +2501,7 @@
     "2023-03-04|3rd|00:14|Aidan McDonough": {
       "source": "youtube",
       "video_id": "Ina0iGJ2Bhk",
-      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=336s&end=361",
+      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=336s",
       "goal_seconds": 346,
       "start_seconds": 336,
       "end_seconds": 361,
@@ -2518,7 +2518,7 @@
     "2023-03-04|2nd|18:10|Matt Demelis": {
       "source": "youtube",
       "video_id": "Ina0iGJ2Bhk",
-      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=289s&end=314",
+      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=289s",
       "goal_seconds": 299,
       "start_seconds": 289,
       "end_seconds": 314,
@@ -2535,7 +2535,7 @@
     "2023-03-04|2nd|05:25|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "Ina0iGJ2Bhk",
-      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=198s&end=225",
+      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=198s",
       "goal_seconds": 210,
       "start_seconds": 198,
       "end_seconds": 225,
@@ -2552,7 +2552,7 @@
     "2023-03-04|1st|17:42|Jakov Novak": {
       "source": "youtube",
       "video_id": "Ina0iGJ2Bhk",
-      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=145s&end=173",
+      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=145s",
       "goal_seconds": 158,
       "start_seconds": 145,
       "end_seconds": 173,
@@ -2569,7 +2569,7 @@
     "2023-03-04|1st|13:11|Liam Walsh": {
       "source": "youtube",
       "video_id": "Ina0iGJ2Bhk",
-      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=101s&end=129",
+      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=101s",
       "goal_seconds": 114,
       "start_seconds": 101,
       "end_seconds": 129,
@@ -2586,7 +2586,7 @@
     "2023-03-04|1st|09:53|Matt Demelis": {
       "source": "youtube",
       "video_id": "Ina0iGJ2Bhk",
-      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=56s&end=82",
+      "clip_url": "https://www.youtube.com/watch?v=Ina0iGJ2Bhk&t=56s",
       "goal_seconds": 67,
       "start_seconds": 56,
       "end_seconds": 82,
@@ -2603,7 +2603,7 @@
     "2023-02-25|2nd|19:01.3|Sam Colangelo": {
       "source": "youtube",
       "video_id": "h09iE6LIPnw",
-      "clip_url": "https://www.youtube.com/watch?v=h09iE6LIPnw&t=52s&end=73",
+      "clip_url": "https://www.youtube.com/watch?v=h09iE6LIPnw&t=52s",
       "goal_seconds": 58,
       "start_seconds": 52,
       "end_seconds": 73,
@@ -2620,7 +2620,7 @@
     "2023-02-25|2nd|11:41|Jack Hughes": {
       "source": "youtube",
       "video_id": "h09iE6LIPnw",
-      "clip_url": "https://www.youtube.com/watch?v=h09iE6LIPnw&t=17s&end=34",
+      "clip_url": "https://www.youtube.com/watch?v=h09iE6LIPnw&t=17s",
       "goal_seconds": 19,
       "start_seconds": 17,
       "end_seconds": 34,
@@ -2637,7 +2637,7 @@
     "2023-02-25|1st|13:19|Jack Williams": {
       "source": "youtube",
       "video_id": "h09iE6LIPnw",
-      "clip_url": "https://www.youtube.com/watch?v=h09iE6LIPnw&t=7s&end=20",
+      "clip_url": "https://www.youtube.com/watch?v=h09iE6LIPnw&t=7s",
       "goal_seconds": 15,
       "start_seconds": 7,
       "end_seconds": 20,
@@ -2654,7 +2654,7 @@
     "2023-02-24|2nd|08:57|Liam Walsh": {
       "source": "youtube",
       "video_id": "AaM4EOAF36o",
-      "clip_url": "https://www.youtube.com/watch?v=AaM4EOAF36o&t=31s&end=40",
+      "clip_url": "https://www.youtube.com/watch?v=AaM4EOAF36o&t=31s",
       "goal_seconds": 35,
       "start_seconds": 31,
       "end_seconds": 40,
@@ -2671,7 +2671,7 @@
     "2023-02-13|3rd|04:57|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "eE_Fdv2DzjQ",
-      "clip_url": "https://www.youtube.com/watch?v=eE_Fdv2DzjQ&t=267s&end=296",
+      "clip_url": "https://www.youtube.com/watch?v=eE_Fdv2DzjQ&t=267s",
       "goal_seconds": 281,
       "start_seconds": 267,
       "end_seconds": 296,
@@ -2688,7 +2688,7 @@
     "2023-02-13|2nd|01:25|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "eE_Fdv2DzjQ",
-      "clip_url": "https://www.youtube.com/watch?v=eE_Fdv2DzjQ&t=44s&end=72",
+      "clip_url": "https://www.youtube.com/watch?v=eE_Fdv2DzjQ&t=44s",
       "goal_seconds": 57,
       "start_seconds": 44,
       "end_seconds": 72,
@@ -2705,7 +2705,7 @@
     "2023-02-06|3rd|19:29.8|Hunter McDonald": {
       "source": "youtube",
       "video_id": "XM5e0WZOFME",
-      "clip_url": "https://www.youtube.com/watch?v=XM5e0WZOFME&t=206s&end=229",
+      "clip_url": "https://www.youtube.com/watch?v=XM5e0WZOFME&t=206s",
       "goal_seconds": 214,
       "start_seconds": 206,
       "end_seconds": 229,
@@ -2722,7 +2722,7 @@
     "2023-02-06|2nd|01:48|Jakov Novak": {
       "source": "youtube",
       "video_id": "XM5e0WZOFME",
-      "clip_url": "https://www.youtube.com/watch?v=XM5e0WZOFME&t=91s&end=115",
+      "clip_url": "https://www.youtube.com/watch?v=XM5e0WZOFME&t=91s",
       "goal_seconds": 100,
       "start_seconds": 91,
       "end_seconds": 115,
@@ -2739,7 +2739,7 @@
     "2023-02-06|1st|14:00|Aidan McDonough": {
       "source": "youtube",
       "video_id": "XM5e0WZOFME",
-      "clip_url": "https://www.youtube.com/watch?v=XM5e0WZOFME&t=28s&end=51",
+      "clip_url": "https://www.youtube.com/watch?v=XM5e0WZOFME&t=28s",
       "goal_seconds": 36,
       "start_seconds": 28,
       "end_seconds": 51,
@@ -2756,7 +2756,7 @@
     "2022-10-15|2nd|13:28|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "L_Jzn3dmP9s",
-      "clip_url": "https://www.youtube.com/watch?v=L_Jzn3dmP9s&t=104s&end=132",
+      "clip_url": "https://www.youtube.com/watch?v=L_Jzn3dmP9s&t=104s",
       "goal_seconds": 117,
       "start_seconds": 104,
       "end_seconds": 132,
@@ -2773,7 +2773,7 @@
     "2022-10-08|3rd|03:12|Aidan McDonough": {
       "source": "youtube",
       "video_id": "Lt_IAtzU_-k",
-      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=168s&end=189",
+      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=168s",
       "goal_seconds": 174,
       "start_seconds": 168,
       "end_seconds": 189,
@@ -2790,7 +2790,7 @@
     "2022-10-08|2nd|18:47|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "Lt_IAtzU_-k",
-      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=126s&end=149",
+      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=126s",
       "goal_seconds": 134,
       "start_seconds": 126,
       "end_seconds": 149,
@@ -2807,7 +2807,7 @@
     "2022-10-08|2nd|01:30|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "Lt_IAtzU_-k",
-      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=95s&end=116",
+      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=95s",
       "goal_seconds": 101,
       "start_seconds": 95,
       "end_seconds": 116,
@@ -2824,7 +2824,7 @@
     "2022-10-08|1st|18:12|Aidan McDonough": {
       "source": "youtube",
       "video_id": "Lt_IAtzU_-k",
-      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=59s&end=80",
+      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=59s",
       "goal_seconds": 65,
       "start_seconds": 59,
       "end_seconds": 80,
@@ -2841,7 +2841,7 @@
     "2022-10-08|1st|08:06|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "Lt_IAtzU_-k",
-      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=8s&end=31",
+      "clip_url": "https://www.youtube.com/watch?v=Lt_IAtzU_-k&t=8s",
       "goal_seconds": 16,
       "start_seconds": 8,
       "end_seconds": 31,
@@ -2858,7 +2858,7 @@
     "2022-10-07|3rd|18:23|Jakov Novak": {
       "source": "youtube",
       "video_id": "LeL5HKTZVz8",
-      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=201s&end=222",
+      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=201s",
       "goal_seconds": 207,
       "start_seconds": 201,
       "end_seconds": 222,
@@ -2875,7 +2875,7 @@
     "2022-10-07|3rd|15:13|Aidan McDonough": {
       "source": "youtube",
       "video_id": "LeL5HKTZVz8",
-      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=156s&end=178",
+      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=156s",
       "goal_seconds": 163,
       "start_seconds": 156,
       "end_seconds": 178,
@@ -2892,7 +2892,7 @@
     "2022-10-07|2nd|10:46|Sam Colangelo": {
       "source": "youtube",
       "video_id": "LeL5HKTZVz8",
-      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=93s&end=116",
+      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=93s",
       "goal_seconds": 101,
       "start_seconds": 93,
       "end_seconds": 116,
@@ -2909,7 +2909,7 @@
     "2022-10-07|2nd|08:14|Jack Williams": {
       "source": "youtube",
       "video_id": "LeL5HKTZVz8",
-      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=52s&end=75",
+      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=52s",
       "goal_seconds": 60,
       "start_seconds": 52,
       "end_seconds": 75,
@@ -2926,7 +2926,7 @@
     "2022-10-07|2nd|05:28|Matt Choupani": {
       "source": "youtube",
       "video_id": "LeL5HKTZVz8",
-      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=22s&end=45",
+      "clip_url": "https://www.youtube.com/watch?v=LeL5HKTZVz8&t=22s",
       "goal_seconds": 30,
       "start_seconds": 22,
       "end_seconds": 45,
@@ -2943,7 +2943,7 @@
     "2022-10-01|OT|01:16|Vinny Borgesi": {
       "source": "youtube",
       "video_id": "gf1708AWFmQ",
-      "clip_url": "https://www.youtube.com/watch?v=gf1708AWFmQ&t=195s&end=218",
+      "clip_url": "https://www.youtube.com/watch?v=gf1708AWFmQ&t=195s",
       "goal_seconds": 203,
       "start_seconds": 195,
       "end_seconds": 218,
@@ -2960,7 +2960,7 @@
     "2022-10-01|2nd|12:04|Cam Lund": {
       "source": "youtube",
       "video_id": "gf1708AWFmQ",
-      "clip_url": "https://www.youtube.com/watch?v=gf1708AWFmQ&t=139s&end=160",
+      "clip_url": "https://www.youtube.com/watch?v=gf1708AWFmQ&t=139s",
       "goal_seconds": 145,
       "start_seconds": 139,
       "end_seconds": 160,
@@ -2977,7 +2977,7 @@
     "2022-10-01|1st|02:19|Braden Doyle": {
       "source": "youtube",
       "video_id": "gf1708AWFmQ",
-      "clip_url": "https://www.youtube.com/watch?v=gf1708AWFmQ&t=5s&end=28",
+      "clip_url": "https://www.youtube.com/watch?v=gf1708AWFmQ&t=5s",
       "goal_seconds": 13,
       "start_seconds": 5,
       "end_seconds": 28,
@@ -2994,7 +2994,7 @@
     "2022-03-12|2nd|19:13.2|Sam Colangelo": {
       "source": "youtube",
       "video_id": "mlKvR_TBgVQ",
-      "clip_url": "https://www.youtube.com/watch?v=mlKvR_TBgVQ&t=90s&end=111",
+      "clip_url": "https://www.youtube.com/watch?v=mlKvR_TBgVQ&t=90s",
       "goal_seconds": 96,
       "start_seconds": 90,
       "end_seconds": 111,
@@ -3011,7 +3011,7 @@
     "2022-03-12|2nd|09:53|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "mlKvR_TBgVQ",
-      "clip_url": "https://www.youtube.com/watch?v=mlKvR_TBgVQ&t=47s&end=69",
+      "clip_url": "https://www.youtube.com/watch?v=mlKvR_TBgVQ&t=47s",
       "goal_seconds": 54,
       "start_seconds": 47,
       "end_seconds": 69,
@@ -3028,7 +3028,7 @@
     "2022-03-12|2nd|02:34|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "mlKvR_TBgVQ",
-      "clip_url": "https://www.youtube.com/watch?v=mlKvR_TBgVQ&t=13s&end=36",
+      "clip_url": "https://www.youtube.com/watch?v=mlKvR_TBgVQ&t=13s",
       "goal_seconds": 21,
       "start_seconds": 13,
       "end_seconds": 36,
@@ -3045,7 +3045,7 @@
     "2022-03-04|3rd|15:47|Sam Colangelo": {
       "source": "youtube",
       "video_id": "zLwPMREuiZ4",
-      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=240s&end=261",
+      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=240s",
       "goal_seconds": 246,
       "start_seconds": 240,
       "end_seconds": 261,
@@ -3062,7 +3062,7 @@
     "2022-03-04|3rd|10:11|Jayden Struble": {
       "source": "youtube",
       "video_id": "zLwPMREuiZ4",
-      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=197s&end=221",
+      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=197s",
       "goal_seconds": 206,
       "start_seconds": 197,
       "end_seconds": 221,
@@ -3079,7 +3079,7 @@
     "2022-03-04|2nd|16:58|Sam Colangelo": {
       "source": "youtube",
       "video_id": "zLwPMREuiZ4",
-      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=159s&end=180",
+      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=159s",
       "goal_seconds": 165,
       "start_seconds": 159,
       "end_seconds": 180,
@@ -3096,7 +3096,7 @@
     "2022-03-04|2nd|14:09|Michael Outzen": {
       "source": "youtube",
       "video_id": "zLwPMREuiZ4",
-      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=118s&end=141",
+      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=118s",
       "goal_seconds": 126,
       "start_seconds": 118,
       "end_seconds": 141,
@@ -3113,7 +3113,7 @@
     "2022-03-04|2nd|13:26|Julian Kislin": {
       "source": "youtube",
       "video_id": "zLwPMREuiZ4",
-      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=81s&end=103",
+      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=81s",
       "goal_seconds": 88,
       "start_seconds": 81,
       "end_seconds": 103,
@@ -3130,7 +3130,7 @@
     "2022-03-04|1st|09:09|Jack Hughes": {
       "source": "youtube",
       "video_id": "zLwPMREuiZ4",
-      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=7s&end=28",
+      "clip_url": "https://www.youtube.com/watch?v=zLwPMREuiZ4&t=7s",
       "goal_seconds": 13,
       "start_seconds": 7,
       "end_seconds": 28,
@@ -3147,7 +3147,7 @@
     "2022-02-25|3rd|16:37|Aidan McDonough": {
       "source": "youtube",
       "video_id": "cH87pWWVnIU",
-      "clip_url": "https://www.youtube.com/watch?v=cH87pWWVnIU&t=96s&end=109",
+      "clip_url": "https://www.youtube.com/watch?v=cH87pWWVnIU&t=96s",
       "goal_seconds": 104,
       "start_seconds": 96,
       "end_seconds": 109,
@@ -3164,7 +3164,7 @@
     "2022-02-25|3rd|02:47|Ty Jackson": {
       "source": "youtube",
       "video_id": "cH87pWWVnIU",
-      "clip_url": "https://www.youtube.com/watch?v=cH87pWWVnIU&t=50s&end=73",
+      "clip_url": "https://www.youtube.com/watch?v=cH87pWWVnIU&t=50s",
       "goal_seconds": 58,
       "start_seconds": 50,
       "end_seconds": 73,
@@ -3181,7 +3181,7 @@
     "2022-02-25|1st|10:47|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "cH87pWWVnIU",
-      "clip_url": "https://www.youtube.com/watch?v=cH87pWWVnIU&t=5s&end=28",
+      "clip_url": "https://www.youtube.com/watch?v=cH87pWWVnIU&t=5s",
       "goal_seconds": 13,
       "start_seconds": 5,
       "end_seconds": 28,
@@ -3198,7 +3198,7 @@
     "2022-02-07|3rd|19:45.4|Justin Hryckowian": {
       "source": "youtube",
       "video_id": "VB4MJen7rkQ",
-      "clip_url": "https://www.youtube.com/watch?v=VB4MJen7rkQ&t=526s&end=549",
+      "clip_url": "https://www.youtube.com/watch?v=VB4MJen7rkQ&t=526s",
       "goal_seconds": 534,
       "start_seconds": 526,
       "end_seconds": 549,
@@ -3215,7 +3215,7 @@
     "2022-02-07|2nd|05:23|Sam Colangelo": {
       "source": "youtube",
       "video_id": "VB4MJen7rkQ",
-      "clip_url": "https://www.youtube.com/watch?v=VB4MJen7rkQ&t=256s&end=279",
+      "clip_url": "https://www.youtube.com/watch?v=VB4MJen7rkQ&t=256s",
       "goal_seconds": 264,
       "start_seconds": 256,
       "end_seconds": 279,
@@ -3232,7 +3232,7 @@
     "2022-02-07|1st|08:05|Gunnarwolfe Fontaine": {
       "source": "youtube",
       "video_id": "VB4MJen7rkQ",
-      "clip_url": "https://www.youtube.com/watch?v=VB4MJen7rkQ&t=22s&end=45",
+      "clip_url": "https://www.youtube.com/watch?v=VB4MJen7rkQ&t=22s",
       "goal_seconds": 30,
       "start_seconds": 22,
       "end_seconds": 45,
@@ -3249,7 +3249,7 @@
     "2022-02-04|3rd|18:07|Sam Colangelo": {
       "source": "youtube",
       "video_id": "1M0PLRDvK30",
-      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=214s&end=237",
+      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=214s",
       "goal_seconds": 222,
       "start_seconds": 214,
       "end_seconds": 237,
@@ -3266,7 +3266,7 @@
     "2022-02-04|3rd|07:46|Jakov Novak": {
       "source": "youtube",
       "video_id": "1M0PLRDvK30",
-      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=176s&end=198",
+      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=176s",
       "goal_seconds": 183,
       "start_seconds": 176,
       "end_seconds": 198,
@@ -3283,7 +3283,7 @@
     "2022-02-04|3rd|05:37|Riley Hughes": {
       "source": "youtube",
       "video_id": "1M0PLRDvK30",
-      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=143s&end=166",
+      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=143s",
       "goal_seconds": 151,
       "start_seconds": 143,
       "end_seconds": 166,
@@ -3300,7 +3300,7 @@
     "2022-02-04|3rd|03:17|Jordan Harris": {
       "source": "youtube",
       "video_id": "1M0PLRDvK30",
-      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=105s&end=128",
+      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=105s",
       "goal_seconds": 113,
       "start_seconds": 105,
       "end_seconds": 128,
@@ -3317,7 +3317,7 @@
     "2022-02-04|1st|18:41|Aidan McDonough": {
       "source": "youtube",
       "video_id": "1M0PLRDvK30",
-      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=4s&end=27",
+      "clip_url": "https://www.youtube.com/watch?v=1M0PLRDvK30&t=4s",
       "goal_seconds": 12,
       "start_seconds": 4,
       "end_seconds": 27,
@@ -3334,7 +3334,7 @@
     "2021-10-15|3rd|19:52.6|Matt Choupani": {
       "source": "youtube",
       "video_id": "zZiM1IzxASE",
-      "clip_url": "https://www.youtube.com/watch?v=zZiM1IzxASE&t=95s&end=111",
+      "clip_url": "https://www.youtube.com/watch?v=zZiM1IzxASE&t=95s",
       "goal_seconds": 101,
       "start_seconds": 95,
       "end_seconds": 111,
@@ -3351,7 +3351,7 @@
     "2021-10-15|2nd|05:20|Aidan McDonough": {
       "source": "youtube",
       "video_id": "zZiM1IzxASE",
-      "clip_url": "https://www.youtube.com/watch?v=zZiM1IzxASE&t=33s&end=44",
+      "clip_url": "https://www.youtube.com/watch?v=zZiM1IzxASE&t=33s",
       "goal_seconds": 39,
       "start_seconds": 33,
       "end_seconds": 44,
@@ -3368,7 +3368,7 @@
     "2021-10-15|2nd|01:54|Aidan McDonough": {
       "source": "youtube",
       "video_id": "zZiM1IzxASE",
-      "clip_url": "https://www.youtube.com/watch?v=zZiM1IzxASE&t=25s&end=36",
+      "clip_url": "https://www.youtube.com/watch?v=zZiM1IzxASE&t=25s",
       "goal_seconds": 31,
       "start_seconds": 25,
       "end_seconds": 36,
@@ -3385,7 +3385,7 @@
     "2021-03-05|2nd|15:56|Zach Solow": {
       "source": "youtube",
       "video_id": "zEF8QIEngVw",
-      "clip_url": "https://www.youtube.com/watch?v=zEF8QIEngVw&t=48s&end=59",
+      "clip_url": "https://www.youtube.com/watch?v=zEF8QIEngVw&t=48s",
       "goal_seconds": 54,
       "start_seconds": 48,
       "end_seconds": 59,
@@ -3402,7 +3402,7 @@
     "2021-03-05|2nd|08:15|Dylan Jackson": {
       "source": "youtube",
       "video_id": "zEF8QIEngVw",
-      "clip_url": "https://www.youtube.com/watch?v=zEF8QIEngVw&t=33s&end=46",
+      "clip_url": "https://www.youtube.com/watch?v=zEF8QIEngVw&t=33s",
       "goal_seconds": 40,
       "start_seconds": 33,
       "end_seconds": 46,
@@ -3419,7 +3419,7 @@
     "2020-12-26|2nd|09:11|Gunnarwolf Fontaine": {
       "source": "youtube",
       "video_id": "FJ0qj6WVohM",
-      "clip_url": "https://www.youtube.com/watch?v=FJ0qj6WVohM&t=9s&end=28",
+      "clip_url": "https://www.youtube.com/watch?v=FJ0qj6WVohM&t=9s",
       "goal_seconds": 17,
       "start_seconds": 9,
       "end_seconds": 28,
@@ -3436,7 +3436,7 @@
     "2020-12-26|2nd|02:26|Gunnarwolf Fontaine": {
       "source": "youtube",
       "video_id": "FJ0qj6WVohM",
-      "clip_url": "https://www.youtube.com/watch?v=FJ0qj6WVohM&t=0s&end=10",
+      "clip_url": "https://www.youtube.com/watch?v=FJ0qj6WVohM&t=0s",
       "goal_seconds": 5,
       "start_seconds": 0,
       "end_seconds": 10,
@@ -3453,7 +3453,7 @@
     "2020-12-13|3rd|19:09|Aidan McDonough": {
       "source": "youtube",
       "video_id": "a2w3bZ9ueng",
-      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=104s&end=123",
+      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=104s",
       "goal_seconds": 108,
       "start_seconds": 104,
       "end_seconds": 123,
@@ -3470,7 +3470,7 @@
     "2020-12-13|3rd|06:05|Ty Jackson": {
       "source": "youtube",
       "video_id": "a2w3bZ9ueng",
-      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=80s&end=96",
+      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=80s",
       "goal_seconds": 91,
       "start_seconds": 80,
       "end_seconds": 96,
@@ -3487,7 +3487,7 @@
     "2020-12-13|2nd|19:57|Aidan McDonough": {
       "source": "youtube",
       "video_id": "a2w3bZ9ueng",
-      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=68s&end=83",
+      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=68s",
       "goal_seconds": 75,
       "start_seconds": 68,
       "end_seconds": 83,
@@ -3504,7 +3504,7 @@
     "2020-12-13|2nd|09:39|Zach Solow": {
       "source": "youtube",
       "video_id": "a2w3bZ9ueng",
-      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=58s&end=71",
+      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=58s",
       "goal_seconds": 66,
       "start_seconds": 58,
       "end_seconds": 71,
@@ -3521,7 +3521,7 @@
     "2020-12-13|2nd|04:20|Grant Jozefek": {
       "source": "youtube",
       "video_id": "a2w3bZ9ueng",
-      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=49s&end=60",
+      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=49s",
       "goal_seconds": 55,
       "start_seconds": 49,
       "end_seconds": 60,
@@ -3538,7 +3538,7 @@
     "2020-12-13|1st|14:53|Riley Hughes": {
       "source": "youtube",
       "video_id": "a2w3bZ9ueng",
-      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=36s&end=49",
+      "clip_url": "https://www.youtube.com/watch?v=a2w3bZ9ueng&t=36s",
       "goal_seconds": 44,
       "start_seconds": 36,
       "end_seconds": 49,
@@ -3555,7 +3555,7 @@
     "2020-02-10|2nd|11:23|Grant Jozefek": {
       "source": "youtube",
       "video_id": "9KsztqO2_jo",
-      "clip_url": "https://www.youtube.com/watch?v=9KsztqO2_jo&t=389s&end=419",
+      "clip_url": "https://www.youtube.com/watch?v=9KsztqO2_jo&t=389s",
       "goal_seconds": 404,
       "start_seconds": 389,
       "end_seconds": 419,
@@ -3572,7 +3572,7 @@
     "2020-02-10|2nd|09:42|Zach Solow": {
       "source": "youtube",
       "video_id": "9KsztqO2_jo",
-      "clip_url": "https://www.youtube.com/watch?v=9KsztqO2_jo&t=319s&end=348",
+      "clip_url": "https://www.youtube.com/watch?v=9KsztqO2_jo&t=319s",
       "goal_seconds": 333,
       "start_seconds": 319,
       "end_seconds": 348,
@@ -3589,7 +3589,7 @@
     "2020-02-10|2nd|05:51|Aidan McDonough": {
       "source": "youtube",
       "video_id": "9KsztqO2_jo",
-      "clip_url": "https://www.youtube.com/watch?v=9KsztqO2_jo&t=262s&end=290",
+      "clip_url": "https://www.youtube.com/watch?v=9KsztqO2_jo&t=262s",
       "goal_seconds": 275,
       "start_seconds": 262,
       "end_seconds": 290,
@@ -3606,7 +3606,7 @@
     "2020-02-10|2nd|02:53|Tyler Madden": {
       "source": "youtube",
       "video_id": "9KsztqO2_jo",
-      "clip_url": "https://www.youtube.com/watch?v=9KsztqO2_jo&t=217s&end=240",
+      "clip_url": "https://www.youtube.com/watch?v=9KsztqO2_jo&t=217s",
       "goal_seconds": 225,
       "start_seconds": 217,
       "end_seconds": 240,
@@ -3623,7 +3623,7 @@
     "2020-02-03|3rd|19:09|Ryan Shea": {
       "source": "youtube",
       "video_id": "BPIrvwnoFrE",
-      "clip_url": "https://www.youtube.com/watch?v=BPIrvwnoFrE&t=449s&end=478",
+      "clip_url": "https://www.youtube.com/watch?v=BPIrvwnoFrE&t=449s",
       "goal_seconds": 463,
       "start_seconds": 449,
       "end_seconds": 478,
@@ -3640,7 +3640,7 @@
     "2020-02-03|2nd|19:30|Brendan vanRiemsdyk": {
       "source": "youtube",
       "video_id": "BPIrvwnoFrE",
-      "clip_url": "https://www.youtube.com/watch?v=BPIrvwnoFrE&t=229s&end=252",
+      "clip_url": "https://www.youtube.com/watch?v=BPIrvwnoFrE&t=229s",
       "goal_seconds": 237,
       "start_seconds": 229,
       "end_seconds": 252,
@@ -3657,7 +3657,7 @@
     "2020-02-03|1st|12:20|Zach Solow": {
       "source": "youtube",
       "video_id": "BPIrvwnoFrE",
-      "clip_url": "https://www.youtube.com/watch?v=BPIrvwnoFrE&t=83s&end=110",
+      "clip_url": "https://www.youtube.com/watch?v=BPIrvwnoFrE&t=83s",
       "goal_seconds": 95,
       "start_seconds": 83,
       "end_seconds": 110,
