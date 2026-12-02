@@ -50,10 +50,9 @@ DEFAULT_OUTPUT_JSON = REPO_ROOT / "backend" / "youtube_goal_clips.json"
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 DEFAULT_MODEL_LADDER: tuple[str, ...] = (
-    "gemini-3.8-flash",
     "gemini-3.6-flash",
+    "gemini-3.8-flash",
     "gemini-4-hydrogen",
-    "gemini-3.5-flash-lite",
 )
 DEFAULT_MODEL = os.getenv("GEMINI_VIDEO_MODEL", DEFAULT_MODEL_LADDER[0]).strip() or DEFAULT_MODEL_LADDER[0]
 USER_AGENT = "NortheasternHockeyStats/1.0 (+https://northeasternhockeystats.com)"
