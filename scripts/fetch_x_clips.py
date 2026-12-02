@@ -83,11 +83,13 @@ _EXCLUDE_PROMO_RE = re.compile(
     r"\b(?:spectators|vaccination|booster|tickets?|parking|merch|giveaway|auction|"
     r"podcast|presser|press\s+conference|puck\s+drop\s+in|starting\s+lineup|tonight'?s\s+lines|"
     r"spoke\s+following|hear\s+from|head\s+hockey\s+coach|associate\s+head\s+coach|"
-    r"underway|goal\s+predictions?|media\s+break)\b",
+    r"underway|goal\s+predictions?|media\s+break|intermission\s+interview|\binterview\b|"
+    r"preview\s+(?:our|the|tonight'?s)|checking\s+in\s+ahead|now\s+in\s+goal)\b",
     re.IGNORECASE,
 )
 _NON_GOAL_EVENT_RE = re.compile(
-    r"\b(?:penalty\s+kill|shootout|heads?\s+to\s+the\s+(?:penalty\s+)?box)\b",
+    r"\b(?:penalty\s+kill|kill(?:s|ing)?\s+the\s+penalty|shootout|"
+    r"heads?\s+to\s+the\s+(?:penalty\s+)?box|no\s+goal|but\s+\w+\s+is\s+there)\b",
     re.IGNORECASE,
 )
 _GOAL_SIGNAL_RE = re.compile(
@@ -118,13 +120,18 @@ _PLAYER_NICKNAMES: dict[str, tuple[str, ...]] = {
     "jakov novak": ("novy",),
     "michael outzen": ("outy",),
     "jordan harris": ("jordo",),
+    "jack williams": ("willy",),
+    "eric williams": ("willy",),
+    "adam gaudette": ("gauds",),
+    "dylan sikura": ("sikky",),
+    "alex campbell": ("soupy",),
 }
 _GOALIE_NICKNAMES_RE = re.compile(
     r"\b(?:lz|whitey|murph|semp|dev)\b",
     re.IGNORECASE,
 )
 _SAVE_SIGNAL_RE = re.compile(
-    r"\b(?:saves?|robbery|robbed|pad\s+save|glove\s+save|shutout|denies|"
+    r"\b(?:saves?|robbery|robbed|pad\s+save|glove\s+save|shutout|denies|stones|"
     r"brick\s+wall|no\s+stick|penalty\s+shot|netminder|'tender|"
     r"(?:big|huge|great|nice|massive|incredible|breakaway|pad|glove|key|clutch|another)\s+stop|"
     r"stopped\s+it|stops\s+the)\b",
@@ -536,9 +543,13 @@ def _scorer_match_score(
     direct = False
     score = 0
 
-    # 1. Last name (exact, plural/possessive, or automatic hockey -y suffix like Jones -> Jonesy)
+    text_squeezed = re.sub(r"([a-z])\1{2,}", r"\1", text_low)
+
+    # 1. Last name (exact, plural/possessive, stretched, or automatic hockey -y suffix like Jones -> Jonesy)
     if last and len(last) >= 3:
-        if re.search(rf"\b{re.escape(last)}(?:['’]?s)?\b", text_low):
+        if re.search(rf"\b{re.escape(last)}(?:['’]?s)?\b", text_low) or re.search(
+            rf"\b{re.escape(last)}(?:['’]?s)?\b", text_squeezed
+        ):
             score += 10
             direct = True
         elif len(last) >= 4 and not last.endswith("y") and re.search(rf"\b{re.escape(last)}y\b", text_low):
@@ -547,7 +558,9 @@ def _scorer_match_score(
 
     # 2. Curated player nicknames (Chewy, Marty, Ritz, Fish, Jo, Telly, Wolfe, Choups, etc.)
     for nick in _PLAYER_NICKNAMES.get(scorer_fold, ()):
-        if re.search(rf"\b{re.escape(nick)}(?:['’]?s)?\b", text_low):
+        if re.search(rf"\b{re.escape(nick)}(?:['’]?s)?\b", text_low) or re.search(
+            rf"\b{re.escape(nick)}(?:['’]?s)?\b", text_squeezed
+        ):
             score += 10
             direct = True
             break
@@ -1153,24 +1166,55 @@ def merge_moment_clips(
             if kept:
                 merged_games[d_str] = kept
 
+    touched_post_ids: set[str] = set()
     for d_str, lst in new_game_clips.items():
         by_id = {c["post_id"]: c for c in merged_games.get(d_str, []) if c.get("post_id")}
         for c in lst:
-            by_id[c["post_id"]] = c
+            pid = str(c.get("post_id") or "")
+            if pid:
+                touched_post_ids.add(pid)
+                by_id[pid] = c
         merged_list = list(by_id.values())
         merged_list.sort(key=lambda c: (c.get("priority", 0), c.get("likes", 0)), reverse=True)
         merged_games[d_str] = merged_list
 
+    new_goal_post_ids = {
+        str(v.get("post_id") or "")
+        for v in new_goal_clips.values()
+        if isinstance(v, dict) and v.get("post_id")
+    }
+
     merged_goals: dict[str, dict[str, Any]] = {}
+    seen_goal_post_ids: set[str] = set()
+    # Add freshly matched goals first so they win any post_id deduplication
+    for k, v in new_goal_clips.items():
+        if not isinstance(v, dict) or not v.get("clip_url"):
+            continue
+        pid = str(v.get("post_id") or "")
+        if pid and pid in seen_goal_post_ids:
+            continue
+        if pid:
+            seen_goal_post_ids.add(pid)
+        merged_goals[k] = dict(v)
+
     if existing and isinstance(existing.get("goals"), dict):
         for k, v in existing["goals"].items():
+            if k in merged_goals or not isinstance(v, dict) or not v.get("clip_url"):
+                continue
+            pid = str(v.get("post_id") or "")
+            txt = str(v.get("text") or "")
+            thumb = str(v.get("thumbnail_url") or "")
             if (
-                isinstance(v, dict)
-                and v.get("clip_url")
-                and str(v.get("post_id") or "") not in pruned_post_ids
+                (pid and (pid in pruned_post_ids or pid in touched_post_ids or pid in new_goal_post_ids or pid in seen_goal_post_ids))
+                or "tweet_video_thumb" in thumb
+                or _EXCLUDE_PROMO_RE.search(txt)
+                or _EXCLUDE_WOMEN_RE.search(txt)
+                or _NON_GOAL_EVENT_RE.search(txt)
             ):
-                merged_goals[k] = dict(v)
-    merged_goals.update(new_goal_clips)
+                continue
+            if pid:
+                seen_goal_post_ids.add(pid)
+            merged_goals[k] = dict(v)
 
     sorted_games = dict(sorted(merged_games.items(), key=lambda kv: kv[0], reverse=True))
     sorted_goals = dict(sorted(merged_goals.items(), key=lambda kv: kv[0], reverse=True))

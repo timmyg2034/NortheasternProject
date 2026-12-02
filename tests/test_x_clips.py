@@ -607,6 +607,103 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         self.assertEqual(by_id["3"]["clip_type"], "highlights")
         self.assertNotIn("matched_scorer", by_id["3"])
 
+    def test_stretched_nicknames_non_goal_exclusions_and_goal_dedupe(self) -> None:
+        games_by_date = {
+            dt.date(2022, 10, 8): [
+                {"date": "2022-10-08", "season": "2022-23", "opponent": "Vermont"}
+            ]
+        }
+        goals_by_date = {
+            "2022-10-08": [
+                fxc.GoalEvent(
+                    date="2022-10-08",
+                    season="2022-23",
+                    opponent="Vermont",
+                    period="2nd",
+                    time="08:00",
+                    team="Northeastern",
+                    scorer="Justin Hryckowian",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=False,
+                    nu_score_after=1,
+                    opp_score_after=0,
+                ),
+                fxc.GoalEvent(
+                    date="2022-10-08",
+                    season="2022-23",
+                    opponent="Vermont",
+                    period="3rd",
+                    time="03:12",
+                    team="Northeastern",
+                    scorer="Aidan McDonough",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=True,
+                    nu_score_after=2,
+                    opp_score_after=0,
+                ),
+            ]
+        }
+        posts = [
+            fxc.XPost(
+                post_id="10",
+                post_url="https://x.com/GoNUmhockey/status/10",
+                handle="GoNUmhockey",
+                text="RITZYYY BABYYY! His first of the season!",
+                date_posted="2022-10-09T00:30:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=10,
+                views=100,
+            ),
+            fxc.XPost(
+                post_id="11",
+                post_url="https://x.com/GoNUmhockey/status/11",
+                handle="GoNUmhockey",
+                text="After review: NO GOAL! The officials rule it was kicked in.",
+                date_posted="2022-10-09T00:40:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=10,
+                views=100,
+            ),
+            fxc.XPost(
+                post_id="12",
+                post_url="https://x.com/GoNUmhockey/status/12",
+                handle="GoNUmhockey",
+                text="First period intermission interview with Aidan McDonough on @NESN",
+                date_posted="2022-10-09T00:50:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=10,
+                views=100,
+            ),
+        ]
+        _, goal_clips = fxc.match_posts_to_games_and_goals(
+            posts, games_by_date, goals_by_date, require_video=True
+        )
+        self.assertIn("2022-10-08|2nd|08:00|Justin Hryckowian", goal_clips)
+        self.assertEqual(len(goal_clips), 1)
+
+        # Verify merge_moment_clips evicts stale key sharing same post_id
+        existing = {
+            "schema_version": 1,
+            "generated_at": "2026-12-01T00:00:00Z",
+            "games": {},
+            "goals": {
+                "2022-10-08|3rd|03:12|Aidan McDonough": {
+                    "post_id": "10",
+                    "clip_url": "https://x.com/GoNUmhockey/status/10",
+                    "text": "RITZYYY BABYYY!",
+                }
+            },
+        }
+        merged = fxc.merge_moment_clips(existing, {}, goal_clips, mode="twitterapi")
+        self.assertEqual(list(merged["goals"].keys()), ["2022-10-08|2nd|08:00|Justin Hryckowian"])
+
 
 if __name__ == "__main__":
     unittest.main()
