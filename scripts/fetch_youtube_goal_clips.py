@@ -41,8 +41,12 @@ DEFAULT_MOMENT_CLIPS_JSON = REPO_ROOT / "backend" / "moment_clips.json"
 DEFAULT_OUTPUT_JSON = REPO_ROOT / "backend" / "youtube_goal_clips.json"
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_MODEL = os.getenv("GEMINI_VIDEO_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+DEFAULT_MODEL = os.getenv("GEMINI_VIDEO_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 USER_AGENT = "NortheasternHockeyStats/1.0 (+https://northeasternhockeystats.com)"
+
+
+class FatalGeminiError(RuntimeError):
+    """Raised on fatal API key / model errors so we abort instead of recording per-game errors."""
 
 CONFIDENCE_RANK = {"high": 3, "medium": 2, "low": 1}
 
@@ -249,6 +253,8 @@ def call_gemini_for_video(
             except Exception:
                 pass
             last_err = RuntimeError(f"HTTP {e.code}: {err_body}")
+            if e.code in (401, 403) or (e.code == 404 and "models/" in err_body):
+                raise FatalGeminiError(f"HTTP {e.code}: {err_body}") from e
             if e.code in (429, 500, 502, 503, 504) and attempt + 1 < max_retries:
                 backoff = min(60.0, 5.0 * (2 ** attempt))
                 print(f"  [retry] Gemini HTTP {e.code}, waiting {backoff:.0f}s...", flush=True)
@@ -565,6 +571,9 @@ def main(argv: list[str] | None = None) -> int:
                 "status": "ok",
             }
             print(f"  -> matched {len(new_clips)}/{len(nu_goals)} goal clip(s)", flush=True)
+        except FatalGeminiError as e:
+            print(f"  -> FATAL GEMINI ERROR (aborting run): {e}", file=sys.stderr, flush=True)
+            return 1
         except Exception as e:
             print(f"  -> ERROR: {e}", file=sys.stderr, flush=True)
             processed_games[date_str] = {
