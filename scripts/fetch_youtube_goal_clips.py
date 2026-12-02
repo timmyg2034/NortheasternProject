@@ -60,8 +60,8 @@ RESPONSE_SCHEMA: dict[str, Any] = {
                 "properties": {
                     "goal_index": {"type": "INTEGER"},
                     "found": {"type": "BOOLEAN"},
-                    "start_seconds": {"type": "INTEGER"},
-                    "end_seconds": {"type": "INTEGER"},
+                    "start_time": {"type": "STRING"},
+                    "end_time": {"type": "STRING"},
                     "confidence": {
                         "type": "STRING",
                         "enum": ["high", "medium", "low"],
@@ -71,8 +71,8 @@ RESPONSE_SCHEMA: dict[str, Any] = {
                 "required": [
                     "goal_index",
                     "found",
-                    "start_seconds",
-                    "end_seconds",
+                    "start_time",
+                    "end_time",
                     "confidence",
                     "evidence",
                 ],
@@ -81,6 +81,28 @@ RESPONSE_SCHEMA: dict[str, Any] = {
     },
     "required": ["goals"],
 }
+
+
+def parse_timestamp_to_seconds(val: Any) -> int | None:
+    """Parse 'MM:SS', 'H:MM:SS', or numeric seconds into integer seconds."""
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        return int(val)
+    s = str(val).strip()
+    if not s:
+        return None
+    m = re.match(r"^(?:(\d+):)?(\d{1,2}):(\d{2})(?:\.\d+)?$", s)
+    if m:
+        hrs = int(m.group(1) or 0)
+        mins = int(m.group(2))
+        secs = int(m.group(3))
+        if secs < 60 and (hrs == 0 or mins < 60):
+            return hrs * 3600 + mins * 60 + secs
+        return None
+    if re.match(r"^\d+s?$", s, re.IGNORECASE):
+        return int(s.rstrip("sS"))
+    return None
 
 
 def _is_northeastern_team(team: str) -> bool:
@@ -185,9 +207,9 @@ def build_gemini_prompt(
         "",
         "STRICT RULES:",
         "- Use BOTH visual cues (on-screen scorebug changes, jersey numbers, period/clock overlay, goal celebration, lower-third scorer graphic) AND audio play-by-play commentary when available.",
-        "- Set `start_seconds` to 3 to 5 seconds BEFORE the puck enters the net (showing the setup/shot).",
-        "- Set `end_seconds` to 10 to 18 seconds AFTER the goal (including celebration/replay, max 35 seconds total).",
-        "- Do NOT guess. If a goal is NOT shown in this highlight video (e.g., skipped in a short recap), set `found: false`, `start_seconds: 0`, `end_seconds: 0`, `confidence: \"low\"`.",
+        "- Set `start_time` (in exact `MM:SS` video timestamp format, e.g. `01:42`) to 3 to 5 seconds BEFORE the puck enters the net (showing the setup/shot).",
+        "- Set `end_time` (in exact `MM:SS` video timestamp format, e.g. `02:00`) to 10 to 18 seconds AFTER the goal (including celebration/replay, max 35 seconds total).",
+        "- Do NOT guess. If a goal is NOT shown in this highlight video (e.g., skipped in a short recap), set `found: false`, `start_time: \"00:00\"`, `end_time: \"00:00\"`, `confidence: \"low\"`.",
         "- Do NOT confuse opponent goals with Northeastern goals. Verify the scorebug or commentary confirms Northeastern scored.",
         "- Do NOT map two different goals to the same video timestamp.",
         "- Return JSON matching the schema with one entry per `goal_index` (1..N).",
@@ -304,10 +326,13 @@ def validate_and_build_goal_clips(
         if CONFIDENCE_RANK.get(conf, 0) < min_rank:
             continue
 
-        try:
-            start_s = int(item.get("start_seconds"))
-            end_s = int(item.get("end_seconds"))
-        except (TypeError, ValueError):
+        start_s = parse_timestamp_to_seconds(
+            item.get("start_time") if item.get("start_time") is not None else item.get("start_seconds")
+        )
+        end_s = parse_timestamp_to_seconds(
+            item.get("end_time") if item.get("end_time") is not None else item.get("end_seconds")
+        )
+        if start_s is None or end_s is None:
             continue
 
         if start_s < 0:

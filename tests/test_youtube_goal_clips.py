@@ -66,22 +66,30 @@ class TestYouTubeGoalClips(unittest.TestCase):
         self.assertIn("[GWG]", prompt)
         self.assertIn("Video length: 300 seconds.", prompt)
 
+    def test_parse_mmss_timestamps(self):
+        self.assertEqual(ytgc.parse_timestamp_to_seconds("01:56"), 116)
+        self.assertEqual(ytgc.parse_timestamp_to_seconds("0:49"), 49)
+        self.assertEqual(ytgc.parse_timestamp_to_seconds("1:02:05"), 3725)
+        self.assertEqual(ytgc.parse_timestamp_to_seconds("42s"), 42)
+        self.assertEqual(ytgc.parse_timestamp_to_seconds(95), 95)
+        self.assertIsNone(ytgc.parse_timestamp_to_seconds("01:75"))
+
     def test_validate_accepts_high_and_medium_and_rejects_low(self):
         gemini_res = {
             "goals": [
                 {
                     "goal_index": 1,
                     "found": True,
-                    "start_seconds": 25,
-                    "end_seconds": 45,
+                    "start_time": "00:25",
+                    "end_time": "00:45",
                     "confidence": "high",
                     "evidence": "Scorebug 0-0 -> 1-0, #4 scores",
                 },
                 {
                     "goal_index": 2,
                     "found": True,
-                    "start_seconds": 210,
-                    "end_seconds": 230,
+                    "start_time": "03:30",
+                    "end_time": "03:50",
                     "confidence": "low",
                     "evidence": "Unclear clip",
                 },
