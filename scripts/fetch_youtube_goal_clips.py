@@ -112,6 +112,10 @@ class ModelUnavailableError(RuntimeError):
     """Raised when a specific model ID is 404/unavailable so the ladder can try the next model."""
 
 
+class DailyQuotaExhaustedError(RuntimeError):
+    """Raised when a model/key has exhausted its PerDay quota."""
+
+
 def parse_timestamp_to_seconds(val: Any) -> int | None:
     """Parse 'MM:SS', 'H:MM:SS', or numeric seconds into integer seconds."""
     if val is None or isinstance(val, bool):
@@ -386,7 +390,7 @@ def call_gemini_for_video(
             last_err = RuntimeError(f"HTTP {e.code}: {err_body[:400]}")
             if e.code == 429:
                 if "PerDay" in err_body or "per day" in err_body.lower():
-                    raise RuntimeError(f"HTTP 429 (daily quota): {err_body[:300]}") from e
+                    raise DailyQuotaExhaustedError(f"HTTP 429 (daily quota): {err_body[:300]}") from e
                 if attempt + 1 < max_retries:
                     backoff = _parse_retry_delay_seconds(err_body, default=62.0)
                     print(f"  [retry] {model} HTTP 429 (per-minute quota), waiting {backoff:.0f}s...", flush=True)
@@ -410,47 +414,78 @@ def call_gemini_for_video(
     raise RuntimeError(f"Gemini request failed: {last_err}")
 
 
+def collect_gemini_api_keys() -> list[str]:
+    """Collect deduplicated Gemini API keys from GEMINI_API_KEYS, GEMINI_API_KEY, and GOOGLE_API_KEY."""
+    keys: list[str] = []
+    seen: set[str] = set()
+    for raw in (os.getenv("GEMINI_API_KEYS", ""), os.getenv("GEMINI_API_KEY", ""), os.getenv("GOOGLE_API_KEY", "")):
+        for part in re.split(r"[\s,;]+", raw or ""):
+            k = part.strip()
+            if k and k not in seen:
+                seen.add(k)
+                keys.append(k)
+    return keys
+
+
 def call_gemini_with_fallback(
-    api_key: str,
+    api_keys: list[str] | str,
     model_ladder: list[str],
     video_url: str,
     prompt: str,
     *,
     media_resolution: str | None = "MEDIA_RESOLUTION_MEDIUM",
     timeout: int = 180,
+    exhausted_pairs: set[tuple[int, str]] | None = None,
 ) -> tuple[str, dict[str, Any]]:
-    """Try models in order; fall back on 404/429/5xx/timeout so overloaded models don't stall the run."""
+    """Try (key, model) pairs in order; rotate on 404/429/5xx/timeout and track daily-exhausted pairs."""
+    keys = [api_keys] if isinstance(api_keys, str) else list(api_keys)
+    exhausted = exhausted_pairs if exhausted_pairs is not None else set()
     last_err: Exception | None = None
-    for idx, model in enumerate(model_ladder):
-        try:
-            res = call_gemini_for_video(
-                api_key,
-                model,
-                video_url,
-                prompt,
-                media_resolution=media_resolution,
-                max_retries=2,
-                timeout=timeout,
-            )
-            return model, res
-        except FatalGeminiError:
-            raise
-        except ModelUnavailableError as e:
-            last_err = e
-            print(f"  [model fallback] {model} unavailable: {e}", flush=True)
-            continue
-        except (RuntimeError, TimeoutError, urllib.error.URLError) as e:
-            last_err = e
-            msg = str(e)
-            is_transient = (
-                isinstance(e, (TimeoutError, urllib.error.URLError))
-                or any(code in msg for code in ("HTTP 429", "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504", "timed out"))
-            )
-            if is_transient and idx + 1 < len(model_ladder):
-                print(f"  [model fallback] {model} failed ({msg[:90]}), trying {model_ladder[idx + 1]}...", flush=True)
+    saw_non_daily_error = False
+
+    for key_idx, api_key in enumerate(keys):
+        for m_idx, model in enumerate(model_ladder):
+            if (key_idx, model) in exhausted:
                 continue
-            raise
-    raise RuntimeError(f"All models in ladder failed ({model_ladder}): {last_err}")
+            try:
+                res = call_gemini_for_video(
+                    api_key,
+                    model,
+                    video_url,
+                    prompt,
+                    media_resolution=media_resolution,
+                    max_retries=2,
+                    timeout=timeout,
+                )
+                return model, res
+            except FatalGeminiError:
+                raise
+            except DailyQuotaExhaustedError as e:
+                last_err = e
+                exhausted.add((key_idx, model))
+                print(f"  [daily quota] key #{key_idx + 1} / {model} exhausted for today; trying next...", flush=True)
+                continue
+            except ModelUnavailableError as e:
+                last_err = e
+                exhausted.add((key_idx, model))
+                print(f"  [model fallback] {model} unavailable: {e}", flush=True)
+                continue
+            except (RuntimeError, TimeoutError, urllib.error.URLError) as e:
+                last_err = e
+                saw_non_daily_error = True
+                msg = str(e)
+                is_transient = (
+                    isinstance(e, (TimeoutError, urllib.error.URLError))
+                    or any(code in msg for code in ("HTTP 429", "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504", "timed out"))
+                )
+                if is_transient and (m_idx + 1 < len(model_ladder) or key_idx + 1 < len(keys)):
+                    print(f"  [model fallback] key #{key_idx + 1} / {model} failed ({msg[:90]}), trying next...", flush=True)
+                    continue
+                raise
+
+    if not saw_non_daily_error and len(exhausted) >= len(keys) * len(model_ladder):
+        raise DailyQuotaExhaustedError(f"All Gemini API key(s) ({len(keys)}) and model(s) ({len(model_ladder)}) exhausted their daily quota.")
+    raise RuntimeError(f"All models/keys failed: {last_err}")
 
 
 def compute_clip_window(
@@ -790,15 +825,17 @@ def main(argv: list[str] | None = None) -> int:
             save_manifest(args.output, build_manifest(processed_games, goals_map, args.model))
         return 0
 
-    api_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
-    if not api_key:
-        print("ERROR: GEMINI_API_KEY (or GOOGLE_API_KEY) environment variable is not set.", file=sys.stderr)
+    api_keys = collect_gemini_api_keys()
+    if not api_keys:
+        print("ERROR: GEMINI_API_KEYS / GEMINI_API_KEY (or GOOGLE_API_KEY) environment variable is not set.", file=sys.stderr)
         return 1
 
     model_ladder = [args.model] + [m for m in DEFAULT_MODEL_LADDER if m != args.model]
     media_res = args.media_resolution.strip() or None
     last_used_model = args.model
     matched_total = 0
+    exhausted_pairs: set[tuple[int, str]] = set()
+    print(f"Using {len(api_keys)} Gemini API key(s) with model ladder: {', '.join(model_ladder)}")
 
     for i, date_str in enumerate(targets, start=1):
         hl = highlights[date_str]
@@ -819,11 +856,12 @@ def main(argv: list[str] | None = None) -> int:
         effective_res = None if (isinstance(dur_s, (int, float)) and dur_s > 600) else media_res
         try:
             used_model, raw_res = call_gemini_with_fallback(
-                api_key,
+                api_keys,
                 model_ladder,
                 vurl,
                 prompt,
                 media_resolution=effective_res,
+                exhausted_pairs=exhausted_pairs,
             )
             last_used_model = used_model
             new_clips = validate_and_build_goal_clips(
@@ -852,6 +890,10 @@ def main(argv: list[str] | None = None) -> int:
                     f"     • {scorer}: goal@{format_mmss(c['goal_seconds'])} -> clip {format_mmss(c['start_seconds'])}-{format_mmss(c['end_seconds'])} ({c['confidence']}, scorebug={c.get('scorebug_after') or '?'})",
                     flush=True,
                 )
+        except DailyQuotaExhaustedError as e:
+            print(f"  -> DAILY QUOTA EXHAUSTED ({e}). Saving progress and stopping cleanly for today.", flush=True)
+            save_manifest(args.output, build_manifest(processed_games, goals_map, last_used_model))
+            break
         except FatalGeminiError as e:
             print(f"  -> FATAL GEMINI ERROR (aborting run): {e}", file=sys.stderr, flush=True)
             return 1

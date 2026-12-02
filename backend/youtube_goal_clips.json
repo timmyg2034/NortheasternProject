@@ -48,22 +48,6 @@
       "goals_matched": 4,
       "status": "ok"
     },
-    "2026-01-16": {
-      "video_id": "COx0-S7bh2Q",
-      "processed_at": "2026-12-02T18:38:23Z",
-      "goals_requested": 4,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2025-12-06": {
-      "video_id": "o862QXjjKas",
-      "processed_at": "2026-12-02T18:38:51Z",
-      "goals_requested": 3,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
     "2025-11-29": {
       "video_id": "l0kjHjBMVhM",
       "model": "gemini-3.6-flash",
@@ -80,22 +64,6 @@
       "goals_matched": 3,
       "status": "ok"
     },
-    "2025-11-08": {
-      "video_id": "qCI6-U_4LQo",
-      "processed_at": "2026-12-02T18:39:07Z",
-      "goals_requested": 4,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2025-10-18": {
-      "video_id": "ljv5mJY-Uh0",
-      "processed_at": "2026-12-02T18:39:22Z",
-      "goals_requested": 2,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
     "2025-10-04": {
       "video_id": "exIXPo2LlL0",
       "model": "gemini-3.6-flash",
@@ -111,14 +79,6 @@
       "goals_requested": 3,
       "goals_matched": 3,
       "status": "ok"
-    },
-    "2025-02-21": {
-      "video_id": "QG4Lqbe0JTY",
-      "processed_at": "2026-12-02T18:40:02Z",
-      "goals_requested": 5,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2025-02-14": {
       "video_id": "cLSQ32z7hjY",
@@ -144,38 +104,6 @@
       "goals_matched": 1,
       "status": "ok"
     },
-    "2024-12-01": {
-      "video_id": "7mqbHkp4zjY",
-      "processed_at": "2026-12-02T18:40:18Z",
-      "goals_requested": 3,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-11-23": {
-      "video_id": "y1gWyiLbIeE",
-      "processed_at": "2026-12-02T18:40:33Z",
-      "goals_requested": 4,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-11-15": {
-      "video_id": "QAp2EZv_z3E",
-      "processed_at": "2026-12-02T18:40:48Z",
-      "goals_requested": 1,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-10-19": {
-      "video_id": "XqiWQtvcrQg",
-      "processed_at": "2026-12-02T18:41:03Z",
-      "goals_requested": 2,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
     "2024-10-18": {
       "video_id": "bVV6EQzyb64",
       "model": "gemini-3.6-flash",
@@ -183,78 +111,6 @@
       "goals_requested": 2,
       "goals_matched": 2,
       "status": "ok"
-    },
-    "2024-10-06": {
-      "video_id": "-Z4PP4_7AzU",
-      "processed_at": "2026-12-02T18:41:18Z",
-      "goals_requested": 4,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-03-16": {
-      "video_id": "pZyAtrif5NE",
-      "processed_at": "2026-12-02T18:41:35Z",
-      "goals_requested": 2,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-03-13": {
-      "video_id": "7Q0qbNxbuEQ",
-      "processed_at": "2026-12-02T18:41:50Z",
-      "goals_requested": 4,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-02-17": {
-      "video_id": "nouDl6-vVN8",
-      "processed_at": "2026-12-02T18:42:05Z",
-      "goals_requested": 4,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-02-12": {
-      "video_id": "-yT83Ns1cAo",
-      "processed_at": "2026-12-02T18:42:20Z",
-      "goals_requested": 4,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-02-05": {
-      "video_id": "Cef_PX98IYI",
-      "processed_at": "2026-12-02T18:42:36Z",
-      "goals_requested": 3,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-02-02": {
-      "video_id": "LIE_73T6_04",
-      "processed_at": "2026-12-02T18:42:51Z",
-      "goals_requested": 6,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-01-26": {
-      "video_id": "os_LNeIXLlU",
-      "processed_at": "2026-12-02T18:43:30Z",
-      "goals_requested": 5,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2024-01-13": {
-      "video_id": "EV5ClvVnhF4",
-      "processed_at": "2026-12-02T18:43:45Z",
-      "goals_requested": 3,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-01-09": {
       "video_id": "fXPsMVLJza0",
@@ -264,22 +120,6 @@
       "goals_matched": 3,
       "status": "ok"
     },
-    "2023-12-02": {
-      "video_id": "CNWdeZ_tiV8",
-      "processed_at": "2026-12-02T18:44:01Z",
-      "goals_requested": 1,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2023-10-14": {
-      "video_id": "GqjBPdhyd1Y",
-      "processed_at": "2026-12-02T18:44:16Z",
-      "goals_requested": 5,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
     "2023-10-07": {
       "video_id": "6lqKf5fLSeU",
       "model": "gemini-3.6-flash",
@@ -288,22 +128,6 @@
       "goals_matched": 7,
       "status": "ok"
     },
-    "2023-03-04": {
-      "video_id": "Ina0iGJ2Bhk",
-      "processed_at": "2026-12-02T18:44:42Z",
-      "goals_requested": 7,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2023-02-25": {
-      "video_id": "h09iE6LIPnw",
-      "processed_at": "2026-12-02T18:44:57Z",
-      "goals_requested": 4,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
     "2023-02-24": {
       "video_id": "AaM4EOAF36o",
       "model": "gemini-3.6-flash",
@@ -311,22 +135,6 @@
       "goals_requested": 2,
       "goals_matched": 1,
       "status": "ok"
-    },
-    "2023-02-13": {
-      "video_id": "eE_Fdv2DzjQ",
-      "processed_at": "2026-12-02T18:46:16Z",
-      "goals_requested": 2,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
-    },
-    "2023-02-06": {
-      "video_id": "XM5e0WZOFME",
-      "processed_at": "2026-12-02T18:46:31Z",
-      "goals_requested": 3,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     }
   },
   "goals": {
