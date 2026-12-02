@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T18:27:18Z",
+  "generated_at": "2026-12-02T18:46:31Z",
   "model": "gemini-3.6-flash",
   "stats": {
-    "games_processed": 15,
-    "games_with_goal_clips": 15,
-    "matched_goal_clips": 52
+    "games_processed": 16,
+    "games_with_goal_clips": 16,
+    "matched_goal_clips": 53
   },
   "processed_games": {
     "2026-10-31": {
@@ -50,19 +50,19 @@
     },
     "2026-01-16": {
       "video_id": "COx0-S7bh2Q",
-      "processed_at": "2026-12-02T18:02:15Z",
+      "processed_at": "2026-12-02T18:38:23Z",
       "goals_requested": 4,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2025-12-06": {
       "video_id": "o862QXjjKas",
-      "processed_at": "2026-12-02T18:03:28Z",
+      "processed_at": "2026-12-02T18:38:51Z",
       "goals_requested": 3,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2025-11-29": {
       "video_id": "l0kjHjBMVhM",
@@ -82,19 +82,19 @@
     },
     "2025-11-08": {
       "video_id": "qCI6-U_4LQo",
-      "processed_at": "2026-12-02T18:04:45Z",
+      "processed_at": "2026-12-02T18:39:07Z",
       "goals_requested": 4,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2025-10-18": {
       "video_id": "ljv5mJY-Uh0",
-      "processed_at": "2026-12-02T18:05:23Z",
+      "processed_at": "2026-12-02T18:39:22Z",
       "goals_requested": 2,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2025-10-04": {
       "video_id": "exIXPo2LlL0",
@@ -114,11 +114,11 @@
     },
     "2025-02-21": {
       "video_id": "QG4Lqbe0JTY",
-      "processed_at": "2026-12-02T18:05:50Z",
+      "processed_at": "2026-12-02T18:40:02Z",
       "goals_requested": 5,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2025-02-14": {
       "video_id": "cLSQ32z7hjY",
@@ -146,35 +146,35 @@
     },
     "2024-12-01": {
       "video_id": "7mqbHkp4zjY",
-      "processed_at": "2026-12-02T18:12:18Z",
+      "processed_at": "2026-12-02T18:40:18Z",
       "goals_requested": 3,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-11-23": {
       "video_id": "y1gWyiLbIeE",
-      "processed_at": "2026-12-02T18:12:45Z",
+      "processed_at": "2026-12-02T18:40:33Z",
       "goals_requested": 4,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-11-15": {
       "video_id": "QAp2EZv_z3E",
-      "processed_at": "2026-12-02T18:13:17Z",
+      "processed_at": "2026-12-02T18:40:48Z",
       "goals_requested": 1,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-10-19": {
       "video_id": "XqiWQtvcrQg",
-      "processed_at": "2026-12-02T18:13:47Z",
+      "processed_at": "2026-12-02T18:41:03Z",
       "goals_requested": 2,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-10-18": {
       "video_id": "bVV6EQzyb64",
@@ -186,75 +186,75 @@
     },
     "2024-10-06": {
       "video_id": "-Z4PP4_7AzU",
-      "processed_at": "2026-12-02T18:15:03Z",
+      "processed_at": "2026-12-02T18:41:18Z",
       "goals_requested": 4,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-03-16": {
       "video_id": "pZyAtrif5NE",
-      "processed_at": "2026-12-02T18:15:39Z",
+      "processed_at": "2026-12-02T18:41:35Z",
       "goals_requested": 2,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-03-13": {
       "video_id": "7Q0qbNxbuEQ",
-      "processed_at": "2026-12-02T18:16:03Z",
+      "processed_at": "2026-12-02T18:41:50Z",
       "goals_requested": 4,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-02-17": {
       "video_id": "nouDl6-vVN8",
-      "processed_at": "2026-12-02T18:16:56Z",
+      "processed_at": "2026-12-02T18:42:05Z",
       "goals_requested": 4,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-02-12": {
       "video_id": "-yT83Ns1cAo",
-      "processed_at": "2026-12-02T18:17:23Z",
+      "processed_at": "2026-12-02T18:42:20Z",
       "goals_requested": 4,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-02-05": {
       "video_id": "Cef_PX98IYI",
-      "processed_at": "2026-12-02T18:17:49Z",
+      "processed_at": "2026-12-02T18:42:36Z",
       "goals_requested": 3,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-02-02": {
       "video_id": "LIE_73T6_04",
-      "processed_at": "2026-12-02T18:18:07Z",
+      "processed_at": "2026-12-02T18:42:51Z",
       "goals_requested": 6,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-01-26": {
       "video_id": "os_LNeIXLlU",
-      "processed_at": "2026-12-02T18:18:31Z",
+      "processed_at": "2026-12-02T18:43:30Z",
       "goals_requested": 5,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-01-13": {
       "video_id": "EV5ClvVnhF4",
-      "processed_at": "2026-12-02T18:18:49Z",
+      "processed_at": "2026-12-02T18:43:45Z",
       "goals_requested": 3,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2024-01-09": {
       "video_id": "fXPsMVLJza0",
@@ -266,19 +266,19 @@
     },
     "2023-12-02": {
       "video_id": "CNWdeZ_tiV8",
-      "processed_at": "2026-12-02T18:22:18Z",
+      "processed_at": "2026-12-02T18:44:01Z",
       "goals_requested": 1,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2023-10-14": {
       "video_id": "GqjBPdhyd1Y",
-      "processed_at": "2026-12-02T18:22:46Z",
+      "processed_at": "2026-12-02T18:44:16Z",
       "goals_requested": 5,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2023-10-07": {
       "video_id": "6lqKf5fLSeU",
@@ -290,35 +290,43 @@
     },
     "2023-03-04": {
       "video_id": "Ina0iGJ2Bhk",
-      "processed_at": "2026-12-02T18:25:39Z",
+      "processed_at": "2026-12-02T18:44:42Z",
       "goals_requested": 7,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2023-02-25": {
       "video_id": "h09iE6LIPnw",
-      "processed_at": "2026-12-02T18:25:57Z",
+      "processed_at": "2026-12-02T18:44:57Z",
       "goals_requested": 4,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     },
     "2023-02-24": {
       "video_id": "AaM4EOAF36o",
-      "processed_at": "2026-12-02T18:26:32Z",
+      "model": "gemini-3.6-flash",
+      "processed_at": "2026-12-02T18:45:12Z",
       "goals_requested": 2,
-      "goals_matched": 0,
-      "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "goals_matched": 1,
+      "status": "ok"
     },
     "2023-02-13": {
       "video_id": "eE_Fdv2DzjQ",
-      "processed_at": "2026-12-02T18:26:51Z",
+      "processed_at": "2026-12-02T18:46:16Z",
       "goals_requested": 2,
       "goals_matched": 0,
       "status": "error",
-      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.goo"
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
+    },
+    "2023-02-06": {
+      "video_id": "XM5e0WZOFME",
+      "processed_at": "2026-12-02T18:46:31Z",
+      "goals_requested": 3,
+      "goals_matched": 0,
+      "status": "error",
+      "error": "HTTP 429 (daily quota): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https:"
     }
   },
   "goals": {
@@ -1205,6 +1213,23 @@
       "matched_scorer": "Pito Walton",
       "matched_period": "1st",
       "matched_time": "05:17"
+    },
+    "2023-02-24|2nd|08:57|Liam Walsh": {
+      "source": "youtube",
+      "video_id": "AaM4EOAF36o",
+      "clip_url": "https://www.youtube.com/watch?v=AaM4EOAF36o&t=31s&end=40",
+      "goal_seconds": 35,
+      "start_seconds": 31,
+      "end_seconds": 40,
+      "channel": "Massachusetts Athletics",
+      "video_title": "UMass Hockey | Highlights vs. Northeastern| 2.24.23",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "not visible",
+      "evidence": "Liam Walsh (#14) jams the puck in for Northeastern live at 00:35.",
+      "matched_scorer": "Liam Walsh",
+      "matched_period": "2nd",
+      "matched_time": "08:57"
     }
   }
 }
