@@ -580,7 +580,7 @@ def _build_video_clips_df(
             "clip_url": vurl,
             "post_id": vid,
             "handle": str(h.get("channel") or ""),
-            "text": str(h.get("title") or ""),
+            "text": str(h.get("video_title") or h.get("title") or ""),
         })
 
     if not rows:
@@ -1519,6 +1519,139 @@ class ResponseCache:
 
 
 
+_CLIP_OPPONENT_ALIASES: dict[str, tuple[str, ...]] = {
+    "Boston University": ("boston university", "bu", "terriers"),
+    "Boston College": ("boston college", "bc", "eagles"),
+    "Harvard": ("harvard", "crimson"),
+    "Massachusetts": ("umass", "massachusetts", "minutemen"),
+    "Massachusetts Lowell": ("umass lowell", "uml", "river hawks", "lowell"),
+    "New Hampshire": ("new hampshire", "unh", "wildcats"),
+    "Connecticut": ("uconn", "connecticut"),
+    "Providence": ("providence", "friars"),
+    "Maine": ("maine", "black bears"),
+    "Vermont": ("vermont", "uvm", "catamounts"),
+    "Merrimack": ("merrimack", "warriors"),
+}
+
+
+def _lookup_relevant_clips_fallback(question: str, datasets: HockeyDatasets, limit: int = 12) -> str:
+    """Deterministic df10 lookup used if sandbox execution errors or returns no clip URLs."""
+    clips_df = getattr(datasets, "clips", None)
+    if clips_df is None or clips_df.empty:
+        return ""
+
+    q_low = (question or "").lower()
+    want_beanpot = "beanpot" in q_low
+    want_double_ot = bool(re.search(r"\b(2ot|double\s*ot|double\s+overtime)\b", q_low))
+    want_ot = want_double_ot or bool(re.search(r"\b(ot|overtime)\b", q_low))
+    want_gwg = bool(re.search(r"\b(gwg|game[\s-]*win\w*|winner|clinch\w*)\b", q_low))
+    want_save = bool(re.search(r"\b(save|saves|robbery|glove|pad)\b", q_low))
+    want_highlights = bool(re.search(r"\b(highlight|highlights|recap)\b", q_low))
+    years = set(re.findall(r"\b(20\d{2})\b", q_low))
+
+    matched_opps: set[str] = set()
+    for canon, aliases in _CLIP_OPPONENT_ALIASES.items():
+        for alias in aliases:
+            if re.search(rf"\b{re.escape(alias)}\b", q_low):
+                matched_opps.add(canon.lower())
+                break
+
+    # Find player names from df10 mentioned in the question (full name first, else surname >= 5 chars)
+    unique_players = [
+        str(p).strip()
+        for p in clips_df["player_name"].dropna().unique()
+        if str(p).strip()
+    ]
+    full_matched_players = {
+        p.lower()
+        for p in unique_players
+        if re.search(rf"\b{re.escape(p.lower())}\b", q_low)
+    }
+    surname_matched_players: set[str] = set()
+    if not full_matched_players:
+        for p in unique_players:
+            parts = p.lower().split()
+            if len(parts) >= 2 and len(parts[-1]) >= 5 and re.search(rf"\b{re.escape(parts[-1])}\b", q_low):
+                surname_matched_players.add(p.lower())
+    target_players = full_matched_players or surname_matched_players
+
+    scored_rows: list[tuple[int, str, dict[str, Any]]] = []
+    for _, r in clips_df.iterrows():
+        url = str(r.get("clip_url") or "").strip()
+        if not url:
+            continue
+        pname = str(r.get("player_name") or "").strip()
+        pname_low = pname.lower()
+        opp = str(r.get("opponent") or "").strip()
+        opp_low = opp.lower()
+        gtype = str(r.get("game_type") or "").strip()
+        ctype = str(r.get("clip_type") or "").strip()
+        per = str(r.get("period") or "").strip()
+        per_up = per.upper()
+        d_str = str(r.get("date") or "").strip()
+        season = str(r.get("season") or "").strip()
+        is_gwg = int(r.get("is_gwg") or 0)
+        txt = str(r.get("text") or "").strip()
+
+        score = 0
+        if target_players:
+            if pname_low in target_players:
+                score += 100
+            else:
+                # If a specific player was requested, only include non-player full-game highlights if game matches closely
+                if ctype != "game_highlights":
+                    continue
+        if want_beanpot and gtype.lower() == "beanpot":
+            score += 40
+        if want_double_ot and "2OT" in per_up:
+            score += 45
+        elif want_ot and "OT" in per_up:
+            score += 30
+        if want_gwg and is_gwg == 1:
+            score += 30
+        if want_save and ctype == "save":
+            score += 35
+        if want_highlights and ctype in ("game_highlights", "highlights"):
+            score += 15
+        if matched_opps and any(mo in opp_low for mo in matched_opps):
+            score += 25
+        if years and any(d_str.startswith(y) or season.startswith(y) for y in years):
+            score += 20
+
+        if score <= 0:
+            continue
+        scored_rows.append((score, d_str, {
+            "date": d_str,
+            "season": season,
+            "opponent": opp,
+            "game_type": gtype,
+            "source": str(r.get("source") or ""),
+            "clip_type": ctype,
+            "player_name": pname,
+            "period": per,
+            "time": str(r.get("time") or ""),
+            "strength": str(r.get("strength") or ""),
+            "is_gwg": is_gwg,
+            "clip_url": url,
+            "text": txt,
+        }))
+
+    if not scored_rows:
+        return ""
+
+    scored_rows.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    top = [item[2] for item in scored_rows[:limit]]
+    lines = [f"Matched Video Clips ({len(scored_rows)} total, showing top {len(top)}):"]
+    for item in top:
+        gwg_tag = " [GWG]" if item["is_gwg"] == 1 else ""
+        lines.append(
+            f"- {item['date']} ({item['season']}, {item['game_type']}) vs {item['opponent']} | "
+            f"{item['clip_type']} | {item['player_name'] or 'Team'} | {item['period']} {item['time']} "
+            f"{item['strength']}{gwg_tag} | clip_url={item['clip_url']} | {item['text']}"
+        )
+    return "\n".join(lines)
+
+
 def answer_question(
     question: str,
     datasets: HockeyDatasets,
@@ -1599,12 +1732,12 @@ def answer_question(
         "   - Use `df9` for ALL-TIME Beanpot questions (1952–present), Beanpot MVP winners (`mvp_player`, `mvp_school`), Eberly Award winners (`eberly_player`, `eberly_school`, `eberly_save_pct` — awarded since 1974 to the goalie with highest SV% playing both games), tournament `champion`, and Northeastern's `nu_finish` ('Champion', 'Runner-Up', '3rd Place', '4th Place').\n"
         "   - Note: `df9` has tournament-level results and awards back to 1952 (no tournament in 1953; 2021 cancelled due to COVID-19). Per-player Beanpot box-score stats (goals, assists, saves in `df1`–`df2`) are only available from 2000 onward.\n"
         "10. `df10` (indexed video clips & full-game highlights, 2010–present): columns = ['date', 'season', 'opponent', 'game_type', 'source', 'clip_type', 'player_name', 'period', 'time', 'strength', 'is_gwg', 'clip_url', 'post_id', 'handle', 'text']\n"
-        "   - Use `df10` whenever the user asks for video clips, goal clips, save clips, or game highlights (e.g., 'Show me Jacob Mathieu goal clips', 'clips of overtime winners', 'Devon Levi saves', 'highlights vs BU', 'clip of the game-winning goal').\n"
+        "   - Use `df10` DIRECTLY whenever the user asks for video clips, goal clips, save clips, or game highlights (e.g., 'Show me Jacob Mathieu goal clips', 'clips of overtime winners', 'Jordan Harris double OT Beanpot goal clip', 'Devon Levi saves', 'highlights vs BU'). Do NOT filter `df3` first, because `df10` includes curated Beanpot 2OT/iconic clips that are not in NCAA box-score `df3`.\n"
         "   - `source`: `'x'` (short X/Twitter goal, save, and moment video clips) or `'youtube'` (timestamped YouTube goal clips and full-game highlight recaps).\n"
         "   - `clip_type`: `'goal'` (X or timestamped YouTube goal clips), `'save'`, `'highlights'` (X game/player reels), or `'game_highlights'` (YouTube full-game recaps).\n"
         "   - `player_name`: scorer name for `'goal'` clips or goalie name for `'save'` clips (filter with `.str.contains(..., case=False, na=False)`).\n"
-        "   - `period` ('1st', '2nd', '3rd', 'OT'), `time`, `strength` ('EV', 'PP', 'SH', 'EN'), `is_gwg` (1 if game-winning goal, 0 otherwise).\n"
-        "   - ALWAYS print `clip_url` along with `date`, `opponent`, `player_name`, `clip_type`, `period`, `time`, `strength`, and `is_gwg` (limit to 15–20 most relevant/recent clips if there are many, and print the total count).\n\n"
+        "   - `period` ('1st', '2nd', '3rd', 'OT', '2OT' — filter overtime/double-OT using `.str.contains('OT', case=False, na=False)`, NOT `== 'OT'`), `time`, `strength` ('EV', 'PP', 'SH', 'EN'), `is_gwg` (1 if game-winning goal, 0 otherwise).\n"
+        "   - ALWAYS print `clip_url` along with `date`, `opponent`, `game_type`, `player_name`, `clip_type`, `period`, `time`, `strength`, `is_gwg`, and `text` (limit to 15–20 most relevant/recent clips if there are many, and print the total count).\n\n"
         f"Valid standardized `opponent` names in the dataset: {datasets.all_opponents}\n\n"
         "Important conventions:\n"
         "- All player names are formatted as 'First Last' (e.g., 'Devon Levi', 'Adam Gaudette', 'Hunter McDonald', 'Aidan McDonough'). Always filter with `.str.contains(..., case=False, na=False)`.\n"
@@ -1637,7 +1770,7 @@ def answer_question(
         "  - Use `df8` for season or career per-game rate leaderboards. For career rates, group by `'player_name'` and sum numeric columns (`gp`, `pim`, `goals`, `assists`, `points`, `shots`, `blocked_shots`, `penalties`, etc.) BEFORE dividing by summed `gp`.\n"
         "  - ALWAYS filter `gp > 0` before dividing (never divide by 0). Also compute a qualified Top-N list (`gp >= 10` for single-season, `gp >= 20` for career) AND print the raw `gp > 0` Top-N list if small-sample players (`gp < 10` or `< 20`) would otherwise dominate, so the answer is both accurate and meaningful.\n"
         "  - Format Top-N tables cleanly with `.round(2)` (or `.round(3)` for percentages/save_pct) and `.to_string(index=False)`.\n"
-        "- SANDBOX PYTHON RULES: ONLY `pd` (`pandas`) and `re` are available. NEVER import `numpy` (`np`) or call `df.query()`, `eval()`, `exec()`, or private `_` attributes. Use standard pandas boolean indexing (`df[df['gp'] > 0]`) and `.to_string(index=False)`.\n"
+        "- SANDBOX PYTHON RULES: ONLY `pd` (`pandas`) and `re` are available. NEVER import `numpy` (`np`) or call `df.query()`, `.to_markdown()`, `.format()`, `eval()`, `exec()`, or private `_` attributes, and NEVER use variable names `id` or `type`. Use f-strings (`f'...'`), standard pandas boolean indexing (`df[df['gp'] > 0]`), and `.to_string(index=False)`.\n"
         "- UNAVAILABLE / UNTRACKED STATS (DO NOT INVENT COLUMNS):\n"
         "  - Skater Time on Ice (TOI / ice time / shifts) and Hits: These are NOT in any dataframe because standard NCAA / Sidearm Sports box scores do not consistently publish per-player ice time or hits across historical seasons. Do NOT try to access a `toi` or `hits` column; instead print `UNAVAILABLE_STAT: Skater TOI and Hits are not published consistently in NCAA/Sidearm box scores across historical seasons.` (Note: *goalie* minutes ARE tracked in `df2['minutes']` and `df8['goalie_minutes']`.)\n"
         "  - Home / Away / Neutral splits: Check `if 'location' in df5.columns and df5['location'].astype(str).str.strip().ne('').any():` and use `df5['location']`. Otherwise print `UNAVAILABLE_STAT: Home/Away/Neutral venue splits are not yet populated in the current game results dataset.`\n"
@@ -1674,6 +1807,7 @@ def answer_question(
     try:
         execution_output = run_python_code(code, datasets)
     except Exception as err:
+        logger.warning("Ask Paws sandbox error (attempt 1): %s | code=%s", err, code[:300])
         retry_prompt = (
             f"{code_prompt}\n\nYour previous code:\n```python\n{code}\n```\n"
             f"raised this error: {err}\n"
@@ -1685,6 +1819,7 @@ def answer_question(
             try:
                 execution_output = run_python_code(code, datasets)
             except Exception as retry_err:
+                logger.warning("Ask Paws sandbox error (attempt 2): %s | code=%s", retry_err, code[:300])
                 execution_output = f"Execution error: {retry_err}"
         except Exception as retry_llm_err:
             err_type, friendly_msg = classify_api_error(retry_llm_err)
@@ -1696,6 +1831,17 @@ def answer_question(
         if use_cache:
             cache.set(question, off_topic_msg)
         return off_topic_msg, False
+
+    # Deterministic video-clip rescue: if the user asked for a clip/video/highlight and the
+    # sandbox either threw an error or returned no clip URLs, query df10 directly in Python.
+    if re.search(r"\b(clip|clips|video|videos|highlight|highlights|watch|replay|footage|show me)\b", question, re.IGNORECASE):
+        if "Execution error" in execution_output or "http" not in execution_output:
+            clip_rescue = _lookup_relevant_clips_fallback(question, datasets)
+            if clip_rescue:
+                if "Execution error" in execution_output:
+                    execution_output = clip_rescue
+                else:
+                    execution_output = f"{execution_output}\n\n{clip_rescue}".strip()
 
     final_prompt = (
         "You are a friendly, knowledgeable Northeastern Men's Hockey statistics assistant speaking to hockey fans.\n"
