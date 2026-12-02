@@ -397,8 +397,9 @@ def call_gemini_with_fallback(
     prompt: str,
     *,
     media_resolution: str | None = "MEDIA_RESOLUTION_MEDIUM",
+    timeout: int = 180,
 ) -> tuple[str, dict[str, Any]]:
-    """Try models in order; fall back only when a model is unavailable (404) or rate-limited (429)."""
+    """Try models in order; fall back on 404/429/5xx/timeout so overloaded models don't stall the run."""
     last_err: Exception | None = None
     for idx, model in enumerate(model_ladder):
         try:
@@ -408,6 +409,8 @@ def call_gemini_with_fallback(
                 video_url,
                 prompt,
                 media_resolution=media_resolution,
+                max_retries=2,
+                timeout=timeout,
             )
             return model, res
         except FatalGeminiError:
@@ -416,13 +419,18 @@ def call_gemini_with_fallback(
             last_err = e
             print(f"  [model fallback] {model} unavailable: {e}", flush=True)
             continue
-        except RuntimeError as e:
+        except (RuntimeError, TimeoutError, urllib.error.URLError) as e:
             last_err = e
-            if "HTTP 429" in str(e) and idx + 1 < len(model_ladder):
-                print(f"  [model fallback] {model} rate-limited, trying next model...", flush=True)
+            msg = str(e)
+            is_transient = (
+                isinstance(e, (TimeoutError, urllib.error.URLError))
+                or any(code in msg for code in ("HTTP 429", "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504", "timed out"))
+            )
+            if is_transient and idx + 1 < len(model_ladder):
+                print(f"  [model fallback] {model} failed ({msg[:90]}), trying {model_ladder[idx + 1]}...", flush=True)
                 continue
             raise
-    raise FatalGeminiError(f"All models in ladder failed ({model_ladder}): {last_err}")
+    raise RuntimeError(f"All models in ladder failed ({model_ladder}): {last_err}")
 
 
 def compute_clip_window(
@@ -786,13 +794,16 @@ def main(argv: list[str] | None = None) -> int:
 
         prompt = build_gemini_prompt(date_str, gm, hl, all_goals, jerseys)
         now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        dur_s = hl.get("duration_seconds")
+        # For very long highlight videos (>10 min), default resolution prevents 200k+ token timeouts
+        effective_res = None if (isinstance(dur_s, (int, float)) and dur_s > 600) else media_res
         try:
             used_model, raw_res = call_gemini_with_fallback(
                 api_key,
                 model_ladder,
                 vurl,
                 prompt,
-                media_resolution=media_res,
+                media_resolution=effective_res,
             )
             last_used_model = used_model
             new_clips = validate_and_build_goal_clips(
