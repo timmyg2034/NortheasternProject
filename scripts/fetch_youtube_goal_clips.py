@@ -294,6 +294,19 @@ def build_gemini_prompt(
     return "\n".join(line for line in lines if line is not None)
 
 
+def _parse_retry_delay_seconds(err_body: str, default: float = 62.0) -> float:
+    """Extract Gemini retry delay from error JSON/message (e.g. 'retryDelay': '42s' or 'retry in 38.5s')."""
+    m = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', err_body)
+    if not m:
+        m = re.search(r'retry\s+in\s+(\d+(?:\.\d+)?)s', err_body, re.IGNORECASE)
+    if m:
+        try:
+            return min(95.0, max(15.0, float(m.group(1)) + 3.0))
+        except ValueError:
+            pass
+    return default
+
+
 def call_gemini_for_video(
     api_key: str,
     model: str,
@@ -359,7 +372,7 @@ def call_gemini_for_video(
         except urllib.error.HTTPError as e:
             err_body = ""
             try:
-                err_body = e.read().decode("utf-8", errors="ignore")[:500]
+                err_body = e.read().decode("utf-8", errors="ignore")[:800]
             except Exception:
                 pass
             if e.code == 400 and use_media_res and "mediaResolution" in err_body:
@@ -370,9 +383,17 @@ def call_gemini_for_video(
                 raise FatalGeminiError(f"HTTP {e.code}: {err_body}") from e
             if e.code == 404 and "models/" in err_body:
                 raise ModelUnavailableError(f"HTTP 404: {err_body}") from e
-            last_err = RuntimeError(f"HTTP {e.code}: {err_body}")
-            if e.code in (429, 500, 502, 503, 504) and attempt + 1 < max_retries:
-                backoff = min(60.0, 5.0 * (2 ** attempt))
+            last_err = RuntimeError(f"HTTP {e.code}: {err_body[:400]}")
+            if e.code == 429:
+                if "PerDay" in err_body or "per day" in err_body.lower():
+                    raise RuntimeError(f"HTTP 429 (daily quota): {err_body[:300]}") from e
+                if attempt + 1 < max_retries:
+                    backoff = _parse_retry_delay_seconds(err_body, default=62.0)
+                    print(f"  [retry] {model} HTTP 429 (per-minute quota), waiting {backoff:.0f}s...", flush=True)
+                    time.sleep(backoff)
+                    continue
+            if e.code in (500, 502, 503, 504) and attempt + 1 < max_retries:
+                backoff = min(30.0, 8.0 * (2 ** attempt))
                 print(f"  [retry] {model} HTTP {e.code}, waiting {backoff:.0f}s...", flush=True)
                 time.sleep(backoff)
                 continue
@@ -380,7 +401,7 @@ def call_gemini_for_video(
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
             last_err = e
             if attempt + 1 < max_retries:
-                backoff = min(30.0, 4.0 * (2 ** attempt))
+                backoff = min(30.0, 5.0 * (2 ** attempt))
                 print(f"  [retry] {type(e).__name__}: {e}, waiting {backoff:.0f}s...", flush=True)
                 time.sleep(backoff)
                 continue
@@ -690,7 +711,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--model", type=str, default=DEFAULT_MODEL, help=f"Primary Gemini model ID (default: {DEFAULT_MODEL}).")
     p.add_argument("--media-resolution", type=str, default="MEDIA_RESOLUTION_MEDIUM", help="Gemini mediaResolution enum (MEDIA_RESOLUTION_LOW, MEDIA_RESOLUTION_MEDIUM, MEDIA_RESOLUTION_HIGH, or empty for default).")
     p.add_argument("--min-confidence", choices=("high", "medium", "low"), default="medium", help="Minimum confidence to accept a goal clip.")
-    p.add_argument("--delay", type=float, default=3.0, help="Seconds to sleep between Gemini API requests.")
+    p.add_argument("--delay", type=float, default=15.0, help="Seconds to sleep between Gemini API requests (default 15s to stay within TPM quota).")
     p.add_argument("--force", action="store_true", help="Re-process games even if already processed.")
     p.add_argument("--retry-errors", action="store_true", help="Retry games that previously ended with status=error.")
     p.add_argument("--all-goals", action="store_true", help="Include games even if all NU goals already have X clips.")

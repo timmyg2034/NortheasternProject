@@ -165,7 +165,7 @@ jobs:
             ARGS+=(--season "$YT_GOAL_SEASON")
           elif [ "$MODE" = "backfill" ]; then
             ARGS+=(--backfill --retry-errors)
-            MAX_G="${YT_GOAL_MAX_GAMES:-35}"
+            MAX_G="${YT_GOAL_MAX_GAMES:-25}"
             ARGS+=(--max-games "$MAX_G")
           else
             ARGS+=(--since-days 21)
