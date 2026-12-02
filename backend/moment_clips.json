@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T02:04:09Z",
+  "generated_at": "2026-12-02T02:09:19Z",
   "last_run_mode": "twitterapi",
   "stats": {
     "games_with_x_clips": 285,
     "total_x_game_clips": 943,
-    "matched_goal_clips": 734
+    "matched_goal_clips": 735
   },
   "games": {
     "2026-11-29": [
@@ -109,14 +109,11 @@
         "handle": "GoNUmhockey",
         "text": "All Amine, all night.\n\nHe notched two goals and two assists for his first career four-point game tonight! https://t.co/WgRMR4AzBB",
         "date_posted": "Fri Nov 20 03:17:02 +0000 2026",
-        "clip_type": "goal",
+        "clip_type": "highlights",
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123616241910775808/img/FZCMgafXxbyo0iYT.jpg",
         "likes": 29,
         "views": 1239,
-        "priority": 100,
-        "matched_scorer": "Miguel Marques",
-        "matched_period": "2nd",
-        "matched_time": "11:56"
+        "priority": 100
       },
       {
         "post_id": "2123581516156449170",
@@ -159,9 +156,9 @@
         "likes": 11,
         "views": 2449,
         "priority": 100,
-        "matched_scorer": "Dawson Sharkey",
+        "matched_scorer": "Miguel Marques",
         "matched_period": "2nd",
-        "matched_time": "02:06"
+        "matched_time": "11:56"
       },
       {
         "post_id": "2123584182475456928",
@@ -960,10 +957,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2020999838763220992/img/szSTKW6phthIJVsz.jpg",
         "likes": 9,
         "views": 1643,
-        "priority": 100,
-        "matched_scorer": "Joe Connor",
-        "matched_period": "2nd",
-        "matched_time": "13:35"
+        "priority": 100
       },
       {
         "post_id": "2020992996771242083",
@@ -990,10 +984,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/HAwGGsqaAAc5ikM.jpg",
         "likes": 7,
         "views": 1967,
-        "priority": 85,
-        "matched_scorer": "Joe Connor",
-        "matched_period": "2nd",
-        "matched_time": "13:35"
+        "priority": 85
       }
     ],
     "2026-02-02": [
@@ -1080,10 +1071,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2013017853218193408/img/U_pX8endJ1JOj9MM.jpg",
         "likes": 37,
         "views": 4169,
-        "priority": 100,
-        "matched_scorer": "Matthew Maltais",
-        "matched_period": "1st",
-        "matched_time": "11:08"
+        "priority": 100
       },
       {
         "post_id": "2013001854330765770",
@@ -1253,10 +1241,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2007257008739672064/img/qgTRhhSuvR2pXieA.jpg",
         "likes": 15,
         "views": 1554,
-        "priority": 100,
-        "matched_scorer": "Dylan Hryckowian",
-        "matched_period": "1st",
-        "matched_time": "18:40"
+        "priority": 100
       },
       {
         "post_id": "2007267095936152049",
@@ -1436,10 +1421,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1989876548879396864/img/DrLEYh_JcUOgXEhr.jpg",
         "likes": 11,
         "views": 1580,
-        "priority": 100,
-        "matched_scorer": "Dylan Compton",
-        "matched_period": "1st",
-        "matched_time": "10:00"
+        "priority": 100
       },
       {
         "post_id": "1989859788113490190",
@@ -1592,10 +1574,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1986963059932340226/img/5mIMcZv5hPRP5Zvw.jpg",
         "likes": 18,
         "views": 1622,
-        "priority": 100,
-        "matched_scorer": "Tyler Fukakusa",
-        "matched_period": "1st",
-        "matched_time": "05:43"
+        "priority": 100
       },
       {
         "post_id": "1986951751774118354",
@@ -1943,10 +1922,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1898554061382991872/pu/img/KOCE7oMK-SbQu2Ga.jpg",
         "likes": 23,
         "views": 2783,
-        "priority": 100,
-        "matched_scorer": "Jake Higgins",
-        "matched_period": "2nd",
-        "matched_time": "09:53"
+        "priority": 100
       },
       {
         "post_id": "1898546615993974790",
@@ -2240,10 +2216,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1886601943285473280/pu/img/Q_BZnsiLD77bHJ65.jpg",
         "likes": 26,
         "views": 5907,
-        "priority": 100,
-        "matched_scorer": "Ben Poitras",
-        "matched_period": "1st",
-        "matched_time": "14:39"
+        "priority": 100
       }
     ],
     "2025-01-31": [
@@ -2753,8 +2726,8 @@
         "views": 3529,
         "priority": 100,
         "matched_scorer": "Dylan Hryckowian",
-        "matched_period": "3rd",
-        "matched_time": "19:56.5"
+        "matched_period": "1st",
+        "matched_time": "10:19"
       },
       {
         "post_id": "1860481698355642542",
@@ -2762,14 +2735,11 @@
         "handle": "GoNUmhockey",
         "text": "Adding this to the Dylan Hryckowian highlight reel\n\n\ud83d\udcfa @ESPNPlus https://t.co/eN52sccMk1",
         "date_posted": "Sun Nov 24 00:32:57 +0000 2024",
-        "clip_type": "goal",
+        "clip_type": "highlights",
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1860481140685176832/img/V64pTSYWBb6WKxfH.jpg",
         "likes": 31,
         "views": 2669,
-        "priority": 100,
-        "matched_scorer": "Dylan Hryckowian",
-        "matched_period": "1st",
-        "matched_time": "10:19"
+        "priority": 100
       },
       {
         "post_id": "1860482457671467356",
@@ -3475,10 +3445,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1752532632494059521/pu/img/xCAlM5FwxL3cPfNr.jpg",
         "likes": 79,
         "views": 11207,
-        "priority": 100,
-        "matched_scorer": "Dylan Hryckowian",
-        "matched_period": "OT",
-        "matched_time": "04:26.3"
+        "priority": 100
       },
       {
         "post_id": "1752505806472479080",
@@ -3629,10 +3596,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1751096208594968576/img/TPm9uTb5jFTF57Mo.jpg",
         "likes": 5,
         "views": 2095,
-        "priority": 100,
-        "matched_scorer": "Cam Lund",
-        "matched_period": "1st",
-        "matched_time": "03:12"
+        "priority": 100
       }
     ],
     "2024-01-13": [
@@ -4261,10 +4225,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1713361052392734720/pu/img/Hp7fbSBHlAnN2Jem.jpg",
         "likes": 41,
         "views": 9729,
-        "priority": 100,
-        "matched_scorer": "Dylan Hryckowian",
-        "matched_period": "2nd",
-        "matched_time": "10:28"
+        "priority": 100
       },
       {
         "post_id": "1713350759969067190",
@@ -5458,10 +5419,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1588718979316473859/pu/img/WKmds7agyVS-akxo.jpg",
         "likes": 45,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Justin Hryckowian",
-        "matched_period": "1st",
-        "matched_time": "15:06"
+        "priority": 100
       },
       {
         "post_id": "1588738139564445696",
@@ -5473,10 +5431,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1588733530544054272/img/H3eS0VsgvYsHrvJs.jpg",
         "likes": 29,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Justin Hryckowian",
-        "matched_period": "1st",
-        "matched_time": "15:06"
+        "priority": 100
       },
       {
         "post_id": "1588683207976792065",
@@ -5612,10 +5567,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1582564272835465216/pu/img/CgvOg3OYLmj_8Hzx.jpg",
         "likes": 37,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Matt Demelis",
-        "matched_period": "2nd",
-        "matched_time": "11:04"
+        "priority": 100
       },
       {
         "post_id": "1582542767925796865",
@@ -5917,10 +5869,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1499917757982203911/img/Q_nmR7j0DvaqF34y.jpg",
         "likes": 32,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Julian Kislin",
-        "matched_period": "2nd",
-        "matched_time": "13:26"
+        "priority": 100
       },
       {
         "post_id": "1499920385533378560",
@@ -5947,10 +5896,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1499950892811833347/pu/img/dqUmo11qSNy8hIAp.jpg",
         "likes": 20,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Julian Kislin",
-        "matched_period": "2nd",
-        "matched_time": "13:26"
+        "priority": 100
       },
       {
         "post_id": "1499932823976771587",
@@ -6316,10 +6262,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1492499113925124101/pu/img/JaFC1--ln1Z5Kr_z.jpg",
         "likes": 6,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Sam Colangelo",
-        "matched_period": "1st",
-        "matched_time": "17:23"
+        "priority": 100
       }
     ],
     "2022-02-07": [
@@ -7207,10 +7150,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1454636576282005519/pu/img/kULBi5aAIyKOqAJX.jpg",
         "likes": 33,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Jayden Struble",
-        "matched_period": "3rd",
-        "matched_time": "10:47"
+        "priority": 100
       },
       {
         "post_id": "1454613713294557187",
@@ -7266,10 +7206,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1454275300058013704/pu/img/_reyZ0cqv6JagoAU.jpg",
         "likes": 26,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Jordan Harris",
-        "matched_period": "2nd",
-        "matched_time": "11:50"
+        "priority": 100
       },
       {
         "post_id": "1454242920479948802",
@@ -7326,10 +7263,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1454248143466360832/img/0hqnyJzsjO4ZP081.jpg",
         "likes": 17,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Jordan Harris",
-        "matched_period": "2nd",
-        "matched_time": "11:50"
+        "priority": 100
       },
       {
         "post_id": "1454242101588234242",
@@ -7620,10 +7554,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1371223520445861889/pu/img/JY-xmVN0atjSiOpE.jpg",
         "likes": 3,
         "views": 0,
-        "priority": 85,
-        "matched_scorer": "Jeremie Bucheler",
-        "matched_period": "2nd",
-        "matched_time": "10:37"
+        "priority": 85
       }
     ],
     "2021-03-05": [
@@ -7633,14 +7564,11 @@
         "handle": "GoNUmhockey",
         "text": "\ud83d\udea8SOLOW\ud83d\udea8\n\nJozefek \u27a1\ufe0f McDonough \u27a1\ufe0f Solow\n\nWHAT. A. PLAY.\n\nSolow now has three goals and two assists in the last three games, McDonough has two goals and four assists in last four games\n\n2-2 | 2nd\n\n#HowlinHuskies https://t.co/x6p64qiJVz",
         "date_posted": "Fri Mar 05 23:24:33 +0000 2021",
-        "clip_type": "goal",
+        "clip_type": "highlights",
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1367978719252410368/img/vjjlLbgZZ2yOKRr9.jpg",
         "likes": 19,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "2nd",
-        "matched_time": "15:56"
+        "priority": 100
       },
       {
         "post_id": "1367975442485972997",
@@ -7787,10 +7715,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1363496267616296965/pu/img/K_012isnwHnDfnT-.jpg",
         "likes": 28,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Michael Kesselring",
-        "matched_period": "1st",
-        "matched_time": "07:25"
+        "priority": 100
       },
       {
         "post_id": "1363269975813672962",
@@ -8217,10 +8142,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1349519271018196992/img/1VUK31awY-8BBwHA.jpg",
         "likes": 16,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "1st",
-        "matched_time": "10:05"
+        "priority": 100
       },
       {
         "post_id": "1349520899112906753",
@@ -8453,10 +8375,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1345189636805562368/img/3vq70r3ON9_oJTdq.jpg",
         "likes": 70,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Ty Jackson",
-        "matched_period": "3rd",
-        "matched_time": "06:38"
+        "priority": 100
       },
       {
         "post_id": "1345188633393786881",
@@ -8644,10 +8563,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1340389644576276485/img/BGd1FhkbAYHK-RFD.jpg",
         "likes": 18,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "3rd",
-        "matched_time": "17:06"
+        "priority": 100
       },
       {
         "post_id": "1340065731585687553",
@@ -8828,10 +8744,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1337911096728948736/img/GLHTMqQZ_dF9xLMG.jpg",
         "likes": 32,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "2nd",
-        "matched_time": "03:03"
+        "priority": 100
       },
       {
         "post_id": "1337935559281451008",
@@ -9048,14 +8961,11 @@
         "handle": "GoNUmhockey",
         "text": "Make sure to cast your vote for @GoNUmhockey\u2019s very own Tyler Madden, who is a nominee for the 2020 Hobey Baker award! Madden has a nine game point streak with 18 goals and 18 assists to lead the #HowlinHuskies\n\nVOTE NOW: https://t.co/YQTVkiwPW5 \n\n#HobeyMaddness https://t.co/VPjo",
         "date_posted": "Thu Feb 13 16:31:15 +0000 2020",
-        "clip_type": "goal",
+        "clip_type": "highlights",
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1227993525762981888/pu/img/WJjCqtPsbckGVM3g.jpg",
         "likes": 57,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "1st",
-        "matched_time": "06:54"
+        "priority": 100
       },
       {
         "post_id": "1228476737668993024",
@@ -9199,14 +9109,11 @@
         "handle": "GoNUmhockey",
         "text": "Head Coach Jim Madigan and forward Aidan McDonough recap the #HowlinHuskies big 4-3 win over Providence tonight https://t.co/xRNN4YXUvk",
         "date_posted": "Sat Feb 01 04:18:35 +0000 2020",
-        "clip_type": "goal",
+        "clip_type": "highlights",
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1223460394275983361/pu/img/ekDc_Noc5W02Qcj_.jpg",
         "likes": 16,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Aidan McDonough",
-        "matched_period": "2nd",
-        "matched_time": "13:08"
+        "priority": 100
       }
     ],
     "2020-01-18": [
@@ -9383,10 +9290,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1214399129310261248/pu/img/JqDjGz4J_aN_qg8I.jpg",
         "likes": 26,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "3rd",
-        "matched_time": "18:42"
+        "priority": 100
       },
       {
         "post_id": "1214353771372744706",
@@ -9427,10 +9331,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1213472412282630144/pu/img/d5Ud0bypA6szhwL0.jpg",
         "likes": 90,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "1st",
-        "matched_time": "15:57"
+        "priority": 100
       },
       {
         "post_id": "1213253024078073863",
@@ -9718,9 +9619,9 @@
         "likes": 90,
         "views": 0,
         "priority": 100,
-        "matched_scorer": "Ryan Shea",
+        "matched_scorer": "Zach Solow",
         "matched_period": "2nd",
-        "matched_time": "06:43"
+        "matched_time": "18:40"
       },
       {
         "post_id": "1200447727894593541",
@@ -9836,10 +9737,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/EKGrjT6U0AAp_BS.jpg",
         "likes": 36,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "3rd",
-        "matched_time": "15:47"
+        "priority": 100
       },
       {
         "post_id": "1198426216635625472",
@@ -9865,10 +9763,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/EKBRmVvVAAAgaRU.jpg",
         "likes": 311,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "2nd",
-        "matched_time": "07:52"
+        "priority": 100
       },
       {
         "post_id": "1198032609227337728",
@@ -10192,10 +10087,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1183152922911268864/pu/img/4lO-4nPX3VU0479W.jpg",
         "likes": 23,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Biagio Lerario",
-        "matched_period": "3rd",
-        "matched_time": "11:42"
+        "priority": 100
       }
     ],
     "2019-10-11": [
@@ -10270,10 +10162,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/D2TKffiUYAAmbX_.jpg",
         "likes": 420,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "OT",
-        "matched_time": "15:44"
+        "priority": 100
       },
       {
         "post_id": "1109231595620163584",
@@ -10285,10 +10174,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/D2TIQLaU0AA-LFO.jpg",
         "likes": 22,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "3rd",
-        "matched_time": "00:16"
+        "priority": 100
       },
       {
         "post_id": "1109193302849421312",
@@ -10805,10 +10691,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DynUPHbV4AArURh.jpg",
         "likes": 549,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "OT",
-        "matched_time": "00:51"
+        "priority": 100
       },
       {
         "post_id": "1092601127885914112",
@@ -10836,9 +10719,9 @@
         "likes": 19,
         "views": 0,
         "priority": 100,
-        "matched_scorer": "Patrick Schule",
-        "matched_period": "1st",
-        "matched_time": "03:14"
+        "matched_scorer": "Tyler Madden",
+        "matched_period": "OT",
+        "matched_time": "00:51"
       }
     ],
     "2019-02-01": [
@@ -10852,10 +10735,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DyXX05mVAAEBA6t.jpg",
         "likes": 15,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Brandon Hawkins",
-        "matched_period": "3rd",
-        "matched_time": "08:24"
+        "priority": 100
       },
       {
         "post_id": "1091499834895360000",
@@ -10894,10 +10774,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DyXVRe5U8AAz0pl.jpg",
         "likes": 2,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Brandon Hawkins",
-        "matched_period": "3rd",
-        "matched_time": "08:24"
+        "priority": 100
       },
       {
         "post_id": "1091491927399161856",
@@ -10988,10 +10865,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/Dxy_mSyUUAAKPuX.jpg",
         "likes": 2,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Ryan Shea",
-        "matched_period": "1st",
-        "matched_time": "02:45"
+        "priority": 100
       },
       {
         "post_id": "1088959117014650881",
@@ -11237,14 +11111,11 @@
         "handle": "GoNUmhockey",
         "text": "Ok, highlights coming your way. Here's Williams' laser off a feed from Plevy 47 seconds into the third period that made it 3-1 .... \n\n#HowlinHuskies https://t.co/kBaGx1CkOz",
         "date_posted": "Sun Dec 09 01:55:19 +0000 2018",
-        "clip_type": "goal",
+        "clip_type": "highlights",
         "thumbnail_url": "https://pbs.twimg.com/media/Dt8IASsUcAANJrt.jpg",
         "likes": 6,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Eric Williams",
-        "matched_period": "3rd",
-        "matched_time": "00:47"
+        "priority": 100
       },
       {
         "post_id": "1071557565933211648",
@@ -11685,10 +11556,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DqjpWQSWwAAMVYA.jpg",
         "likes": 17,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Grant Jozefek",
-        "matched_period": "3rd",
-        "matched_time": "13:35"
+        "priority": 100
       },
       {
         "post_id": "1056342967126908928",
@@ -11904,10 +11772,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/Dp6VoyDUcAA4_3Z.jpg",
         "likes": 3,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Lincoln Griffin",
-        "matched_period": "1st",
-        "matched_time": "04:00"
+        "priority": 100
       }
     ],
     "2018-03-24": [
@@ -12224,10 +12089,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DVFig1dU8AATH2-.jpg",
         "likes": 94,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Nolan Stevens",
-        "matched_period": "2nd",
-        "matched_time": "00:55"
+        "priority": 100
       },
       {
         "post_id": "959593786111217664",
@@ -12239,10 +12101,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DVEpdSqU8AI9G1P.jpg",
         "likes": 47,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Nolan Stevens",
-        "matched_period": "2nd",
-        "matched_time": "00:55"
+        "priority": 100
       },
       {
         "post_id": "959631846865715200",
@@ -12281,10 +12140,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DVEi5SAVMAMqG0n.jpg",
         "likes": 3,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Nolan Stevens",
-        "matched_period": "2nd",
-        "matched_time": "00:55"
+        "priority": 100
       },
       {
         "post_id": "959587893189656579",
@@ -13754,10 +13610,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/C4_jzlpVYAAqtg6.jpg",
         "likes": 16,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Aston-Reese",
-        "matched_period": "1st",
-        "matched_time": "04:16"
+        "priority": 100
       },
       {
         "post_id": "833115979097874432",
@@ -14258,15 +14111,15 @@
       "matched_time": "06:11"
     },
     "2026-11-19|2nd|11:56|Miguel Marques": {
-      "post_id": "2123616582186254745",
-      "clip_url": "https://x.com/GoNUmhockey/status/2123616582186254745",
+      "post_id": "2123585364019347458",
+      "clip_url": "https://x.com/GoNUmhockey/status/2123585364019347458",
       "handle": "GoNUmhockey",
-      "text": "All Amine, all night.\n\nHe notched two goals and two assists for his first career four-point game tonight! https://t.co/WgRMR4AzBB",
-      "date_posted": "Fri Nov 20 03:17:02 +0000 2026",
+      "text": "2nd | Sharkey's second of the night tacks on the extra point! https://t.co/kqAV74JKOk",
+      "date_posted": "Fri Nov 20 01:12:59 +0000 2026",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123616241910775808/img/FZCMgafXxbyo0iYT.jpg",
-      "likes": 29,
-      "views": 1239,
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123584583522226176/img/wS9Mo_uO7uDSBrt-.jpg",
+      "likes": 11,
+      "views": 2449,
       "priority": 100,
       "matched_scorer": "Miguel Marques",
       "matched_period": "2nd",
@@ -16418,15 +16271,15 @@
       "matched_time": "12:18"
     },
     "2024-11-23|1st|10:19|Dylan Hryckowian": {
-      "post_id": "1860481698355642542",
-      "clip_url": "https://x.com/GoNUmhockey/status/1860481698355642542",
+      "post_id": "1860522093525549562",
+      "clip_url": "https://x.com/GoNUmhockey/status/1860522093525549562",
       "handle": "GoNUmhockey",
-      "text": "Adding this to the Dylan Hryckowian highlight reel\n\n\ud83d\udcfa @ESPNPlus https://t.co/eN52sccMk1",
-      "date_posted": "Sun Nov 24 00:32:57 +0000 2024",
+      "text": "ICYMI: Dylan Hryckowian's second goal for the cherry on top \ud83c\udf52\n\n\ud83d\udcfa @ESPNPlus https://t.co/lRFMn3fZjP",
+      "date_posted": "Sun Nov 24 03:13:28 +0000 2024",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1860481140685176832/img/V64pTSYWBb6WKxfH.jpg",
-      "likes": 31,
-      "views": 2669,
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1860518527763103744/img/4uCBX0wi51B9bHA0.jpg",
+      "likes": 41,
+      "views": 3529,
       "priority": 100,
       "matched_scorer": "Dylan Hryckowian",
       "matched_period": "1st",
@@ -21518,14 +21371,14 @@
       "matched_time": "05:47"
     },
     "2020-02-14|1st|06:54|Tyler Madden": {
-      "post_id": "1227993647406125056",
-      "clip_url": "https://x.com/GoNUmhockey/status/1227993647406125056",
+      "post_id": "1228476737668993024",
+      "clip_url": "https://x.com/GoNUmhockey/status/1228476737668993024",
       "handle": "GoNUmhockey",
-      "text": "Make sure to cast your vote for @GoNUmhockey\u2019s very own Tyler Madden, who is a nominee for the 2020 Hobey Baker award! Madden has a nine game point streak with 18 goals and 18 assists to lead the #HowlinHuskies\n\nVOTE NOW: https://t.co/YQTVkiwPW5 \n\n#HobeyMaddness https://t.co/VPjo",
-      "date_posted": "Thu Feb 13 16:31:15 +0000 2020",
+      "text": "\ud83d\udea8MADDEN SCORES\ud83d\udea8\n\nTyler Madden nails his 19th of the season on the PP, he has a ten game point streak now, Solow with the helper \n\n1-0 #HowlinHuskies 1st period https://t.co/AaxltVbhjf",
+      "date_posted": "Sat Feb 15 00:30:52 +0000 2020",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1227993525762981888/pu/img/WJjCqtPsbckGVM3g.jpg",
-      "likes": 57,
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1228476196691808257/img/_6DBjlWKjEk8JgEW.jpg",
+      "likes": 50,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Tyler Madden",
@@ -22056,6 +21909,21 @@
       "matched_scorer": "TJ Walsh",
       "matched_period": "3rd",
       "matched_time": "06:46"
+    },
+    "2019-11-29|2nd|18:40|Zach Solow": {
+      "post_id": "1200453839293313025",
+      "clip_url": "https://x.com/GoNUmhockey/status/1200453839293313025",
+      "handle": "GoNUmhockey",
+      "text": "\ud83d\udea8\ud83d\udea8CAPTAIN CLUTCH \ud83d\udea8\ud83d\udea8\n\nRyan Shea comes through with his SECOND of the period on the power play from Madden and McDonough! The #HowlinHuskies lead 2-0! https://t.co/wvqas4lWk6",
+      "date_posted": "Fri Nov 29 16:37:53 +0000 2019",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/EKjeZnlVUAISHSI.jpg",
+      "likes": 90,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Zach Solow",
+      "matched_period": "2nd",
+      "matched_time": "18:40"
     },
     "2019-11-29|2nd|06:43|Ryan Shea": {
       "post_id": "1200447727894593541",
@@ -22733,14 +22601,14 @@
       "matched_time": "06:15"
     },
     "2019-02-04|OT|00:51|Tyler Madden": {
-      "post_id": "1092637749071335424",
-      "clip_url": "https://x.com/GoNUmhockey/status/1092637749071335424",
+      "post_id": "1092605192388915204",
+      "clip_url": "https://x.com/GoNUmhockey/status/1092605192388915204",
       "handle": "GoNUmhockey",
-      "text": "Watch to see the winner. Stay to see the celly. \ud83d\ude31\n\nThe #HowlinHuskies will have a chance to defend the #Beanpot next Monday! https://t.co/TSbVw6plsL",
-      "date_posted": "Tue Feb 05 04:15:14 +0000 2019",
+      "text": "Our first period goal scorer Paddy Schule visited with NESN at intermission to discuss his early strike:\n\n#Beanpot | #HowlinHuskies https://t.co/ZdUXeqEYW3",
+      "date_posted": "Tue Feb 05 02:05:52 +0000 2019",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DynUPHbV4AArURh.jpg",
-      "likes": 549,
+      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1092604954865332224/pu/img/Mpm-ooac3jgNP4tH.jpg",
+      "likes": 19,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Tyler Madden",

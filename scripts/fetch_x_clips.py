@@ -131,7 +131,9 @@ _SAVE_SIGNAL_RE = re.compile(
     re.IGNORECASE,
 )
 _HIGHLIGHT_SIGNAL_RE = re.compile(
-    r"\b(?:highlights?|recap|condensed|re-?watch)\b",
+    r"\b(?:highlights?|recap|condensed|re-?watch|"
+    r"(?:two|three|four|five)-point\s+game|"
+    r"(?:two|three|four|\d+)\s+goals?\s+and\s+(?:\d+|an?|two|three|four)\s+assists?)\b",
     re.IGNORECASE,
 )
 _FIRST_CAREER_RE = re.compile(
@@ -716,15 +718,17 @@ def match_posts_to_games_and_goals(
 
             mentions_scorer = any(direct for _, direct, _, _ in scored_goals)
             explicit_goal = bool(_GOAL_SIGNAL_RE.search(text_low) or _SCORE_CHANGE_RE.search(text_low))
+            is_hl = bool(_HIGHLIGHT_SIGNAL_RE.search(text_low))
+            is_postgame_reel = bool(is_hl and not _PERIOD_PREFIX_RE.search(post.text))
             is_goal = bool(
                 not is_non_goal
+                and not is_postgame_reel
                 and (
                     (explicit_goal and not is_save)
                     or (is_nu and post.has_video and mentions_scorer and not is_save)
                     or (is_nu and post.has_video and _PERIOD_PREFIX_RE.search(post.text) and not is_save)
                 )
             )
-            is_hl = bool(_HIGHLIGHT_SIGNAL_RE.search(text_low))
             if not (is_goal or is_save or is_hl):
                 continue
 
@@ -750,6 +754,9 @@ def match_posts_to_games_and_goals(
                     if not direct or sc < 10:
                         continue
                     gk = f"{g.date}|{g.period}|{g.time}|{g.scorer}"
+                    prev = goal_clips.get(gk)
+                    if prev is not None and clip_entry["priority"] <= prev.get("priority", 0):
+                        continue
                     unmatched_bonus = 1 if gk not in used_goal_keys else 0
                     rank = (unmatched_bonus, sc, -idx)
                     if rank > best_rank:
@@ -758,13 +765,16 @@ def match_posts_to_games_and_goals(
 
                 if best_goal is not None:
                     goal_key = f"{best_goal.date}|{best_goal.period}|{best_goal.time}|{best_goal.scorer}"
+                    prev = goal_clips.get(goal_key)
+                    if prev is not None and clip_entry["priority"] > prev.get("priority", 0):
+                        prev.pop("matched_scorer", None)
+                        prev.pop("matched_period", None)
+                        prev.pop("matched_time", None)
                     clip_entry["matched_scorer"] = best_goal.scorer
                     clip_entry["matched_period"] = best_goal.period
                     clip_entry["matched_time"] = best_goal.time
                     used_goal_keys.add(goal_key)
-                    prev = goal_clips.get(goal_key)
-                    if prev is None or clip_entry["priority"] > prev.get("priority", 0):
-                        goal_clips[goal_key] = clip_entry
+                    goal_clips[goal_key] = clip_entry
 
             game_clips.setdefault(game_date_str, []).append(clip_entry)
 

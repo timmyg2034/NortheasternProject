@@ -523,6 +523,90 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         self.assertNotIn("2026-11-24", merged["games"])
         self.assertEqual(merged["goals"], {})
 
+    def test_excludes_postgame_reel_and_enforces_one_to_one_goal_matching(self) -> None:
+        games_by_date = {
+            dt.date(2026, 11, 19): [
+                {"date": "2026-11-19", "season": "2026-27", "opponent": "Stonehill"}
+            ]
+        }
+        goals_by_date = {
+            "2026-11-19": [
+                fxc.GoalEvent(
+                    date="2026-11-19",
+                    season="2026-27",
+                    opponent="Stonehill",
+                    period="2nd",
+                    time="02:06",
+                    team="Northeastern",
+                    scorer="Dawson Sharkey",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=False,
+                    nu_score_after=4,
+                    opp_score_after=0,
+                ),
+                fxc.GoalEvent(
+                    date="2026-11-19",
+                    season="2026-27",
+                    opponent="Stonehill",
+                    period="2nd",
+                    time="11:56",
+                    team="Northeastern",
+                    scorer="Miguel Marques",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="EV",
+                    is_gwg=False,
+                    nu_score_after=7,
+                    opp_score_after=0,
+                ),
+            ]
+        }
+        posts = [
+            fxc.XPost(
+                post_id="1",
+                post_url="https://x.com/GoNUmhockey/status/1",
+                handle="GoNUmhockey",
+                text="2nd | Dawson Sharkey FIN-ishes this one off!",
+                date_posted="2026-11-20T00:53:42Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=10,
+                views=100,
+            ),
+            fxc.XPost(
+                post_id="2",
+                post_url="https://x.com/GoNUmhockey/status/2",
+                handle="GoNUmhockey",
+                text="2nd | Sharkey's second of the night tacks on the extra point!",
+                date_posted="2026-11-20T01:12:59Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=10,
+                views=100,
+            ),
+            fxc.XPost(
+                post_id="3",
+                post_url="https://x.com/GoNUmhockey/status/3",
+                handle="GoNUmhockey",
+                text="All Amine, all night. He notched two goals and two assists for his first career four-point game tonight!",
+                date_posted="2026-11-20T03:17:02Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=20,
+                views=200,
+            ),
+        ]
+        game_clips, goal_clips = fxc.match_posts_to_games_and_goals(
+            posts, games_by_date, goals_by_date, require_video=True
+        )
+        self.assertEqual(goal_clips["2026-11-19|2nd|02:06|Dawson Sharkey"]["post_id"], "1")
+        self.assertEqual(goal_clips["2026-11-19|2nd|11:56|Miguel Marques"]["post_id"], "2")
+        by_id = {c["post_id"]: c for c in game_clips["2026-11-19"]}
+        self.assertEqual(by_id["3"]["clip_type"], "highlights")
+        self.assertNotIn("matched_scorer", by_id["3"])
+
 
 if __name__ == "__main__":
     unittest.main()
