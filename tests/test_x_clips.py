@@ -704,6 +704,61 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         merged = fxc.merge_moment_clips(existing, {}, goal_clips, mode="twitterapi")
         self.assertEqual(list(merged["goals"].keys()), ["2022-10-08|2nd|08:00|Justin Hryckowian"])
 
+    def test_excludes_recap_and_postgame_interviews(self) -> None:
+        games_by_date = {
+            dt.date(2018, 2, 12): [
+                {"date": "2018-02-12", "season": "2017-18", "opponent": "Boston University"}
+            ]
+        }
+        goals_by_date = {
+            "2018-02-12": [
+                fxc.GoalEvent(
+                    date="2018-02-12",
+                    season="2017-18",
+                    opponent="Boston University",
+                    period="1st",
+                    time="17:32",
+                    team="Northeastern",
+                    scorer="Adam Gaudette",
+                    primary_assist="",
+                    secondary_assist="",
+                    strength="PP",
+                    is_gwg=False,
+                    nu_score_after=2,
+                    opp_score_after=1,
+                )
+            ]
+        }
+        posts = [
+            fxc.XPost(
+                post_id="963222701543448577",
+                post_url="https://x.com/GoNUmhockey/status/963222701543448577",
+                handle="GoNUmhockey",
+                text="Gauds recaps the first period and his PPG that gave us the 2-1 lead #Beanpot | #GoNU",
+                date_posted="2018-02-13T01:30:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=50,
+                views=1000,
+            ),
+            fxc.XPost(
+                post_id="963222701543448578",
+                post_url="https://x.com/GoNUmhockey/status/963222701543448578",
+                handle="GoNUmhockey",
+                text="Hear what Coach Madigan and Adam Gaudette had to say after tonight's win!",
+                date_posted="2018-02-13T03:00:00Z",
+                has_video=True,
+                thumbnail_url="",
+                likes=50,
+                views=1000,
+            ),
+        ]
+        game_clips, goal_clips = fxc.match_posts_to_games_and_goals(
+            posts, games_by_date, goals_by_date, require_video=True
+        )
+        self.assertEqual(game_clips, {})
+        self.assertEqual(goal_clips, {})
+
 
 if __name__ == "__main__":
     unittest.main()

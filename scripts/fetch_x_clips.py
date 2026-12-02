@@ -82,9 +82,11 @@ _EXCLUDE_WOMEN_RE = re.compile(
 _EXCLUDE_PROMO_RE = re.compile(
     r"\b(?:spectators|vaccination|booster|tickets?|parking|merch|giveaway|auction|"
     r"podcast|presser|press\s+conference|puck\s+drop\s+in|starting\s+lineup|tonight'?s\s+lines|"
-    r"spoke\s+following|hear\s+from|head\s+hockey\s+coach|associate\s+head\s+coach|"
+    r"spoke\s+following|hear\s+(?:from|what|his|her|their)|head\s+hockey\s+coach|associate\s+head\s+coach|"
     r"underway|goal\s+predictions?|media\s+break|intermission\s+interview|\binterview\b|"
-    r"preview\s+(?:our|the|tonight'?s)|checking\s+in\s+ahead|now\s+in\s+goal)\b",
+    r"preview\s+(?:our|the|tonight'?s)|checking\s+in\s+ahead|now\s+in\s+goal|"
+    r"recaps|had\s+to\s+say|has\s+to\s+say|stopped\s+by|visited\s+with|to\s+discuss|"
+    r"post[\s-]?game|caught\s+up\s+with|chatted\s+with|coach\s+(?:madigan|keefe|cronin))\b",
     re.IGNORECASE,
 )
 _NON_GOAL_EVENT_RE = re.compile(
