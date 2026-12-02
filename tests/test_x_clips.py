@@ -456,7 +456,7 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
         self.assertEqual(goal_clips["2024-11-25|3rd|02:30|Dylan Compton"]["post_id"], "3")
         self.assertEqual(goal_clips["2024-11-25|3rd|10:15|Noah Jones"]["post_id"], "4")
 
-    def test_twitterapi_query_omits_native_video_filter_before_2020_10_01(self) -> None:
+    def test_twitterapi_query_uses_media_filter_across_all_slices(self) -> None:
         from unittest import mock
 
         games_by_date = {
@@ -473,8 +473,9 @@ class TestBrightDataNormalizationAndMatching(unittest.TestCase):
             fxc.fetch_twitterapi_io("test-key", games_by_date, season="all", since_days=None)
 
         self.assertEqual(len(seen_urls), 2)
-        self.assertIn("filter%3Anative_video", seen_urls[0])  # 2021-01 slice
-        self.assertIn("filter%3Amedia", seen_urls[1])         # 2019-11 slice
+        self.assertIn("filter%3Amedia", seen_urls[0])
+        self.assertIn("filter%3Amedia", seen_urls[1])
+        self.assertNotIn("native_video", seen_urls[0])
         self.assertNotIn("native_video", seen_urls[1])
 
 

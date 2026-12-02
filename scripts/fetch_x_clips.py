@@ -1043,15 +1043,13 @@ def fetch_twitterapi_io(
     for start_d, end_d in slices:
         since_ts = int(dt.datetime(start_d.year, start_d.month, start_d.day, tzinfo=dt.timezone.utc).timestamp())
         until_ts = int(dt.datetime(end_d.year, end_d.month, end_d.day, 23, 59, 59, tzinfo=dt.timezone.utc).timestamp())
-        use_native_filter = start_d >= dt.date(2020, 10, 1)
-        filter_tok = "filter:native_video " if use_native_filter else "filter:media "
         query = (
             f"(from:GoNUmhockey OR (from:hockey_east Northeastern)) "
-            f"{filter_tok}since_time:{since_ts} until_time:{until_ts}"
+            f"filter:media since_time:{since_ts} until_time:{until_ts}"
         )
 
         cursor = ""
-        slice_max_pages = max_pages_per_slice if use_native_filter else max(max_pages_per_slice, 15)
+        slice_max_pages = max(max_pages_per_slice, 15)
         for _ in range(slice_max_pages):
             params: dict[str, str] = {"query": query, "queryType": "Latest"}
             if cursor:
