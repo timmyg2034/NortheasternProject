@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T13:53:08Z",
+  "generated_at": "2026-12-03T15:57:27Z",
   "last_run_mode": "twitterapi",
   "stats": {
-    "games_with_x_clips": 280,
-    "total_x_game_clips": 875,
-    "matched_goal_clips": 698
+    "games_with_x_clips": 276,
+    "total_x_game_clips": 806,
+    "matched_goal_clips": 690
   },
   "games": {
     "2026-11-29": [
@@ -41,21 +41,6 @@
       }
     ],
     "2026-11-24": [
-      {
-        "post_id": "2125744619623449049",
-        "clip_url": "https://x.com/GoNUmhockey/status/2125744619623449049",
-        "handle": "GoNUmhockey",
-        "text": "No ice cream sandwich assistant here, but we’ve certainly got a power play assistant.\n\nAmine Hajibi has five PPG, tied for most in the nation. https://t.co/Wawwjub3CX",
-        "date_posted": "Thu Nov 26 00:13:06 +0000 2026",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2125744585632518144/img/m2PLQivm1Vo0l-LI.jpg",
-        "likes": 36,
-        "views": 2822,
-        "priority": 100,
-        "matched_scorer": "Amine Hajibi",
-        "matched_period": "2nd",
-        "matched_time": "04:15"
-      },
       {
         "post_id": "2125381593401569719",
         "clip_url": "https://x.com/GoNUmhockey/status/2125381593401569719",
@@ -131,21 +116,6 @@
         "priority": 100
       },
       {
-        "post_id": "2123581516156449170",
-        "clip_url": "https://x.com/GoNUmhockey/status/2123581516156449170",
-        "handle": "GoNUmhockey",
-        "text": "2nd | Oh captain, our captain 🫡\n\nAndy Moore's first of the season is a ripper! https://t.co/nXBEDAWdx3",
-        "date_posted": "Fri Nov 20 00:57:42 +0000 2026",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123581111536164865/img/R06j7YZEHi231TNz.jpg",
-        "likes": 15,
-        "views": 1599,
-        "priority": 100,
-        "matched_scorer": "Andy Moore",
-        "matched_period": "2nd",
-        "matched_time": "03:53"
-      },
-      {
         "post_id": "2123575607694929983",
         "clip_url": "https://x.com/GoNUmhockey/status/2123575607694929983",
         "handle": "GoNUmhockey",
@@ -161,19 +131,34 @@
         "matched_time": "19:53.5"
       },
       {
-        "post_id": "2123585364019347458",
-        "clip_url": "https://x.com/GoNUmhockey/status/2123585364019347458",
+        "post_id": "2123581516156449170",
+        "clip_url": "https://x.com/GoNUmhockey/status/2123581516156449170",
         "handle": "GoNUmhockey",
-        "text": "2nd | Sharkey's second of the night tacks on the extra point! https://t.co/kqAV74JKOk",
-        "date_posted": "Fri Nov 20 01:12:59 +0000 2026",
+        "text": "2nd | Oh captain, our captain 🫡\n\nAndy Moore's first of the season is a ripper! https://t.co/nXBEDAWdx3",
+        "date_posted": "Fri Nov 20 00:57:42 +0000 2026",
         "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123584583522226176/img/wS9Mo_uO7uDSBrt-.jpg",
-        "likes": 11,
-        "views": 2453,
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123581111536164865/img/R06j7YZEHi231TNz.jpg",
+        "likes": 15,
+        "views": 1599,
         "priority": 100,
-        "matched_scorer": "Miguel Marques",
+        "matched_scorer": "Andy Moore",
         "matched_period": "2nd",
-        "matched_time": "11:56"
+        "matched_time": "03:53"
+      },
+      {
+        "post_id": "2123572042402324520",
+        "clip_url": "https://x.com/GoNUmhockey/status/2123572042402324520",
+        "handle": "GoNUmhockey",
+        "text": "1st | Amine Hajibi's fourth of the season gets us started! https://t.co/eHznoAsidE",
+        "date_posted": "Fri Nov 20 00:20:03 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123571710288855040/img/Xp2ec9ZdY7Gjm7GH.jpg",
+        "likes": 11,
+        "views": 1078,
+        "priority": 100,
+        "matched_scorer": "Amine Hajibi",
+        "matched_period": "1st",
+        "matched_time": "11:19"
       },
       {
         "post_id": "2123584182475456928",
@@ -191,19 +176,19 @@
         "matched_time": "10:42"
       },
       {
-        "post_id": "2123572042402324520",
-        "clip_url": "https://x.com/GoNUmhockey/status/2123572042402324520",
+        "post_id": "2123585364019347458",
+        "clip_url": "https://x.com/GoNUmhockey/status/2123585364019347458",
         "handle": "GoNUmhockey",
-        "text": "1st | Amine Hajibi's fourth of the season gets us started! https://t.co/eHznoAsidE",
-        "date_posted": "Fri Nov 20 00:20:03 +0000 2026",
+        "text": "2nd | Sharkey's second of the night tacks on the extra point! https://t.co/kqAV74JKOk",
+        "date_posted": "Fri Nov 20 01:12:59 +0000 2026",
         "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123571710288855040/img/Xp2ec9ZdY7Gjm7GH.jpg",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2123584583522226176/img/wS9Mo_uO7uDSBrt-.jpg",
         "likes": 11,
-        "views": 1078,
+        "views": 2453,
         "priority": 100,
-        "matched_scorer": "Amine Hajibi",
-        "matched_period": "1st",
-        "matched_time": "11:19"
+        "matched_scorer": "Miguel Marques",
+        "matched_period": "2nd",
+        "matched_time": "11:56"
       },
       {
         "post_id": "2123594300730613872",
@@ -330,18 +315,6 @@
         "matched_time": "11:15"
       },
       {
-        "post_id": "2121413035776438671",
-        "clip_url": "https://x.com/GoNUmhockey/status/2121413035776438671",
-        "handle": "GoNUmhockey",
-        "text": "2nd | Lawton Zacher says ❌ on that penalty shot.\n\n💻 https://t.co/qLrHw0GTQX (@ESPNPlus)\n📊 https://t.co/GjxXrhjrHp https://t.co/yFxHs5Qq6d",
-        "date_posted": "Sat Nov 14 01:20:56 +0000 2026",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2121412899839057920/img/fODiMzRfBzVvueku.jpg",
-        "likes": 14,
-        "views": 2813,
-        "priority": 100
-      },
-      {
         "post_id": "2121396657786925429",
         "clip_url": "https://x.com/GoNUmhockey/status/2121396657786925429",
         "handle": "GoNUmhockey",
@@ -355,6 +328,18 @@
         "matched_scorer": "Giacomo Martino",
         "matched_period": "1st",
         "matched_time": "04:43"
+      },
+      {
+        "post_id": "2121413035776438671",
+        "clip_url": "https://x.com/GoNUmhockey/status/2121413035776438671",
+        "handle": "GoNUmhockey",
+        "text": "2nd | Lawton Zacher says ❌ on that penalty shot.\n\n💻 https://t.co/qLrHw0GTQX (@ESPNPlus)\n📊 https://t.co/GjxXrhjrHp https://t.co/yFxHs5Qq6d",
+        "date_posted": "Sat Nov 14 01:20:56 +0000 2026",
+        "clip_type": "save",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2121412899839057920/img/fODiMzRfBzVvueku.jpg",
+        "likes": 14,
+        "views": 2813,
+        "priority": 100
       },
       {
         "post_id": "2121416169403961537",
@@ -690,21 +675,6 @@
     ],
     "2026-03-07": [
       {
-        "post_id": "2030469228105437265",
-        "clip_url": "https://x.com/GoNUmhockey/status/2030469228105437265",
-        "handle": "GoNUmhockey",
-        "text": "Giacomo Martino putting the boys on his back... that's TWO goals tonight ✌️\n\n📺 @NESN | 💻 https://t.co/VrR3rfXI2I https://t.co/ClZPcdPFC7",
-        "date_posted": "Sun Mar 08 02:22:42 +0000 2026",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2030468496421695490/img/G9dzZnt_p1rFb2AG.jpg",
-        "likes": 15,
-        "views": 4043,
-        "priority": 100,
-        "matched_scorer": "Giacomo Martino",
-        "matched_period": "3rd",
-        "matched_time": "12:34"
-      },
-      {
         "post_id": "2030466024844198019",
         "clip_url": "https://x.com/GoNUmhockey/status/2030466024844198019",
         "handle": "GoNUmhockey",
@@ -718,6 +688,21 @@
         "matched_scorer": "Amine Hajibi",
         "matched_period": "3rd",
         "matched_time": "06:26"
+      },
+      {
+        "post_id": "2030469228105437265",
+        "clip_url": "https://x.com/GoNUmhockey/status/2030469228105437265",
+        "handle": "GoNUmhockey",
+        "text": "Giacomo Martino putting the boys on his back... that's TWO goals tonight ✌️\n\n📺 @NESN | 💻 https://t.co/VrR3rfXI2I https://t.co/ClZPcdPFC7",
+        "date_posted": "Sun Mar 08 02:22:42 +0000 2026",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2030468496421695490/img/G9dzZnt_p1rFb2AG.jpg",
+        "likes": 15,
+        "views": 4043,
+        "priority": 100,
+        "matched_scorer": "Giacomo Martino",
+        "matched_period": "3rd",
+        "matched_time": "12:34"
       },
       {
         "post_id": "2030459492781994200",
@@ -823,7 +808,10 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2025375383449993216/img/AZjTqILiJWN3wN6U.jpg",
         "likes": 13,
         "views": 1260,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Austen May",
+        "matched_period": "3rd",
+        "matched_time": "05:42"
       },
       {
         "post_id": "2025348540537643202",
@@ -989,7 +977,10 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2018499523882958848/img/0BqwdcI9Jm93rQiF.jpg",
         "likes": 56,
         "views": 6313,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Dylan Hryckowian",
+        "matched_period": "1st",
+        "matched_time": "09:20"
       },
       {
         "post_id": "2018512171257167949",
@@ -1001,10 +992,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2018512049240702976/img/1Eoso4E_RvrKdbIw.jpg",
         "likes": 28,
         "views": 2828,
-        "priority": 100,
-        "matched_scorer": "Dylan Hryckowian",
-        "matched_period": "1st",
-        "matched_time": "09:20"
+        "priority": 100
       },
       {
         "post_id": "2018511359412150303",
@@ -1264,10 +1252,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2000023122171269120/img/D4LKrEIKjQEcsUzm.jpg",
         "likes": 62,
         "views": 4352,
-        "priority": 100,
-        "matched_scorer": "Joe Connor",
-        "matched_period": "2nd",
-        "matched_time": "19:58.7"
+        "priority": 100
       },
       {
         "post_id": "2000001558818250905",
@@ -1279,7 +1264,10 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2000000279358402561/img/EACTjz849QbxjbI_.jpg",
         "likes": 28,
         "views": 1825,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Jacob Mathieu",
+        "matched_period": "1st",
+        "matched_time": "11:27"
       },
       {
         "post_id": "2000018868614423002",
@@ -1291,7 +1279,10 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2000018620798095360/img/G6VhVJ2KXSjLYPXO.jpg",
         "likes": 26,
         "views": 2629,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Joe Connor",
+        "matched_period": "2nd",
+        "matched_time": "19:58.7"
       }
     ],
     "2025-12-06": [
@@ -1416,9 +1407,9 @@
         "likes": 7,
         "views": 2437,
         "priority": 100,
-        "matched_scorer": "Griffin Erdman",
-        "matched_period": "2nd",
-        "matched_time": "03:33"
+        "matched_scorer": "Giacomo Martino",
+        "matched_period": "1st",
+        "matched_time": "19:49.1"
       },
       {
         "post_id": "1989879788098486753",
@@ -1430,10 +1421,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1989879693370118144/img/FTIRu0cM6tB55OaQ.jpg",
         "likes": 3,
         "views": 934,
-        "priority": 100,
-        "matched_scorer": "Giacomo Martino",
-        "matched_period": "1st",
-        "matched_time": "19:49.1"
+        "priority": 100
       }
     ],
     "2025-11-14": [
@@ -1617,10 +1605,7 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1984048955383021568/img/42ipbgb7uNVKqiMR.jpg",
         "likes": 41,
         "views": 5278,
-        "priority": 100,
-        "matched_scorer": "Jacob Mathieu",
-        "matched_period": "3rd",
-        "matched_time": "19:47.5"
+        "priority": 100
       },
       {
         "post_id": "1984043064156156169",
@@ -1959,21 +1944,6 @@
     ],
     "2025-02-21": [
       {
-        "post_id": "1893115695589650548",
-        "clip_url": "https://x.com/GoNUmhockey/status/1893115695589650548",
-        "handle": "GoNUmhockey",
-        "text": "OKAY BOLTS ⚡️\n\nBoltmann buries the puck just 26 seconds into the frame\n\n📺 https://t.co/8SfaW81mmD https://t.co/iB5sid9Q7c",
-        "date_posted": "Sat Feb 22 01:48:48 +0000 2025",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1893115086199263232/img/K0Dm67T56T0Yg_7z.jpg",
-        "likes": 35,
-        "views": 10684,
-        "priority": 100,
-        "matched_scorer": "Jake Boltmann",
-        "matched_period": "3rd",
-        "matched_time": "00:26"
-      },
-      {
         "post_id": "1893104102713733268",
         "clip_url": "https://x.com/GoNUmhockey/status/1893104102713733268",
         "handle": "GoNUmhockey",
@@ -1987,6 +1957,21 @@
         "matched_scorer": "Cam Lund",
         "matched_period": "2nd",
         "matched_time": "03:52"
+      },
+      {
+        "post_id": "1893115695589650548",
+        "clip_url": "https://x.com/GoNUmhockey/status/1893115695589650548",
+        "handle": "GoNUmhockey",
+        "text": "OKAY BOLTS ⚡️\n\nBoltmann buries the puck just 26 seconds into the frame\n\n📺 https://t.co/8SfaW81mmD https://t.co/iB5sid9Q7c",
+        "date_posted": "Sat Feb 22 01:48:48 +0000 2025",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1893115086199263232/img/K0Dm67T56T0Yg_7z.jpg",
+        "likes": 35,
+        "views": 10684,
+        "priority": 100,
+        "matched_scorer": "Jake Boltmann",
+        "matched_period": "3rd",
+        "matched_time": "00:26"
       },
       {
         "post_id": "1893096690623672504",
@@ -2043,11 +2028,14 @@
         "handle": "GoNUmhockey",
         "text": "CONNOR PENALTY SHOT GOAL YOU BETTER BELIEVE IT\n\n📺 https://t.co/pfJjSvHv9r https://t.co/Ds3acfJ9kd",
         "date_posted": "Sat Feb 15 01:10:49 +0000 2025",
-        "clip_type": "save",
+        "clip_type": "goal",
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1890568472800948225/img/jWKbpU-IjcK7thyY.jpg",
         "likes": 60,
         "views": 7633,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Joe Connor",
+        "matched_period": "2nd",
+        "matched_time": "02:19"
       },
       {
         "post_id": "1890556731945808011",
@@ -2535,21 +2523,6 @@
         "matched_time": "11:37"
       },
       {
-        "post_id": "1865217769064817138",
-        "clip_url": "https://x.com/GoNUmhockey/status/1865217769064817138",
-        "handle": "GoNUmhockey",
-        "text": "Shoot. Score. TELLY! 🚨\n\n📺 https://t.co/TEnQtW68CF https://t.co/ybi95BktMH",
-        "date_posted": "Sat Dec 07 02:12:24 +0000 2024",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1865217712953393152/pu/img/EcSZLXbMDx1FmI02.jpg",
-        "likes": 6,
-        "views": 2013,
-        "priority": 100,
-        "matched_scorer": "Cristophe Tellier",
-        "matched_period": "3rd",
-        "matched_time": "05:49"
-      },
-      {
         "post_id": "1865195697034985705",
         "clip_url": "https://x.com/GoNUmhockey/status/1865195697034985705",
         "handle": "GoNUmhockey",
@@ -2563,6 +2536,21 @@
         "matched_scorer": "Cam Lund",
         "matched_period": "1st",
         "matched_time": "16:33"
+      },
+      {
+        "post_id": "1865217769064817138",
+        "clip_url": "https://x.com/GoNUmhockey/status/1865217769064817138",
+        "handle": "GoNUmhockey",
+        "text": "Shoot. Score. TELLY! 🚨\n\n📺 https://t.co/TEnQtW68CF https://t.co/ybi95BktMH",
+        "date_posted": "Sat Dec 07 02:12:24 +0000 2024",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1865217712953393152/pu/img/EcSZLXbMDx1FmI02.jpg",
+        "likes": 6,
+        "views": 2013,
+        "priority": 100,
+        "matched_scorer": "Cristophe Tellier",
+        "matched_period": "3rd",
+        "matched_time": "05:49"
       }
     ],
     "2024-12-01": [
@@ -2610,8 +2598,8 @@
         "views": 3529,
         "priority": 100,
         "matched_scorer": "Dylan Hryckowian",
-        "matched_period": "1st",
-        "matched_time": "10:19"
+        "matched_period": "3rd",
+        "matched_time": "19:56.5"
       },
       {
         "post_id": "1860481698355642542",
@@ -2619,11 +2607,14 @@
         "handle": "GoNUmhockey",
         "text": "Adding this to the Dylan Hryckowian highlight reel\n\n📺 @ESPNPlus https://t.co/eN52sccMk1",
         "date_posted": "Sun Nov 24 00:32:57 +0000 2024",
-        "clip_type": "highlights",
+        "clip_type": "goal",
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1860481140685176832/img/V64pTSYWBb6WKxfH.jpg",
         "likes": 31,
         "views": 2669,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Dylan Hryckowian",
+        "matched_period": "1st",
+        "matched_time": "10:19"
       },
       {
         "post_id": "1860482457671467356",
@@ -2675,18 +2666,6 @@
         "matched_time": "17:19"
       },
       {
-        "post_id": "1855419592845201415",
-        "clip_url": "https://x.com/GoNUmhockey/status/1855419592845201415",
-        "handle": "GoNUmhockey",
-        "text": "GLOVE! SAVE! BY! WHITEY!\n\n@ESPNPlus | https://t.co/pfRP1aKqe0 https://t.co/dNxMS3VJdc",
-        "date_posted": "Sun Nov 10 01:17:57 +0000 2024",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1855419134680739840/img/Ugnwkl1flgMsYhtC.jpg",
-        "likes": 10,
-        "views": 1805,
-        "priority": 100
-      },
-      {
         "post_id": "1855406537516486722",
         "clip_url": "https://x.com/GoNUmhockey/status/1855406537516486722",
         "handle": "GoNUmhockey",
@@ -2700,6 +2679,18 @@
         "matched_scorer": "Cam Lund",
         "matched_period": "1st",
         "matched_time": "07:42"
+      },
+      {
+        "post_id": "1855419592845201415",
+        "clip_url": "https://x.com/GoNUmhockey/status/1855419592845201415",
+        "handle": "GoNUmhockey",
+        "text": "GLOVE! SAVE! BY! WHITEY!\n\n@ESPNPlus | https://t.co/pfRP1aKqe0 https://t.co/dNxMS3VJdc",
+        "date_posted": "Sun Nov 10 01:17:57 +0000 2024",
+        "clip_type": "save",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1855419134680739840/img/Ugnwkl1flgMsYhtC.jpg",
+        "likes": 10,
+        "views": 1805,
+        "priority": 100
       },
       {
         "post_id": "1855424589922484430",
@@ -2823,10 +2814,7 @@
         "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1845256716683968518/pu/img/ASp1p4LCPTDW4HwZ.jpg",
         "likes": 35,
         "views": 3743,
-        "priority": 100,
-        "matched_scorer": "Cristophe Tellier",
-        "matched_period": "1st",
-        "matched_time": "13:20"
+        "priority": 100
       },
       {
         "post_id": "1845255280352952748",
@@ -2844,18 +2832,6 @@
         "matched_time": "02:29"
       },
       {
-        "post_id": "1845271273573908876",
-        "clip_url": "https://x.com/GoNUmhockey/status/1845271273573908876",
-        "handle": "GoNUmhockey",
-        "text": "3rd | Mister Magoo 👊\n\n📺 https://t.co/naln3Mk9EZ https://t.co/XWNON68Y1x",
-        "date_posted": "Sun Oct 13 01:12:09 +0000 2024",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1845271235569360896/pu/img/c3DFoFcspPlL35OC.jpg",
-        "likes": 15,
-        "views": 1903,
-        "priority": 100
-      },
-      {
         "post_id": "1845270666611916836",
         "clip_url": "https://x.com/GoNUmhockey/status/1845270666611916836",
         "handle": "GoNUmhockey",
@@ -2871,6 +2847,21 @@
         "matched_time": "04:59"
       },
       {
+        "post_id": "1845271273573908876",
+        "clip_url": "https://x.com/GoNUmhockey/status/1845271273573908876",
+        "handle": "GoNUmhockey",
+        "text": "3rd | Mister Magoo 👊\n\n📺 https://t.co/naln3Mk9EZ https://t.co/XWNON68Y1x",
+        "date_posted": "Sun Oct 13 01:12:09 +0000 2024",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1845271235569360896/pu/img/c3DFoFcspPlL35OC.jpg",
+        "likes": 15,
+        "views": 1903,
+        "priority": 100,
+        "matched_scorer": "Ryan McGuire",
+        "matched_period": "3rd",
+        "matched_time": "05:48"
+      },
+      {
         "post_id": "1845246949790023943",
         "clip_url": "https://x.com/GoNUmhockey/status/1845246949790023943",
         "handle": "GoNUmhockey",
@@ -2881,9 +2872,9 @@
         "likes": 12,
         "views": 2302,
         "priority": 100,
-        "matched_scorer": "Ryan McGuire",
-        "matched_period": "3rd",
-        "matched_time": "05:48"
+        "matched_scorer": "Cristophe Tellier",
+        "matched_period": "1st",
+        "matched_time": "13:20"
       },
       {
         "post_id": "1845271569674928336",
@@ -3249,21 +3240,6 @@
     ],
     "2024-02-02": [
       {
-        "post_id": "1753820633434083604",
-        "clip_url": "https://x.com/GoNUmhockey/status/1753820633434083604",
-        "handle": "GoNUmhockey",
-        "text": "Step right up and try your hand at the Hryckowian Brothers' spelling bee 🐝 https://t.co/D0JF7CFuty",
-        "date_posted": "Sat Feb 03 16:39:58 +0000 2024",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1753818539759161345/pu/img/p37JanYzXYyjiVS_.jpg",
-        "likes": 70,
-        "views": 18734,
-        "priority": 100,
-        "matched_scorer": "Dylan Hryckowian",
-        "matched_period": "1st",
-        "matched_time": "11:10"
-      },
-      {
         "post_id": "1753601334425907321",
         "clip_url": "https://x.com/GoNUmhockey/status/1753601334425907321",
         "handle": "GoNUmhockey",
@@ -3461,7 +3437,10 @@
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1746344443417174016/img/qFJzD-OIB-8O2raV.jpg",
         "likes": 17,
         "views": 2587,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Matt Choupani",
+        "matched_period": "2nd",
+        "matched_time": "03:39"
       }
     ],
     "2024-01-12": [
@@ -3650,8 +3629,8 @@
         "views": 4462,
         "priority": 100,
         "matched_scorer": "Alex Campbell",
-        "matched_period": "2nd",
-        "matched_time": "19:01.0"
+        "matched_period": "3rd",
+        "matched_time": "18:48"
       },
       {
         "post_id": "1733658643332038725",
@@ -3665,8 +3644,8 @@
         "views": 3282,
         "priority": 100,
         "matched_scorer": "Alex Campbell",
-        "matched_period": "1st",
-        "matched_time": "05:58"
+        "matched_period": "2nd",
+        "matched_time": "19:01.0"
       }
     ],
     "2023-12-01": [
@@ -3823,21 +3802,6 @@
         "matched_time": "10:49"
       },
       {
-        "post_id": "1728875138719084854",
-        "clip_url": "https://x.com/GoNUmhockey/status/1728875138719084854",
-        "handle": "GoNUmhockey",
-        "text": "Alex Campbell has entered the chat!\n\n📺 https://t.co/w9Edeuh5ni https://t.co/xt5sVohsph",
-        "date_posted": "Sun Nov 26 20:35:28 +0000 2023",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1728874757238501376/pu/img/33plhk1uli0PNwLw.jpg",
-        "likes": 10,
-        "views": 2706,
-        "priority": 100,
-        "matched_scorer": "Alex Campbell",
-        "matched_period": "1st",
-        "matched_time": "14:24"
-      },
-      {
         "post_id": "1728870962391847121",
         "clip_url": "https://x.com/GoNUmhockey/status/1728870962391847121",
         "handle": "GoNUmhockey",
@@ -3851,6 +3815,21 @@
         "matched_scorer": "Liam Walsh",
         "matched_period": "1st",
         "matched_time": "06:23"
+      },
+      {
+        "post_id": "1728875138719084854",
+        "clip_url": "https://x.com/GoNUmhockey/status/1728875138719084854",
+        "handle": "GoNUmhockey",
+        "text": "Alex Campbell has entered the chat!\n\n📺 https://t.co/w9Edeuh5ni https://t.co/xt5sVohsph",
+        "date_posted": "Sun Nov 26 20:35:28 +0000 2023",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1728874757238501376/pu/img/33plhk1uli0PNwLw.jpg",
+        "likes": 10,
+        "views": 2706,
+        "priority": 100,
+        "matched_scorer": "Alex Campbell",
+        "matched_period": "1st",
+        "matched_time": "14:24"
       }
     ],
     "2023-11-25": [
@@ -5165,30 +5144,6 @@
         "matched_time": "08:32"
       },
       {
-        "post_id": "1588719448856604677",
-        "clip_url": "https://x.com/GoNUmhockey/status/1588719448856604677",
-        "handle": "GoNUmhockey",
-        "text": "Hryckowian, with his first career hat trick, extends the credit to the help of his teammates 🤝\n\n#HowlinHuskies https://t.co/IySqXeBaGw",
-        "date_posted": "Sat Nov 05 02:26:48 +0000 2022",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1588718979316473859/pu/img/WKmds7agyVS-akxo.jpg",
-        "likes": 45,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1588738139564445696",
-        "clip_url": "https://x.com/GoNUmhockey/status/1588738139564445696",
-        "handle": "GoNUmhockey",
-        "text": "Hryckowian hat trick! McDonough's 100th career point! Dorrington gets first career start!\n\n#HowlinHuskies, what more could we ask for? https://t.co/BhQZJ73Jaq",
-        "date_posted": "Sat Nov 05 03:41:04 +0000 2022",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1588733530544054272/img/H3eS0VsgvYsHrvJs.jpg",
-        "likes": 29,
-        "views": 0,
-        "priority": 100
-      },
-      {
         "post_id": "1588683207976792065",
         "clip_url": "https://x.com/GoNUmhockey/status/1588683207976792065",
         "handle": "GoNUmhockey",
@@ -5604,21 +5559,6 @@
         "matched_scorer": "Jack Hughes",
         "matched_period": "1st",
         "matched_time": "09:09"
-      },
-      {
-        "post_id": "1499873295495155717",
-        "clip_url": "https://x.com/GoNUmhockey/status/1499873295495155717",
-        "handle": "GoNUmhockey",
-        "text": "A pair of blue-liners rounds us off; first the marathon man who has appeared in over 100 games as a Husky, #8 Julian Kislin! https://t.co/NLeumLIBrn",
-        "date_posted": "Fri Mar 04 22:23:54 +0000 2022",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1499872359787876353/pu/img/oL2IR6wgXRyfu0HG.jpg",
-        "likes": 5,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Julian Kislin",
-        "matched_period": "2nd",
-        "matched_time": "13:26"
       }
     ],
     "2022-03-01": [
@@ -5907,18 +5847,6 @@
         "matched_scorer": "Ty Jackson",
         "matched_period": "3rd",
         "matched_time": "18:03"
-      },
-      {
-        "post_id": "1492499259756744706",
-        "clip_url": "https://x.com/GoNUmhockey/status/1492499259756744706",
-        "handle": "GoNUmhockey",
-        "text": "\"We knew we needed to make a play... Colangelo made a heckuva play to Millsy for that third goal.\"\n\nICYMI: The #HowlinHuskies grabbed a huge road #HockeyEast win to climb two spots in the standings.\n\n🎤:https://t.co/nxF8uc5Y8y\n🎞⬇️ https://t.co/uxH8Q3pPqm",
-        "date_posted": "Sat Feb 12 14:02:07 +0000 2022",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1492499113925124101/pu/img/JaFC1--ln1Z5Kr_z.jpg",
-        "likes": 6,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2022-02-07": [
@@ -5950,9 +5878,9 @@
         "likes": 7,
         "views": 0,
         "priority": 100,
-        "matched_scorer": "Sam Colangelo",
-        "matched_period": "3rd",
-        "matched_time": "18:07"
+        "matched_scorer": "Aidan McDonough",
+        "matched_period": "1st",
+        "matched_time": "18:41"
       },
       {
         "post_id": "1489780680905007107",
@@ -6304,18 +6232,6 @@
         "matched_scorer": "Matt Demelis",
         "matched_period": "2nd",
         "matched_time": "10:32"
-      },
-      {
-        "post_id": "1467300940382281731",
-        "clip_url": "https://x.com/GoNUmhockey/status/1467300940382281731",
-        "handle": "GoNUmhockey",
-        "text": "Our Penalty Kill is must-watch.\n\nWhat a sequence as the #HowlinHuskies move to 47-of-51 on the PK this season and maintain the 1-0 lead... https://t.co/EqMBZDC5mp",
-        "date_posted": "Sun Dec 05 01:12:59 +0000 2021",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1467300621204156419/img/_KFZSNV-f94keyMU.jpg",
-        "likes": 7,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2021-12-03": [
@@ -6427,18 +6343,6 @@
       }
     ],
     "2021-11-20": [
-      {
-        "post_id": "1462252278253973505",
-        "clip_url": "https://x.com/GoNUmhockey/status/1462252278253973505",
-        "handle": "GoNUmhockey",
-        "text": "HUGHES WINS IT!!!! He scores his penalty shot and the #HowlinHuskies take down BU in a shootout!\n\n2-2 (2-1 shootout) NU | FINAL 🐾 🏒 https://t.co/tKPBaVHB3U",
-        "date_posted": "Sun Nov 21 02:51:25 +0000 2021",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1462251975802720260/img/mBC5Ftmz98MXudl0.jpg",
-        "likes": 154,
-        "views": 0,
-        "priority": 100
-      },
       {
         "post_id": "1462217287990009861",
         "clip_url": "https://x.com/GoNUmhockey/status/1462217287990009861",
@@ -7081,18 +6985,6 @@
         "priority": 100
       },
       {
-        "post_id": "1371212970978635789",
-        "clip_url": "https://x.com/hockey_east/status/1371212970978635789",
-        "handle": "hockey_east",
-        "text": "UMass didn't have to WAIT very long to get onto the board - Garrett Wait nets the Minutemen's first goal against Northeastern just about 3 minutes in! https://t.co/fFJjIRYcGw",
-        "date_posted": "Sun Mar 14 21:33:42 +0000 2021",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1371212489984258052/pu/img/8Ektxk9JpR8j98Cj.jpg",
-        "likes": 11,
-        "views": 0,
-        "priority": 85
-      },
-      {
         "post_id": "1371223894565216260",
         "clip_url": "https://x.com/hockey_east/status/1371223894565216260",
         "handle": "hockey_east",
@@ -7135,21 +7027,6 @@
       }
     ],
     "2021-02-28": [
-      {
-        "post_id": "1366215545113124864",
-        "clip_url": "https://x.com/GoNUmhockey/status/1366215545113124864",
-        "handle": "GoNUmhockey",
-        "text": "🚨MCDONOUGH🚨\n\nCaps off a great February with 7 goals, 4 assists and a shootout game winner!\n\n#HowlinHuskies 3/3 in shootouts this season! https://t.co/DDg78OQEKT",
-        "date_posted": "Mon Mar 01 02:35:43 +0000 2021",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1366215248689029121/img/fcxKtI7HcsjCLAAG.jpg",
-        "likes": 116,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Aidan McDonough",
-        "matched_period": "2nd",
-        "matched_time": "03:43"
-      },
       {
         "post_id": "1366190996589998080",
         "clip_url": "https://x.com/GoNUmhockey/status/1366190996589998080",
@@ -7242,21 +7119,6 @@
     ],
     "2021-02-20": [
       {
-        "post_id": "1363269975813672962",
-        "clip_url": "https://x.com/GoNUmhockey/status/1363269975813672962",
-        "handle": "GoNUmhockey",
-        "text": "🚨OUTZEN🚨\n\nHis first career goal and point on the deflection from a Spott shot from the point...2-0 #HowlinHuskies https://t.co/ZoUenf1Sdo",
-        "date_posted": "Sat Feb 20 23:31:05 +0000 2021",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1363269541812346880/img/sb8ziSHDNVUvHmLH.jpg",
-        "likes": 20,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Spott",
-        "matched_period": "1st",
-        "matched_time": "11:42"
-      },
-      {
         "post_id": "1363266942333685763",
         "clip_url": "https://x.com/GoNUmhockey/status/1363266942333685763",
         "handle": "GoNUmhockey",
@@ -7270,6 +7132,21 @@
         "matched_scorer": "Michael Kesselring",
         "matched_period": "1st",
         "matched_time": "07:25"
+      },
+      {
+        "post_id": "1363269975813672962",
+        "clip_url": "https://x.com/GoNUmhockey/status/1363269975813672962",
+        "handle": "GoNUmhockey",
+        "text": "🚨OUTZEN🚨\n\nHis first career goal and point on the deflection from a Spott shot from the point...2-0 #HowlinHuskies https://t.co/ZoUenf1Sdo",
+        "date_posted": "Sat Feb 20 23:31:05 +0000 2021",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1363269541812346880/img/sb8ziSHDNVUvHmLH.jpg",
+        "likes": 20,
+        "views": 0,
+        "priority": 100,
+        "matched_scorer": "Tyler Spott",
+        "matched_period": "1st",
+        "matched_time": "11:42"
       },
       {
         "post_id": "1363284408774529024",
@@ -7301,21 +7178,6 @@
     ],
     "2021-02-13": [
       {
-        "post_id": "1360759617723142149",
-        "clip_url": "https://x.com/GoNUmhockey/status/1360759617723142149",
-        "handle": "GoNUmhockey",
-        "text": "🚨MCDONOUGH!!🚨\n\nAidan McDonough scores his 2nd goal of the game and 8th goal of the season, giving the #HowlinHuskies a 5-4 lead with 3 minutes left in the 3rd!! https://t.co/apDzeyRYhu",
-        "date_posted": "Sun Feb 14 01:15:49 +0000 2021",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1360759075508682752/img/tO06w3bUO2U3HJ7e.jpg",
-        "likes": 22,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Aidan McDonough",
-        "matched_period": "3rd",
-        "matched_time": "16:03"
-      },
-      {
         "post_id": "1360740223857004544",
         "clip_url": "https://x.com/GoNUmhockey/status/1360740223857004544",
         "handle": "GoNUmhockey",
@@ -7329,6 +7191,21 @@
         "matched_scorer": "Michael Kesselring",
         "matched_period": "2nd",
         "matched_time": "00:18"
+      },
+      {
+        "post_id": "1360759617723142149",
+        "clip_url": "https://x.com/GoNUmhockey/status/1360759617723142149",
+        "handle": "GoNUmhockey",
+        "text": "🚨MCDONOUGH!!🚨\n\nAidan McDonough scores his 2nd goal of the game and 8th goal of the season, giving the #HowlinHuskies a 5-4 lead with 3 minutes left in the 3rd!! https://t.co/apDzeyRYhu",
+        "date_posted": "Sun Feb 14 01:15:49 +0000 2021",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1360759075508682752/img/tO06w3bUO2U3HJ7e.jpg",
+        "likes": 22,
+        "views": 0,
+        "priority": 100,
+        "matched_scorer": "Aidan McDonough",
+        "matched_period": "3rd",
+        "matched_time": "16:03"
       },
       {
         "post_id": "1360730227085778948",
@@ -7393,21 +7270,6 @@
         "matched_time": "10:15"
       },
       {
-        "post_id": "1360411937817862147",
-        "clip_url": "https://x.com/GoNUmhockey/status/1360411937817862147",
-        "handle": "GoNUmhockey",
-        "text": "🚨KESSELRING AGAIN🚨\n\nKesselring on the PP for his second goal of the night and third of season! Dylan Jackson with the helper\n\n6-2 NU | 3rd\n\n#HowlinHuskies https://t.co/fw68UXlGBS",
-        "date_posted": "Sat Feb 13 02:14:15 +0000 2021",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1360411623043702784/img/ZQv-g7RRrbbg1k47.jpg",
-        "likes": 36,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Michael Kesselring",
-        "matched_period": "3rd",
-        "matched_time": "14:49"
-      },
-      {
         "post_id": "1360397382899228676",
         "clip_url": "https://x.com/GoNUmhockey/status/1360397382899228676",
         "handle": "GoNUmhockey",
@@ -7421,6 +7283,21 @@
         "matched_scorer": "Michael Kesselring",
         "matched_period": "2nd",
         "matched_time": "15:12"
+      },
+      {
+        "post_id": "1360411937817862147",
+        "clip_url": "https://x.com/GoNUmhockey/status/1360411937817862147",
+        "handle": "GoNUmhockey",
+        "text": "🚨KESSELRING AGAIN🚨\n\nKesselring on the PP for his second goal of the night and third of season! Dylan Jackson with the helper\n\n6-2 NU | 3rd\n\n#HowlinHuskies https://t.co/fw68UXlGBS",
+        "date_posted": "Sat Feb 13 02:14:15 +0000 2021",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1360411623043702784/img/ZQv-g7RRrbbg1k47.jpg",
+        "likes": 36,
+        "views": 0,
+        "priority": 100,
+        "matched_scorer": "Michael Kesselring",
+        "matched_period": "3rd",
+        "matched_time": "14:49"
       },
       {
         "post_id": "1360398407391563779",
@@ -7643,18 +7520,6 @@
         "matched_scorer": "Ty Jackson",
         "matched_period": "3rd",
         "matched_time": "11:32"
-      },
-      {
-        "post_id": "1349508441119870984",
-        "clip_url": "https://x.com/GoNUmhockey/status/1349508441119870984",
-        "handle": "GoNUmhockey",
-        "text": "The #HowlinHuskies continue to apply the pressure looking for that 2nd goal! https://t.co/doRqPxHPVa",
-        "date_posted": "Thu Jan 14 00:07:39 +0000 2021",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1349508355602038784/img/uSPDu7OepV4xm507.jpg",
-        "likes": 3,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2021-01-10": [
@@ -7859,18 +7724,6 @@
     ],
     "2020-12-27": [
       {
-        "post_id": "1343383597840011265",
-        "clip_url": "https://x.com/GoNUmhockey/status/1343383597840011265",
-        "handle": "GoNUmhockey",
-        "text": "🚨GUNNARWOLFE FONTAINE🚨\n\nShootout goal earning the Huskies an extra point tonight‼️\n\n#HowlinHuskies https://t.co/JXw0kbcPLV",
-        "date_posted": "Mon Dec 28 02:29:43 +0000 2020",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1343383372555382784/img/jC1J4K4qYZ4BbjsO.jpg",
-        "likes": 124,
-        "views": 0,
-        "priority": 100
-      },
-      {
         "post_id": "1343372476580028416",
         "clip_url": "https://x.com/GoNUmhockey/status/1343372476580028416",
         "handle": "GoNUmhockey",
@@ -7972,18 +7825,6 @@
         "clip_type": "save",
         "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1340392362569203712/img/Xrmhz89nSN3FfHiS.jpg",
         "likes": 38,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1340394368365051905",
-        "clip_url": "https://x.com/GoNUmhockey/status/1340394368365051905",
-        "handle": "GoNUmhockey",
-        "text": "🚨DUNZO with the Shootout goal, Murphy with some sweet saves...#HowlinHuskies win 4-3 🚨 https://t.co/S6tkEtb5wG",
-        "date_posted": "Sat Dec 19 20:31:35 +0000 2020",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1340394028903268352/img/ubM-5ez3lCqdgqUn.jpg",
-        "likes": 35,
         "views": 0,
         "priority": 100
       },
@@ -8157,21 +7998,6 @@
         "matched_time": "05:53"
       },
       {
-        "post_id": "1337917955787481089",
-        "clip_url": "https://x.com/GoNUmhockey/status/1337917955787481089",
-        "handle": "GoNUmhockey",
-        "text": "🚨SHEA🚨\n\nNeil Shea with his second career goal, Agriogianis with his first career assist, second career point, Spott with his first career assist and second career point...\n\n6-0 #HowlinHuskies https://t.co/J9QnHHkkOG",
-        "date_posted": "Sun Dec 13 00:31:12 +0000 2020",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1337917204327661568/img/jMxv3i_Ozg9fDFYA.jpg",
-        "likes": 32,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Neil Shea",
-        "matched_period": "2nd",
-        "matched_time": "11:15"
-      },
-      {
         "post_id": "1337911501609287680",
         "clip_url": "https://x.com/GoNUmhockey/status/1337911501609287680",
         "handle": "GoNUmhockey",
@@ -8185,6 +8011,21 @@
         "matched_scorer": "Zach Solow",
         "matched_period": "2nd",
         "matched_time": "03:03"
+      },
+      {
+        "post_id": "1337917955787481089",
+        "clip_url": "https://x.com/GoNUmhockey/status/1337917955787481089",
+        "handle": "GoNUmhockey",
+        "text": "🚨SHEA🚨\n\nNeil Shea with his second career goal, Agriogianis with his first career assist, second career point, Spott with his first career assist and second career point...\n\n6-0 #HowlinHuskies https://t.co/J9QnHHkkOG",
+        "date_posted": "Sun Dec 13 00:31:12 +0000 2020",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1337917204327661568/img/jMxv3i_Ozg9fDFYA.jpg",
+        "likes": 32,
+        "views": 0,
+        "priority": 100,
+        "matched_scorer": "Neil Shea",
+        "matched_period": "2nd",
+        "matched_time": "11:15"
       },
       {
         "post_id": "1337935559281451008",
@@ -8706,18 +8547,6 @@
         "matched_time": "18:42"
       },
       {
-        "post_id": "1214399400841076736",
-        "clip_url": "https://x.com/GoNUmhockey/status/1214399400841076736",
-        "handle": "GoNUmhockey",
-        "text": "Mondays are better with a little #CawlidgeHawkey 🚨\n\nThe #HowlinHuskies secured the win over Bentley tonight thanks to some late-game heroics from Filipe &amp; Solow, who scored back-to-back third period goals to earn the 4-2 victory!\n \n🔗: https://t.co/dY11tG42FL https://t.co/gOSb",
-        "date_posted": "Tue Jan 07 04:12:34 +0000 2020",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1214399129310261248/pu/img/JqDjGz4J_aN_qg8I.jpg",
-        "likes": 26,
-        "views": 0,
-        "priority": 100
-      },
-      {
         "post_id": "1214353771372744706",
         "clip_url": "https://x.com/GoNUmhockey/status/1214353771372744706",
         "handle": "GoNUmhockey",
@@ -9096,21 +8925,6 @@
         "matched_time": "13:32"
       },
       {
-        "post_id": "1198234419510816770",
-        "clip_url": "https://x.com/GoNUmhockey/status/1198234419510816770",
-        "handle": "GoNUmhockey",
-        "text": "Best ways to wake up: \n\n1. On a game day \n2. On #SCTop10 👀\n\nZach Solow’s home run goal lands the No. 8️⃣ spot on SportsCenter!\n\n#HowlinHuskies https://t.co/qJ9gdGIHrg",
-        "date_posted": "Sat Nov 23 13:38:42 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1198234343203885056/pu/img/g5eYamwQ2wHWibtl.jpg",
-        "likes": 110,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "3rd",
-        "matched_time": "15:47"
-      },
-      {
         "post_id": "1198421487650131968",
         "clip_url": "https://x.com/GoNUmhockey/status/1198421487650131968",
         "handle": "GoNUmhockey",
@@ -9149,7 +8963,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/EKBRmVvVAAAgaRU.jpg",
         "likes": 311,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Tyler Madden",
+        "matched_period": "2nd",
+        "matched_time": "07:52"
       },
       {
         "post_id": "1198032609227337728",
@@ -9206,10 +9023,7 @@
         "thumbnail_url": "https://pbs.twimg.com/media/EKBEerfU0AAR0wk.jpg",
         "likes": 31,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "2nd",
-        "matched_time": "07:52"
+        "priority": 100
       },
       {
         "post_id": "1198046167206023168",
@@ -9383,38 +9197,6 @@
         "matched_time": "16:11"
       }
     ],
-    "2019-10-19": [
-      {
-        "post_id": "1185760186079694848",
-        "clip_url": "https://x.com/GoNUmhockey/status/1185760186079694848",
-        "handle": "GoNUmhockey",
-        "text": "Tyler Madden (🚨🚨) led the way for the No. 14 #HowlinHuskies on Saturday night, despite NU settling for the 2-2 tie against Holy Cross.\n\n💻 | https://t.co/Ou793Cslmr https://t.co/vjxTYf4m6E",
-        "date_posted": "Sun Oct 20 03:30:33 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1185758573009068032/pu/img/FbIOQ6l5r1qNCnKO.jpg",
-        "likes": 30,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "2nd",
-        "matched_time": "17:05"
-      },
-      {
-        "post_id": "1185744784868163584",
-        "clip_url": "https://x.com/GoNUmhockey/status/1185744784868163584",
-        "handle": "GoNUmhockey",
-        "text": "📹 | “If we could play like [we did during the third period] the whole game, we would have won.”\n\nTyler Madden accounted for both #HowlinHuskies goals on Saturday - his first and second of the 2019-20 season. https://t.co/Z36gwLZlIK",
-        "date_posted": "Sun Oct 20 02:29:21 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1185744577958948864/pu/img/fpG9JTl3AVewgA66.jpg",
-        "likes": 18,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "3rd",
-        "matched_time": "01:12"
-      }
-    ],
     "2019-10-12": [
       {
         "post_id": "1183139520696311808",
@@ -9505,60 +9287,6 @@
         "likes": 11,
         "views": 0,
         "priority": 100
-      },
-      {
-        "post_id": "1109220768456400896",
-        "clip_url": "https://x.com/GoNUmhockey/status/1109220768456400896",
-        "handle": "GoNUmhockey",
-        "text": "The looks. Holy smokes the looks on that PP\n\n#HowlinHuskies https://t.co/asz2gCHtx8",
-        "date_posted": "Fri Mar 22 22:30:14 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/D2S-Z8VUYAEohOr.jpg",
-        "likes": 8,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1109214101610225664",
-        "clip_url": "https://x.com/GoNUmhockey/status/1109214101610225664",
-        "handle": "GoNUmhockey",
-        "text": "GRIFF ON THE REBOUND! The call on the ice is a goal, but the officials will take another look\n\n#HowlinHuskies https://t.co/m1tcbzoNUs",
-        "date_posted": "Fri Mar 22 22:03:44 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/D2S4V6eUkAAfZyz.jpg",
-        "likes": 6,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1109227208143306752",
-        "clip_url": "https://x.com/GoNUmhockey/status/1109227208143306752",
-        "handle": "GoNUmhockey",
-        "text": "Madden wheeeeeels and whips - that didn't miss by much.\n\n#HowlinHuskies https://t.co/cDyxGGLFbO",
-        "date_posted": "Fri Mar 22 22:55:49 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/D2TEQ0KVYAAc4qB.jpg",
-        "likes": 6,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "3rd",
-        "matched_time": "00:16"
-      },
-      {
-        "post_id": "1109219828810682368",
-        "clip_url": "https://x.com/GoNUmhockey/status/1109219828810682368",
-        "handle": "GoNUmhockey",
-        "text": "Oettinger with his best of the night, robbing Solow\n\n#HowlinHuskies https://t.co/jrWmCJRAiD",
-        "date_posted": "Fri Mar 22 22:26:30 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/D2S9jPbUYAA1ph_.jpg",
-        "likes": 4,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "OT",
-        "matched_time": "15:44"
       }
     ],
     "2019-03-16": [
@@ -9588,21 +9316,6 @@
         "likes": 11,
         "views": 0,
         "priority": 100
-      },
-      {
-        "post_id": "1107064072418131968",
-        "clip_url": "https://x.com/GoNUmhockey/status/1107064072418131968",
-        "handle": "GoNUmhockey",
-        "text": "There's the puck movement we've been looking for! Davies with the Grade-A chance on the PP\n\n#HowlinHuskies https://t.co/7Op99uVfaL",
-        "date_posted": "Sat Mar 16 23:40:17 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/D10U5vLUwAAtSfN.jpg",
-        "likes": 5,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Brandon Hawkins",
-        "matched_period": "2nd",
-        "matched_time": "00:10"
       }
     ],
     "2019-03-15": [
@@ -9632,21 +9345,6 @@
         "matched_scorer": "Tyler Madden",
         "matched_period": "2nd",
         "matched_time": "08:29"
-      },
-      {
-        "post_id": "1106701634069905408",
-        "clip_url": "https://x.com/GoNUmhockey/status/1106701634069905408",
-        "handle": "GoNUmhockey",
-        "text": "After review: NO GOAL!\n\nThe officials rule that Tralmaks kicked it in. We saw, now you can too.\n\n#HowlinHuskies https://t.co/LBJv0EBBok",
-        "date_posted": "Fri Mar 15 23:40:05 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/D1vLRDYUcAE7Edl.jpg",
-        "likes": 8,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Austin Goldstein",
-        "matched_period": "OT",
-        "matched_time": "04:15"
       }
     ],
     "2019-02-16": [
@@ -9676,18 +9374,6 @@
         "matched_scorer": "Lincoln Griffin",
         "matched_period": "1st",
         "matched_time": "00:56"
-      },
-      {
-        "post_id": "1096949646750957568",
-        "clip_url": "https://x.com/GoNUmhockey/status/1096949646750957568",
-        "handle": "GoNUmhockey",
-        "text": "#HowlinHuskies lead 2-1 with 14 minutes left in regulation as Plevy nearly finds Selanne at the far post https://t.co/a4t3sXh7Ls",
-        "date_posted": "Sun Feb 17 01:49:10 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/Dzkl4ocU0AAEIMF.jpg",
-        "likes": 9,
-        "views": 0,
-        "priority": 100
       },
       {
         "post_id": "1096935290944466944",
@@ -9740,7 +9426,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DzfdMrMVYAAzXz8.jpg",
         "likes": 22,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Matt Filipe",
+        "matched_period": "3rd",
+        "matched_time": "04:21"
       },
       {
         "post_id": "1096566371557638144",
@@ -9751,33 +9440,6 @@
         "clip_type": "save",
         "thumbnail_url": "https://pbs.twimg.com/media/DzfJTHbV4AA7ABQ.jpg",
         "likes": 14,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1096588809708302336",
-        "clip_url": "https://x.com/GoNUmhockey/status/1096588809708302336",
-        "handle": "GoNUmhockey",
-        "text": "Dump it in, chase it down, pass it back out, kill the penalty.\n\nLincoln Griffin, ladies and gentlemen\n\n#HowlinHuskies https://t.co/t08a5rKnXl",
-        "date_posted": "Sat Feb 16 01:55:20 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DzfdtJRV4AEzWzB.jpg",
-        "likes": 14,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Lincoln Griffin",
-        "matched_period": "3rd",
-        "matched_time": "18:52"
-      },
-      {
-        "post_id": "1096591917456879616",
-        "clip_url": "https://x.com/GoNUmhockey/status/1096591917456879616",
-        "handle": "GoNUmhockey",
-        "text": "Davies indirect to Schule ...... saved.\n\n#HowlinHuskies lead 2-1 with four minutes left https://t.co/xeYbazVBm0",
-        "date_posted": "Sat Feb 16 02:07:41 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DzfgiEMU8AAAjLW.jpg",
-        "likes": 8,
         "views": 0,
         "priority": 100
       },
@@ -9795,36 +9457,6 @@
         "matched_scorer": "Ryan Shea",
         "matched_period": "2nd",
         "matched_time": "13:33"
-      },
-      {
-        "post_id": "1096574908060987398",
-        "clip_url": "https://x.com/GoNUmhockey/status/1096574908060987398",
-        "handle": "GoNUmhockey",
-        "text": "Best look on the PP came here, but the Catamounts dodge a bullet and return to full strength | #HowlinHuskies https://t.co/G52Nbwpjb0",
-        "date_posted": "Sat Feb 16 01:00:06 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DzfRD68VYAAEVzv.jpg",
-        "likes": 5,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Lincoln Griffin",
-        "matched_period": "3rd",
-        "matched_time": "18:52"
-      },
-      {
-        "post_id": "1096586480548438016",
-        "clip_url": "https://x.com/GoNUmhockey/status/1096586480548438016",
-        "handle": "GoNUmhockey",
-        "text": "Filipe and Lerario play catch, but Lekkas gobbles up the shot from Matty early in the third\n\n#HowlinHuskies https://t.co/1dolCNHdTp",
-        "date_posted": "Sat Feb 16 01:46:05 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/Dzfblh_UcAAbp5j.jpg",
-        "likes": 5,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Matt Filipe",
-        "matched_period": "3rd",
-        "matched_time": "04:21"
       }
     ],
     "2019-02-11": [
@@ -9892,53 +9524,14 @@
         "priority": 100
       },
       {
-        "post_id": "1095123689710874624",
-        "clip_url": "https://x.com/GoNUmhockey/status/1095123689710874624",
-        "handle": "GoNUmhockey",
-        "text": "BC thinks its taken the lead, but the call on the ice is no goal. Officials taking a second look.\n\nSee for yourselves:\n\n#Beanpot | #HowlinHuskies https://t.co/fW7GDNrYse",
-        "date_posted": "Tue Feb 12 00:53:28 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DzKpL9wUcAAIT8C.jpg",
-        "likes": 20,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1095136285432270849",
-        "clip_url": "https://x.com/GoNUmhockey/status/1095136285432270849",
-        "handle": "GoNUmhockey",
-        "text": "Stop bouncing, puck!\n\nThomson nearly buries his first collegiate goal in the final seconds of the power play\n\n#Beanpot | #HowlinHuskies https://t.co/l236q7VmxJ",
-        "date_posted": "Tue Feb 12 01:43:31 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DzK0pEXUYAATGFc.jpg",
-        "likes": 17,
-        "views": 0,
-        "priority": 100
-      },
-      {
         "post_id": "1095141453058076673",
         "clip_url": "https://x.com/GoNUmhockey/status/1095141453058076673",
         "handle": "GoNUmhockey",
         "text": "You will get no rebound and like it. #HowlinHuskies back to full strength with a 1-0 lead and eight minutes left in the second #Beanpot https://t.co/hmVHG0IYXM",
         "date_posted": "Tue Feb 12 02:04:03 +0000 2019",
-        "clip_type": "goal",
+        "clip_type": "save",
         "thumbnail_url": "https://pbs.twimg.com/media/DzK5VtzUUAAg8Fn.jpg",
         "likes": 15,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Patrick Schule",
-        "matched_period": "2nd",
-        "matched_time": "17:54"
-      },
-      {
-        "post_id": "1095135840483696641",
-        "clip_url": "https://x.com/GoNUmhockey/status/1095135840483696641",
-        "handle": "GoNUmhockey",
-        "text": "Good chance early on for the #HowlinHuskies, and it results in a slashing call on Wahlstrom. NU to the power play!\n\n#Beanpot https://t.co/ZKYjovvyVh",
-        "date_posted": "Tue Feb 12 01:41:45 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DzK0POzU8AAG1n2.jpg",
-        "likes": 12,
         "views": 0,
         "priority": 100
       },
@@ -9983,7 +9576,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DynUPHbV4AArURh.jpg",
         "likes": 549,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Tyler Madden",
+        "matched_period": "OT",
+        "matched_time": "00:51"
       },
       {
         "post_id": "1092601127885914112",
@@ -10012,7 +9608,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DyXX05mVAAEBA6t.jpg",
         "likes": 15,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Brandon Hawkins",
+        "matched_period": "3rd",
+        "matched_time": "08:24"
       },
       {
         "post_id": "1091499834895360000",
@@ -10023,83 +9622,6 @@
         "clip_type": "save",
         "thumbnail_url": "https://pbs.twimg.com/media/DyXJTzQU8AAGqTf.jpg",
         "likes": 7,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1091494419407073280",
-        "clip_url": "https://x.com/GoNUmhockey/status/1091494419407073280",
-        "handle": "GoNUmhockey",
-        "text": "Bang-bang chance there for the #HowlinHuskies as Hawkins redirects a shot before a Filipe bid on the rebound late in the frame https://t.co/u3boysjUOs",
-        "date_posted": "Sat Feb 02 00:32:03 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DyXEYnHU8AAoQ2b.jpg",
-        "likes": 3,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Brandon Hawkins",
-        "matched_period": "3rd",
-        "matched_time": "08:24"
-      },
-      {
-        "post_id": "1091491927399161856",
-        "clip_url": "https://x.com/GoNUmhockey/status/1091491927399161856",
-        "handle": "GoNUmhockey",
-        "text": "A River Hawk gets a stick on Kislin's pass, but Sheazo stays with it for the one-timer. 0-0 with eight minutes left in the first #HowlinHuskies https://t.co/LYEPhTadjg",
-        "date_posted": "Sat Feb 02 00:22:09 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DyXCHiVV4AAsEae.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1091501969959604224",
-        "clip_url": "https://x.com/GoNUmhockey/status/1091501969959604224",
-        "handle": "GoNUmhockey",
-        "text": "Mads jussssssssst misses going inside the right post on that rush. One minute left on the PP\n\n#HowlinHuskies https://t.co/jmKQyCNLOr",
-        "date_posted": "Sat Feb 02 01:02:03 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DyXLQJCV4AAlzuf.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1091503579767070721",
-        "clip_url": "https://x.com/GoNUmhockey/status/1091503579767070721",
-        "handle": "GoNUmhockey",
-        "text": "Hawk finds Jozy alone in the slot.... but Wall comes up with the save\n\n#HowlinHuskies https://t.co/zZJ0gPJfAB",
-        "date_posted": "Sat Feb 02 01:08:27 +0000 2019",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/DyXMtzBUcAEKRjN.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
-      }
-    ],
-    "2019-01-26": [
-      {
-        "post_id": "1089320862560354304",
-        "clip_url": "https://x.com/GoNUmhockey/status/1089320862560354304",
-        "handle": "GoNUmhockey",
-        "text": "Great look from Kislin to thread one across for a one-timer, but Hawkey's there. 1-0 Providence with 3:30 left in the first\n\n#HowlinHuskies https://t.co/Z3WUs6osoZ",
-        "date_posted": "Sun Jan 27 00:35:06 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/Dx4Li8oUYAA6DUP.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1089342634475180032",
-        "clip_url": "https://x.com/GoNUmhockey/status/1089342634475180032",
-        "handle": "GoNUmhockey",
-        "text": "Hayden Hawkey's up to 30 saves on the night after seeing this redirection from the point. #HowlinHuskies trail, 2-0, with 11 minutes left. https://t.co/pMtoHunFY5",
-        "date_posted": "Sun Jan 27 02:01:37 +0000 2019",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/Dx4fWRBUUAER__N.jpg",
-        "likes": 1,
         "views": 0,
         "priority": 100
       }
@@ -10119,21 +9641,24 @@
         "matched_scorer": "Ryan Shea",
         "matched_period": "1st",
         "matched_time": "02:45"
-      },
-      {
-        "post_id": "1088959117014650881",
-        "clip_url": "https://x.com/GoNUmhockey/status/1088959117014650881",
-        "handle": "GoNUmhockey",
-        "text": "Picks' shot from the slot catches the pipe before Kislin finds a shooting lane for a bid of his own in the final seconds of the #HowlinHuskies PP https://t.co/1jQuMyI9NS",
-        "date_posted": "Sat Jan 26 00:37:40 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DxzCiljVYAAPbeF.jpg",
-        "likes": 2,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2019-01-19": [
+      {
+        "post_id": "1086813669579603969",
+        "clip_url": "https://x.com/GoNUmhockey/status/1086813669579603969",
+        "handle": "GoNUmhockey",
+        "text": "No words.....\n\n#SCtop10 | #HowlinHuskies",
+        "date_posted": "Sun Jan 20 02:32:25 +0000 2019",
+        "clip_type": "goal",
+        "thumbnail_url": "https://pbs.twimg.com/media/DxUjRJsVYAE_YpM.jpg",
+        "likes": 326,
+        "views": 0,
+        "priority": 100,
+        "matched_scorer": "Tyler Madden",
+        "matched_period": "OT",
+        "matched_time": "01:12"
+      },
       {
         "post_id": "1086795002276020224",
         "clip_url": "https://x.com/GoNUmhockey/status/1086795002276020224",
@@ -10145,9 +9670,9 @@
         "likes": 67,
         "views": 0,
         "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "OT",
-        "matched_time": "01:12"
+        "matched_scorer": "Jeremy Davies",
+        "matched_period": "2nd",
+        "matched_time": "11:04"
       },
       {
         "post_id": "1086812236541087744",
@@ -10186,21 +9711,6 @@
         "priority": 100
       },
       {
-        "post_id": "1086792612630024192",
-        "clip_url": "https://x.com/GoNUmhockey/status/1086792612630024192",
-        "handle": "GoNUmhockey",
-        "text": "Big defensive play from Davies to break up Makar on a Minuteman rush. We're still scoreless with 12 minutes left in the second period.\n\n#HowlinHuskies https://t.co/uGJ48h6GxO",
-        "date_posted": "Sun Jan 20 01:08:45 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DxUQHbmUcAAmUW-.jpg",
-        "likes": 8,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Jeremy Davies",
-        "matched_period": "2nd",
-        "matched_time": "11:04"
-      },
-      {
         "post_id": "1086809908404572160",
         "clip_url": "https://x.com/GoNUmhockey/status/1086809908404572160",
         "handle": "GoNUmhockey",
@@ -10237,18 +9747,6 @@
         "clip_type": "save",
         "thumbnail_url": "https://pbs.twimg.com/media/DwMAGNuU0AESEUO.jpg",
         "likes": 6,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1081709292267294720",
-        "clip_url": "https://x.com/GoNUmhockey/status/1081709292267294720",
-        "handle": "GoNUmhockey",
-        "text": "Oh, so close for AJ. The rookie was inches away from his first collegiate tally, but we're still scoreless with 5:28 left in the first | #HowlinHuskies https://t.co/irKdxJTKXU",
-        "date_posted": "Sun Jan 06 00:29:27 +0000 2019",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DwMA3RQVsAAvg3d.jpg",
-        "likes": 4,
         "views": 0,
         "priority": 100
       },
@@ -10297,21 +9795,6 @@
         "matched_scorer": "Jeremy Davies",
         "matched_period": "1st",
         "matched_time": "05:49"
-      },
-      {
-        "post_id": "1071599543022686208",
-        "clip_url": "https://x.com/GoNUmhockey/status/1071599543022686208",
-        "handle": "GoNUmhockey",
-        "text": "Tyler Madden had a monster game for the #HowlinHuskies, finishing with a goal and three assists.\n\n@usahockey, he’s all yours! https://t.co/DBFuC9aUBl",
-        "date_posted": "Sun Dec 09 02:56:55 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1071599095985319937/pu/img/zTknYydsqjxQzCOk.jpg",
-        "likes": 16,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "3rd",
-        "matched_time": "18:43"
       },
       {
         "post_id": "1071566337422483457",
@@ -10364,11 +9847,14 @@
         "handle": "GoNUmhockey",
         "text": "Ok, highlights coming your way. Here's Williams' laser off a feed from Plevy 47 seconds into the third period that made it 3-1 .... \n\n#HowlinHuskies https://t.co/kBaGx1CkOz",
         "date_posted": "Sun Dec 09 01:55:19 +0000 2018",
-        "clip_type": "highlights",
+        "clip_type": "goal",
         "thumbnail_url": "https://pbs.twimg.com/media/Dt8IASsUcAANJrt.jpg",
         "likes": 6,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Eric Williams",
+        "matched_period": "3rd",
+        "matched_time": "00:47"
       },
       {
         "post_id": "1071557565933211648",
@@ -10383,46 +9869,16 @@
         "priority": 100
       },
       {
-        "post_id": "1071561875115008000",
-        "clip_url": "https://x.com/GoNUmhockey/status/1071561875115008000",
-        "handle": "GoNUmhockey",
-        "text": "The power play's over, but we're still up 1-0 thanks to this play from Hawkins on a Merrimack shorthanded bid | #HowlinHuskies https://t.co/8gAa9oTUEI",
-        "date_posted": "Sun Dec 09 00:27:14 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/Dt7z1pQUwAAMAE_.jpg",
-        "likes": 3,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Liam Pecararo",
-        "matched_period": "3rd",
-        "matched_time": "10:48"
-      },
-      {
         "post_id": "1071562474950807552",
         "clip_url": "https://x.com/GoNUmhockey/status/1071562474950807552",
         "handle": "GoNUmhockey",
         "text": "Cayden Primeau's also doing Cayden Primeau things so far, denying von Ungern-Sternberg on a breakaway in the final moments of the PP | #HowlinHuskies https://t.co/jJcqkQg5YM",
         "date_posted": "Sun Dec 09 00:29:37 +0000 2018",
-        "clip_type": "goal",
+        "clip_type": "save",
         "thumbnail_url": "https://pbs.twimg.com/media/Dt70YxEUUAAq7-F.jpg",
         "likes": 3,
         "views": 0,
         "priority": 100
-      },
-      {
-        "post_id": "1071570405394067456",
-        "clip_url": "https://x.com/GoNUmhockey/status/1071570405394067456",
-        "handle": "GoNUmhockey",
-        "text": "Captain Williams with an absolute missile off the left post following a face-off win. That didn't miss by much | #HowlinHuskies https://t.co/DRRQCD7RKA",
-        "date_posted": "Sun Dec 09 01:01:08 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/Dt77mURU4AAuw3V.jpg",
-        "likes": 2,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Eric Williams",
-        "matched_period": "3rd",
-        "matched_time": "00:47"
       }
     ],
     "2018-11-30": [
@@ -10466,7 +9922,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DtS2JFHVAAAtvPX.jpg",
         "likes": 12,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "John Picking",
+        "matched_period": "2nd",
+        "matched_time": "18:38"
       },
       {
         "post_id": "1068676608087646208",
@@ -10482,47 +9941,6 @@
         "matched_scorer": "John Picking",
         "matched_period": "2nd",
         "matched_time": "13:20"
-      }
-    ],
-    "2018-11-24": [
-      {
-        "post_id": "1066490436238209024",
-        "clip_url": "https://x.com/GoNUmhockey/status/1066490436238209024",
-        "handle": "GoNUmhockey",
-        "text": "Look at this sequence by Madden. First the big shot block on the PK to draw a call, then springing Filipe for the shorthanded bid. We'll play four-on-four\n\n#HowlinHuskies https://t.co/aeXnKKGnmp",
-        "date_posted": "Sun Nov 25 00:35:09 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DszvZNxUwAALEK4.jpg",
-        "likes": 13,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Tyler Madden",
-        "matched_period": "3rd",
-        "matched_time": "14:31"
-      },
-      {
-        "post_id": "1066509308257431552",
-        "clip_url": "https://x.com/GoNUmhockey/status/1066509308257431552",
-        "handle": "GoNUmhockey",
-        "text": "Jozy all aloneeeeeeeeeee, but Drackett with the big breakaway save early in the third period\n\n#HowlinHuskies https://t.co/xBg79Wrufq",
-        "date_posted": "Sun Nov 25 01:50:08 +0000 2018",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/Ds0AjwUVsAE_zvy.jpg",
-        "likes": 2,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1066503367067762688",
-        "clip_url": "https://x.com/GoNUmhockey/status/1066503367067762688",
-        "handle": "GoNUmhockey",
-        "text": "Plevy goes hard to the net in search of the tying goal late in the second period. RIT still leads it, 3-2 #HowlinHuskies https://t.co/1JvRS3y9dw",
-        "date_posted": "Sun Nov 25 01:26:32 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/Dsz7J6EU8AAtGWs.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2018-11-10": [
@@ -10554,7 +9972,7 @@
         "priority": 100,
         "matched_scorer": "Grant Jozefek",
         "matched_period": "3rd",
-        "matched_time": "03:57"
+        "matched_time": "01:40"
       },
       {
         "post_id": "1061440925879037953",
@@ -10569,7 +9987,7 @@
         "priority": 100,
         "matched_scorer": "Grant Jozefek",
         "matched_period": "3rd",
-        "matched_time": "01:40"
+        "matched_time": "03:57"
       },
       {
         "post_id": "1061443437638049793",
@@ -10585,30 +10003,6 @@
         "matched_scorer": "Tyler Madden",
         "matched_period": "3rd",
         "matched_time": "15:32"
-      },
-      {
-        "post_id": "1061424706190856193",
-        "clip_url": "https://x.com/GoNUmhockey/status/1061424706190856193",
-        "handle": "GoNUmhockey",
-        "text": "Paddy flies down the right side for a chance on Hernberg, but the netminder pounces on the rebound. We're tied at one five minutes into the second period.\n\n#HowlinHuskies https://t.co/iFVafqzyqW",
-        "date_posted": "Sun Nov 11 01:05:44 +0000 2018",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/DrrwI0eVYAA0uTK.jpg",
-        "likes": 5,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1061423674685775872",
-        "clip_url": "https://x.com/GoNUmhockey/status/1061423674685775872",
-        "handle": "GoNUmhockey",
-        "text": "That was quite the scene in the blue paint. Officials originally called it a goal, but after reviewed we are still tied at one #HowlinHuskies https://t.co/EpSvIAYOwi",
-        "date_posted": "Sun Nov 11 01:01:39 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DrrvM0KU4AAwXpA.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2018-11-09": [
@@ -10643,18 +10037,6 @@
         "matched_time": "11:17"
       },
       {
-        "post_id": "1061063744699064320",
-        "clip_url": "https://x.com/GoNUmhockey/status/1061063744699064320",
-        "handle": "GoNUmhockey",
-        "text": "Griff is hauled down, and we've got a PENALTY SHOT coming up!\n\n#HowlinHuskies https://t.co/FQszvKsazD",
-        "date_posted": "Sat Nov 10 01:11:25 +0000 2018",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/Drmn2NbVAAA15Rj.jpg",
-        "likes": 8,
-        "views": 0,
-        "priority": 100
-      },
-      {
         "post_id": "1061066259326894082",
         "clip_url": "https://x.com/GoNUmhockey/status/1061066259326894082",
         "handle": "GoNUmhockey",
@@ -10664,70 +10046,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DrmqImLU4AEug_k.jpg",
         "likes": 6,
         "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1061051045118324737",
-        "clip_url": "https://x.com/GoNUmhockey/status/1061051045118324737",
-        "handle": "GoNUmhockey",
-        "text": "Things starting to open up a bit here as Williams finds Schule for a one-timer from the right dot | #HowlinHuskies https://t.co/ILkisf5Q0R",
-        "date_posted": "Sat Nov 10 00:20:57 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DrmcTBCUcAEqqxG.jpg",
-        "likes": 5,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1061064889819484162",
-        "clip_url": "https://x.com/GoNUmhockey/status/1061064889819484162",
-        "handle": "GoNUmhockey",
-        "text": "The first #HowlinHuskies penalty shot since 2014 rings off the iron. We're still down 1-0 midway through the game https://t.co/yKrQHCLJ5t",
-        "date_posted": "Sat Nov 10 01:15:58 +0000 2018",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/Drmo43VVAAEMuPY.jpg",
-        "likes": 5,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1061050723306065920",
-        "clip_url": "https://x.com/GoNUmhockey/status/1061050723306065920",
-        "handle": "GoNUmhockey",
-        "text": "Beauty of a feed by Davies to find Filipe down low for a chance on Huska. We're scoreless midway through the opening frame | #HowlinHuskies https://t.co/BGIKNKRTaU",
-        "date_posted": "Sat Nov 10 00:19:40 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DrmcATnVAAAwDaK.jpg",
-        "likes": 4,
-        "views": 0,
         "priority": 100,
         "matched_scorer": "Jeremy Davies",
         "matched_period": "2nd",
         "matched_time": "09:07"
-      },
-      {
-        "post_id": "1061062113504817152",
-        "clip_url": "https://x.com/GoNUmhockey/status/1061062113504817152",
-        "handle": "GoNUmhockey",
-        "text": "Adam Huska came to play tonight. He robs Griffin on the doorstep just as the NU power play had expired #HowlinHuskies https://t.co/CQF8lJoKio",
-        "date_posted": "Sat Nov 10 01:04:56 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DrmmW44UcAAP3Kc.jpg",
-        "likes": 3,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1061074777736007680",
-        "clip_url": "https://x.com/GoNUmhockey/status/1061074777736007680",
-        "handle": "GoNUmhockey",
-        "text": "#HowlinHuskies buzzing to start the third period in search of the tying goal https://t.co/qGL50vg1c8",
-        "date_posted": "Sat Nov 10 01:55:15 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/Drmx4bkUwAAqxvZ.jpg",
-        "likes": 2,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2018-11-01": [
@@ -10809,7 +10131,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DqjpWQSWwAAMVYA.jpg",
         "likes": 17,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Grant Jozefek",
+        "matched_period": "3rd",
+        "matched_time": "13:35"
       },
       {
         "post_id": "1056342967126908928",
@@ -10825,60 +10150,6 @@
         "matched_scorer": "Eric Williams",
         "matched_period": "2nd",
         "matched_time": "18:22"
-      },
-      {
-        "post_id": "1056348144701566982",
-        "clip_url": "https://x.com/GoNUmhockey/status/1056348144701566982",
-        "handle": "GoNUmhockey",
-        "text": "Griff goes airborne trying to bury that one for the go-ahead goal #HowlinHuskies https://t.co/QI2vaCoxAw",
-        "date_posted": "Sun Oct 28 00:53:18 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DqjnCKcXQAAAgNo.jpg",
-        "likes": 3,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Biagio Lerario",
-        "matched_period": "3rd",
-        "matched_time": "01:38"
-      },
-      {
-        "post_id": "1056339074896691200",
-        "clip_url": "https://x.com/GoNUmhockey/status/1056339074896691200",
-        "handle": "GoNUmhockey",
-        "text": "Schule tries to keep his hot streak going after the SCSU goal, but Smith is there\n\n#HowlinHuskies https://t.co/BPVd8q51a7",
-        "date_posted": "Sun Oct 28 00:17:15 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DqjeyNTW4AISwRG.jpg",
-        "likes": 2,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1056334399707406336",
-        "clip_url": "https://x.com/GoNUmhockey/status/1056334399707406336",
-        "handle": "GoNUmhockey",
-        "text": "Strrrrretch pass from Davies up to Jozefek early in the second, but the junior loses his footing during the 1-on-2 | #HowlinHuskies https://t.co/ozPXyE23Dz",
-        "date_posted": "Sat Oct 27 23:58:41 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DqjaiDRXgAAF-3d.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Grant Jozefek",
-        "matched_period": "3rd",
-        "matched_time": "13:35"
-      },
-      {
-        "post_id": "1056347565275328512",
-        "clip_url": "https://x.com/GoNUmhockey/status/1056347565275328512",
-        "handle": "GoNUmhockey",
-        "text": "The call on the ice is overturned. No goal, and we're still tied at two with 13:19 to go in regulation | #HowlinHuskies https://t.co/Orha2sPci0",
-        "date_posted": "Sun Oct 28 00:51:00 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DqjmXtaWkAEFJ0l.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2018-10-26": [
@@ -10919,19 +10190,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DqejU0MX4AE1pwk.jpg",
         "likes": 8,
         "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "1055973694504194048",
-        "clip_url": "https://x.com/GoNUmhockey/status/1055973694504194048",
-        "handle": "GoNUmhockey",
-        "text": "Heck of a feed from Madden to Griffin, but somehow Wall closes the pads in time to make the save | #HowlinHuskies https://t.co/jbx7agmBBv",
-        "date_posted": "Sat Oct 27 00:05:22 +0000 2018",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/DqeSeSGXQAYh3I-.jpg",
-        "likes": 5,
-        "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Patrick Schule",
+        "matched_period": "3rd",
+        "matched_time": "17:03"
       },
       {
         "post_id": "1055973378459201536",
@@ -11024,21 +10286,6 @@
     ],
     "2018-03-24": [
       {
-        "post_id": "977206677245169665",
-        "clip_url": "https://x.com/GoNUmhockey/status/977206677245169665",
-        "handle": "GoNUmhockey",
-        "text": "Let Dylan Sikura's teammates tell you why you should vote for him for the @HobeyBakerAward. Voting closes on Sunday, so head to https://t.co/oMbjISXkim now!\n\n#HowlinHuskies | #OurTime https://t.co/0GvVnlpqG9",
-        "date_posted": "Fri Mar 23 15:33:22 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/977201772392599553/pu/img/gtilrd1bM7CqDtGw.jpg",
-        "likes": 42,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Dylan Sikura",
-        "matched_period": "2nd",
-        "matched_time": "18:04"
-      },
-      {
         "post_id": "977680648336035840",
         "clip_url": "https://x.com/GoNUmhockey/status/977680648336035840",
         "handle": "GoNUmhockey",
@@ -11052,23 +10299,6 @@
         "matched_scorer": "Eric Williams",
         "matched_period": "3rd",
         "matched_time": "12:01"
-      }
-    ],
-    "2018-03-16": [
-      {
-        "post_id": "974708667357462530",
-        "clip_url": "https://x.com/GoNUmhockey/status/974708667357462530",
-        "handle": "GoNUmhockey",
-        "text": "It's after 2 p.m., so you should've already voted for Adam Gaudette or Dylan Sikura for the @HobeyBakerAward by now. \n\nBut if you haven't, head to https://t.co/5sUYRbBvLC right now, and here's why:\n\n#HowlinHuskies | #OurTime https://t.co/5CST2thyb8",
-        "date_posted": "Fri Mar 16 18:07:10 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/974708370425827328/pu/img/xTv5I8nLeH0R0_RN.jpg",
-        "likes": 22,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Dylan Sikura",
-        "matched_period": "2nd",
-        "matched_time": "18:06"
       }
     ],
     "2018-03-10": [
@@ -11174,7 +10404,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DX5Qbb4VAAAUi9S.jpg",
         "likes": 50,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Dylan Sikura",
+        "matched_period": "3rd",
+        "matched_time": "13:48"
       },
       {
         "post_id": "972288200268955649",
@@ -11304,7 +10537,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DVEpdSqU8AI9G1P.jpg",
         "likes": 47,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Nolan Stevens",
+        "matched_period": "2nd",
+        "matched_time": "00:55"
       },
       {
         "post_id": "959631846865715200",
@@ -11315,57 +10551,6 @@
         "clip_type": "save",
         "thumbnail_url": "https://pbs.twimg.com/media/DVFMElbVoAAmXSl.jpg",
         "likes": 5,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "959584873043312640",
-        "clip_url": "https://x.com/GoNUmhockey/status/959584873043312640",
-        "handle": "GoNUmhockey",
-        "text": "Gaudette gets loose atop the circle and whistles one in on Tirone, who's able to cover as Stevens bears down in the crease #GoNU https://t.co/k7ogDR2ECZ",
-        "date_posted": "Sat Feb 03 00:30:36 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DVEhWfJU8AYEDf0.jpg",
-        "likes": 4,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Nolan Stevens",
-        "matched_period": "2nd",
-        "matched_time": "00:55"
-      },
-      {
-        "post_id": "959586569827962883",
-        "clip_url": "https://x.com/GoNUmhockey/status/959586569827962883",
-        "handle": "GoNUmhockey",
-        "text": "Stevens springs Gaudette shorthanded, but a Wildcat defenseman hustles back to get a stick in the shooting lane #GoNU https://t.co/9FdcOb7bC5",
-        "date_posted": "Sat Feb 03 00:37:21 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DVEi5SAVMAMqG0n.jpg",
-        "likes": 3,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "959587893189656579",
-        "clip_url": "https://x.com/GoNUmhockey/status/959587893189656579",
-        "handle": "GoNUmhockey",
-        "text": "Danny Tirone came to play tonight. He robs Solow point blank early on in the power play #GoNU https://t.co/x4gl18rTN3",
-        "date_posted": "Sat Feb 03 00:42:36 +0000 2018",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DVEkGS7VMAEVBaO.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
-      },
-      {
-        "post_id": "959608449091817473",
-        "clip_url": "https://x.com/GoNUmhockey/status/959608449091817473",
-        "handle": "GoNUmhockey",
-        "text": "It's still happening. 27 saves for Danny Tirone #GoNU https://t.co/K76OWsbtUj",
-        "date_posted": "Sat Feb 03 02:04:17 +0000 2018",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/DVE2y0pUQAA3Okr.jpg",
-        "likes": 1,
         "views": 0,
         "priority": 100
       }
@@ -11430,18 +10615,6 @@
         "matched_scorer": "Eric Williams",
         "matched_period": "3rd",
         "matched_time": "11:27"
-      },
-      {
-        "post_id": "957061208690999296",
-        "clip_url": "https://x.com/GoNUmhockey/status/957061208690999296",
-        "handle": "GoNUmhockey",
-        "text": "WATCH: Beautiful stretch pass from Cecere to Griffin, but Hawkey comes up with the save of the night for either side\n\n#GoNU https://t.co/Qp0tmEBC6O",
-        "date_posted": "Sat Jan 27 01:22:28 +0000 2018",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/DUgqF9vU0AA-Rqp.jpg",
-        "likes": 3,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2018-01-20": [
@@ -11532,7 +10705,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/DTdh5zEU8AEY7rj.jpg",
         "likes": 9,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Nolan Stevens",
+        "matched_period": "3rd",
+        "matched_time": "18:57"
       },
       {
         "post_id": "952318464726724608",
@@ -11548,18 +10724,6 @@
         "matched_scorer": "Dylan Sikura",
         "matched_period": "2nd",
         "matched_time": "07:25"
-      },
-      {
-        "post_id": "952330119095271424",
-        "clip_url": "https://x.com/GoNUmhockey/status/952330119095271424",
-        "handle": "GoNUmhockey",
-        "text": "WATCH: The Huskies break two-on-one shorthanded, but Swayman comes up with the big stop. \n\n#GoNU | #RedBlackOnePack https://t.co/aF216eMzcx",
-        "date_posted": "Sun Jan 14 00:02:48 +0000 2018",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/DTdbMRIU0AAN-Dq.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2018-01-12": [
@@ -11694,8 +10858,8 @@
         "views": 0,
         "priority": 100,
         "matched_scorer": "Adam Gaudette",
-        "matched_period": "1st",
-        "matched_time": "10:04"
+        "matched_period": "3rd",
+        "matched_time": "13:30"
       },
       {
         "post_id": "949808456101318656",
@@ -11912,18 +11076,6 @@
         "likes": 14,
         "views": 0,
         "priority": 100
-      },
-      {
-        "post_id": "931678294310731776",
-        "clip_url": "https://x.com/GoNUmhockey/status/931678294310731776",
-        "handle": "GoNUmhockey",
-        "text": "WATCH: Stevens nearly puts NU up 1-0 with this semi-breakaway, followed by a wraparound bid from Griffin.\n\n#GoNU | #RedBlackOnePack https://t.co/HcS02W2u8A",
-        "date_posted": "Sat Nov 18 00:19:49 +0000 2017",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DO38d0eU8AAIIyT.jpg",
-        "likes": 8,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2017-11-10": [
@@ -11955,7 +11107,7 @@
         "priority": 100,
         "matched_scorer": "Lincoln Griffin",
         "matched_period": "3rd",
-        "matched_time": "13:55"
+        "matched_time": "06:39"
       },
       {
         "post_id": "929139768075599874",
@@ -11971,21 +11123,6 @@
         "matched_scorer": "Nolan Stevens",
         "matched_period": "1st",
         "matched_time": "03:00"
-      },
-      {
-        "post_id": "929154869641936896",
-        "clip_url": "https://x.com/GoNUmhockey/status/929154869641936896",
-        "handle": "GoNUmhockey",
-        "text": "WATCH: Lincoln Griffin LOVES blocking shots. Big one here that allowed NU to clear the zone on the PK\n\n#GoNU | #RedBlackOnePack https://t.co/1Yt2gpCkJm",
-        "date_posted": "Sat Nov 11 01:12:38 +0000 2017",
-        "clip_type": "goal",
-        "thumbnail_url": "https://pbs.twimg.com/media/DOUFbNPU8AACP_9.jpg",
-        "likes": 4,
-        "views": 0,
-        "priority": 100,
-        "matched_scorer": "Lincoln Griffin",
-        "matched_period": "3rd",
-        "matched_time": "06:39"
       },
       {
         "post_id": "929140845424418817",
@@ -12303,8 +11440,8 @@
         "views": 0,
         "priority": 100,
         "matched_scorer": "Grant Jozefek",
-        "matched_period": "1st",
-        "matched_time": "10:13"
+        "matched_period": "2nd",
+        "matched_time": "12:08"
       },
       {
         "post_id": "916457930924351488",
@@ -12377,9 +11514,9 @@
         "likes": 3,
         "views": 0,
         "priority": 100,
-        "matched_scorer": "Zach Solow",
-        "matched_period": "3rd",
-        "matched_time": "15:56"
+        "matched_scorer": "Grant Jozefek",
+        "matched_period": "1st",
+        "matched_time": "10:13"
       }
     ],
     "2017-09-30": [
@@ -12652,18 +11789,6 @@
         "likes": 2,
         "views": 0,
         "priority": 100
-      },
-      {
-        "post_id": "838192765288644609",
-        "clip_url": "https://x.com/GoNUmhockey/status/838192765288644609",
-        "handle": "GoNUmhockey",
-        "text": "WATCH: Huska with the big glove save on Jamieson on a shot from the right dot six minutes into the second period #GoNU https://t.co/ltLOhEeiQL",
-        "date_posted": "Sun Mar 05 01:01:42 +0000 2017",
-        "clip_type": "save",
-        "thumbnail_url": "https://pbs.twimg.com/media/C6Hb3xQU0AAnasO.jpg",
-        "likes": 1,
-        "views": 0,
-        "priority": 100
       }
     ],
     "2017-03-03": [
@@ -12727,14 +11852,11 @@
         "handle": "GoNUmhockey",
         "text": "WATCH: UConn with the shorthanded bid, but Rucker makes his best stop of the night going post-to-post #GoNU https://t.co/emIf27CQqg",
         "date_posted": "Sat Mar 04 01:18:57 +0000 2017",
-        "clip_type": "goal",
+        "clip_type": "save",
         "thumbnail_url": "https://pbs.twimg.com/media/C6CWO1YUwAA0Ske.jpg",
         "likes": 2,
         "views": 0,
-        "priority": 100,
-        "matched_scorer": "Nolan Stevens",
-        "matched_period": "3rd",
-        "matched_time": "19:17"
+        "priority": 100
       },
       {
         "post_id": "837849384402329600",
@@ -12758,7 +11880,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/C6Cll6wUwAEC5H-.jpg",
         "likes": 1,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Nolan Stevens",
+        "matched_period": "3rd",
+        "matched_time": "19:17"
       }
     ],
     "2017-02-18": [
@@ -12849,7 +11974,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/C4WDUEPUYAA86w8.jpg",
         "likes": 9,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Nolan Stevens",
+        "matched_period": "1st",
+        "matched_time": "17:05"
       },
       {
         "post_id": "830227349522124801",
@@ -13109,9 +12237,9 @@
         "likes": 8,
         "views": 0,
         "priority": 100,
-        "matched_scorer": "Adam Gaudette",
+        "matched_scorer": "Zach Aston-Reese",
         "matched_period": "2nd",
-        "matched_time": "08:19"
+        "matched_time": "13:59"
       },
       {
         "post_id": "814999809866153984",
@@ -13138,7 +12266,10 @@
         "thumbnail_url": "https://pbs.twimg.com/media/C09p8NCUsAAe5nO.jpg",
         "likes": 2,
         "views": 0,
-        "priority": 100
+        "priority": 100,
+        "matched_scorer": "Lincoln Griffin",
+        "matched_period": "1st",
+        "matched_time": "00:47"
       },
       {
         "post_id": "815002360787308544",
@@ -13151,9 +12282,9 @@
         "likes": 2,
         "views": 0,
         "priority": 100,
-        "matched_scorer": "Lincoln Griffin",
-        "matched_period": "1st",
-        "matched_time": "00:47"
+        "matched_scorer": "Adam Gaudette",
+        "matched_period": "2nd",
+        "matched_time": "08:19"
       },
       {
         "post_id": "814987100177076224",
@@ -13247,21 +12378,6 @@
       "matched_scorer": "Joaquim Lemay",
       "matched_period": "2nd",
       "matched_time": "19:43.4"
-    },
-    "2026-11-24|2nd|04:15|Amine Hajibi": {
-      "post_id": "2125744619623449049",
-      "clip_url": "https://x.com/GoNUmhockey/status/2125744619623449049",
-      "handle": "GoNUmhockey",
-      "text": "No ice cream sandwich assistant here, but we’ve certainly got a power play assistant.\n\nAmine Hajibi has five PPG, tied for most in the nation. https://t.co/Wawwjub3CX",
-      "date_posted": "Thu Nov 26 00:13:06 +0000 2026",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2125744585632518144/img/m2PLQivm1Vo0l-LI.jpg",
-      "likes": 36,
-      "views": 2822,
-      "priority": 100,
-      "matched_scorer": "Amine Hajibi",
-      "matched_period": "2nd",
-      "matched_time": "04:15"
     },
     "2026-11-24|1st|02:09|Matthew Perkins": {
       "post_id": "2125381593401569719",
@@ -13863,6 +12979,21 @@
       "matched_period": "3rd",
       "matched_time": "09:17"
     },
+    "2026-02-21|3rd|05:42|Austen May": {
+      "post_id": "2025375986796429626",
+      "clip_url": "https://x.com/GoNUmhockey/status/2025375986796429626",
+      "handle": "GoNUmhockey",
+      "text": "Power-play tally by guess who 🎯\n\n📺 https://t.co/1C6s8afR3s https://t.co/If7HoE5yZ8",
+      "date_posted": "Sun Feb 22 01:03:59 +0000 2026",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2025375383449993216/img/AZjTqILiJWN3wN6U.jpg",
+      "likes": 13,
+      "views": 1260,
+      "priority": 100,
+      "matched_scorer": "Austen May",
+      "matched_period": "3rd",
+      "matched_time": "05:42"
+    },
     "2026-02-21|2nd|08:29|Dylan Compton": {
       "post_id": "2025363655504920681",
       "clip_url": "https://x.com/GoNUmhockey/status/2025363655504920681",
@@ -13999,15 +13130,15 @@
       "matched_time": "04:55"
     },
     "2026-02-02|1st|09:20|Dylan Hryckowian": {
-      "post_id": "2018512171257167949",
-      "clip_url": "https://x.com/GoNUmhockey/status/2018512171257167949",
+      "post_id": "2018499868906373264",
+      "clip_url": "https://x.com/GoNUmhockey/status/2018499868906373264",
       "handle": "GoNUmhockey",
-      "text": "There's just something about a Hryckowian in the Beanpot. https://t.co/v00o7iA5QG",
-      "date_posted": "Tue Feb 03 02:29:38 +0000 2026",
+      "text": "May we interest you in a Beanpot power-play goal? \n\n📺  @NESN | 💻 https://t.co/1sHTFjRVqD https://t.co/BjhnR09Hcl",
+      "date_posted": "Tue Feb 03 01:40:45 +0000 2026",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2018512049240702976/img/1Eoso4E_RvrKdbIw.jpg",
-      "likes": 28,
-      "views": 2828,
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2018499523882958848/img/0BqwdcI9Jm93rQiF.jpg",
+      "likes": 56,
+      "views": 6313,
       "priority": 100,
       "matched_scorer": "Dylan Hryckowian",
       "matched_period": "1st",
@@ -14209,19 +13340,34 @@
       "matched_time": "18:40"
     },
     "2025-12-13|2nd|19:58.7|Joe Connor": {
-      "post_id": "2000023306569994440",
-      "clip_url": "https://x.com/GoNUmhockey/status/2000023306569994440",
+      "post_id": "2000018868614423002",
+      "clip_url": "https://x.com/GoNUmhockey/status/2000018868614423002",
       "handle": "GoNUmhockey",
-      "text": "JOE. CONNOR. YOU. DAWG. https://t.co/iKzgGZRyMK",
-      "date_posted": "Sun Dec 14 02:01:29 +0000 2025",
+      "text": "2nd | Huskies take back the game with a SECOND left.\n\n📺@NESN | 💻https://t.co/0n3FXk6Xxn https://t.co/C0mk7o5GN8",
+      "date_posted": "Sun Dec 14 01:43:51 +0000 2025",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2000023122171269120/img/D4LKrEIKjQEcsUzm.jpg",
-      "likes": 62,
-      "views": 4352,
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2000018620798095360/img/G6VhVJ2KXSjLYPXO.jpg",
+      "likes": 26,
+      "views": 2629,
       "priority": 100,
       "matched_scorer": "Joe Connor",
       "matched_period": "2nd",
       "matched_time": "19:58.7"
+    },
+    "2025-12-13|1st|11:27|Jacob Mathieu": {
+      "post_id": "2000001558818250905",
+      "clip_url": "https://x.com/GoNUmhockey/status/2000001558818250905",
+      "handle": "GoNUmhockey",
+      "text": "First last goal in HMA!\n\n📺@NESN | 💻https://t.co/0n3FXk6Xxn https://t.co/DGrXAtnIgH",
+      "date_posted": "Sun Dec 14 00:35:04 +0000 2025",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2000000279358402561/img/EACTjz849QbxjbI_.jpg",
+      "likes": 28,
+      "views": 1825,
+      "priority": 100,
+      "matched_scorer": "Jacob Mathieu",
+      "matched_period": "1st",
+      "matched_time": "11:27"
     },
     "2025-12-06|3rd|11:25|Vinny Borgesi": {
       "post_id": "1997489501656981628",
@@ -14298,7 +13444,7 @@
       "matched_period": "1st",
       "matched_time": "19:57.3"
     },
-    "2025-11-15|2nd|03:33|Griffin Erdman": {
+    "2025-11-15|1st|19:49.1|Giacomo Martino": {
       "post_id": "1989866296587309425",
       "clip_url": "https://x.com/GoNUmhockey/status/1989866296587309425",
       "handle": "GoNUmhockey",
@@ -14308,21 +13454,6 @@
       "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1989865955933966336/img/h6c3wIwjslBXqN5b.jpg",
       "likes": 7,
       "views": 2437,
-      "priority": 100,
-      "matched_scorer": "Griffin Erdman",
-      "matched_period": "2nd",
-      "matched_time": "03:33"
-    },
-    "2025-11-15|1st|19:49.1|Giacomo Martino": {
-      "post_id": "1989879788098486753",
-      "clip_url": "https://x.com/GoNUmhockey/status/1989879788098486753",
-      "handle": "GoNUmhockey",
-      "text": "Marty on clean up duty 🫡 https://t.co/MbvRZZHuDI",
-      "date_posted": "Sun Nov 16 02:14:46 +0000 2025",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1989879693370118144/img/FTIRu0cM6tB55OaQ.jpg",
-      "likes": 3,
-      "views": 934,
       "priority": 100,
       "matched_scorer": "Giacomo Martino",
       "matched_period": "1st",
@@ -14492,21 +13623,6 @@
       "matched_scorer": "Amine Hajibi",
       "matched_period": "2nd",
       "matched_time": "01:43"
-    },
-    "2025-10-30|3rd|19:47.5|Jacob Mathieu": {
-      "post_id": "1984049344446919045",
-      "clip_url": "https://x.com/GoNUmhockey/status/1984049344446919045",
-      "handle": "GoNUmhockey",
-      "text": "With his first of the season‼️ https://t.co/JBddhCP2rj",
-      "date_posted": "Fri Oct 31 00:06:40 +0000 2025",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1984048955383021568/img/42ipbgb7uNVKqiMR.jpg",
-      "likes": 41,
-      "views": 5278,
-      "priority": 100,
-      "matched_scorer": "Jacob Mathieu",
-      "matched_period": "3rd",
-      "matched_time": "19:47.5"
     },
     "2025-10-30|3rd|04:54|Dylan Hryckowian": {
       "post_id": "1984064508542042231",
@@ -14882,6 +13998,21 @@
       "matched_scorer": "Griffin Erdman",
       "matched_period": "2nd",
       "matched_time": "03:06"
+    },
+    "2025-02-14|2nd|02:19|Joe Connor": {
+      "post_id": "1890569419421880372",
+      "clip_url": "https://x.com/GoNUmhockey/status/1890569419421880372",
+      "handle": "GoNUmhockey",
+      "text": "CONNOR PENALTY SHOT GOAL YOU BETTER BELIEVE IT\n\n📺 https://t.co/pfJjSvHv9r https://t.co/Ds3acfJ9kd",
+      "date_posted": "Sat Feb 15 01:10:49 +0000 2025",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1890568472800948225/img/jWKbpU-IjcK7thyY.jpg",
+      "likes": 60,
+      "views": 7633,
+      "priority": 100,
+      "matched_scorer": "Joe Connor",
+      "matched_period": "2nd",
+      "matched_time": "02:19"
     },
     "2025-02-14|1st|05:24|Joe Connor": {
       "post_id": "1890556731945808011",
@@ -15378,6 +14509,21 @@
       "matched_period": "1st",
       "matched_time": "02:16"
     },
+    "2024-11-23|3rd|19:56.5|Dylan Hryckowian": {
+      "post_id": "1860522093525549562",
+      "clip_url": "https://x.com/GoNUmhockey/status/1860522093525549562",
+      "handle": "GoNUmhockey",
+      "text": "ICYMI: Dylan Hryckowian's second goal for the cherry on top 🍒\n\n📺 @ESPNPlus https://t.co/lRFMn3fZjP",
+      "date_posted": "Sun Nov 24 03:13:28 +0000 2024",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1860518527763103744/img/4uCBX0wi51B9bHA0.jpg",
+      "likes": 41,
+      "views": 3529,
+      "priority": 100,
+      "matched_scorer": "Dylan Hryckowian",
+      "matched_period": "3rd",
+      "matched_time": "19:56.5"
+    },
     "2024-11-23|1st|12:18|Jackson Dorrington": {
       "post_id": "1860482457671467356",
       "clip_url": "https://x.com/GoNUmhockey/status/1860482457671467356",
@@ -15394,15 +14540,15 @@
       "matched_time": "12:18"
     },
     "2024-11-23|1st|10:19|Dylan Hryckowian": {
-      "post_id": "1860522093525549562",
-      "clip_url": "https://x.com/GoNUmhockey/status/1860522093525549562",
+      "post_id": "1860481698355642542",
+      "clip_url": "https://x.com/GoNUmhockey/status/1860481698355642542",
       "handle": "GoNUmhockey",
-      "text": "ICYMI: Dylan Hryckowian's second goal for the cherry on top 🍒\n\n📺 @ESPNPlus https://t.co/lRFMn3fZjP",
-      "date_posted": "Sun Nov 24 03:13:28 +0000 2024",
+      "text": "Adding this to the Dylan Hryckowian highlight reel\n\n📺 @ESPNPlus https://t.co/eN52sccMk1",
+      "date_posted": "Sun Nov 24 00:32:57 +0000 2024",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1860518527763103744/img/4uCBX0wi51B9bHA0.jpg",
-      "likes": 41,
-      "views": 3529,
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1860481140685176832/img/V64pTSYWBb6WKxfH.jpg",
+      "likes": 31,
+      "views": 2669,
       "priority": 100,
       "matched_scorer": "Dylan Hryckowian",
       "matched_period": "1st",
@@ -15559,15 +14705,15 @@
       "matched_time": "07:09"
     },
     "2024-10-12|3rd|05:48|Ryan McGuire": {
-      "post_id": "1845246949790023943",
-      "clip_url": "https://x.com/GoNUmhockey/status/1845246949790023943",
+      "post_id": "1845271273573908876",
+      "clip_url": "https://x.com/GoNUmhockey/status/1845271273573908876",
       "handle": "GoNUmhockey",
-      "text": "First as a Husky and first of the season 🚨\n\n📺 https://t.co/naln3Mk9EZ https://t.co/sxEvGUBow9",
-      "date_posted": "Sat Oct 12 23:35:30 +0000 2024",
+      "text": "3rd | Mister Magoo 👊\n\n📺 https://t.co/naln3Mk9EZ https://t.co/XWNON68Y1x",
+      "date_posted": "Sun Oct 13 01:12:09 +0000 2024",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1845246862376435714/pu/img/y5C9zK1z7mN_PFqa.jpg",
-      "likes": 12,
-      "views": 2302,
+      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1845271235569360896/pu/img/c3DFoFcspPlL35OC.jpg",
+      "likes": 15,
+      "views": 1903,
       "priority": 100,
       "matched_scorer": "Ryan McGuire",
       "matched_period": "3rd",
@@ -15604,15 +14750,15 @@
       "matched_time": "02:29"
     },
     "2024-10-12|1st|13:20|Cristophe Tellier": {
-      "post_id": "1845257209112035644",
-      "clip_url": "https://x.com/GoNUmhockey/status/1845257209112035644",
+      "post_id": "1845246949790023943",
+      "clip_url": "https://x.com/GoNUmhockey/status/1845246949790023943",
       "handle": "GoNUmhockey",
-      "text": "Welcome to Huntington Ave, Telly! https://t.co/1qK4XN97mr",
-      "date_posted": "Sun Oct 13 00:16:16 +0000 2024",
+      "text": "First as a Husky and first of the season 🚨\n\n📺 https://t.co/naln3Mk9EZ https://t.co/sxEvGUBow9",
+      "date_posted": "Sat Oct 12 23:35:30 +0000 2024",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1845256716683968518/pu/img/ASp1p4LCPTDW4HwZ.jpg",
-      "likes": 35,
-      "views": 3743,
+      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1845246862376435714/pu/img/y5C9zK1z7mN_PFqa.jpg",
+      "likes": 12,
+      "views": 2302,
       "priority": 100,
       "matched_scorer": "Cristophe Tellier",
       "matched_period": "1st",
@@ -15933,21 +15079,6 @@
       "matched_period": "3rd",
       "matched_time": "08:18"
     },
-    "2024-02-02|1st|11:10|Dylan Hryckowian": {
-      "post_id": "1753820633434083604",
-      "clip_url": "https://x.com/GoNUmhockey/status/1753820633434083604",
-      "handle": "GoNUmhockey",
-      "text": "Step right up and try your hand at the Hryckowian Brothers' spelling bee 🐝 https://t.co/D0JF7CFuty",
-      "date_posted": "Sat Feb 03 16:39:58 +0000 2024",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1753818539759161345/pu/img/p37JanYzXYyjiVS_.jpg",
-      "likes": 70,
-      "views": 18734,
-      "priority": 100,
-      "matched_scorer": "Dylan Hryckowian",
-      "matched_period": "1st",
-      "matched_time": "11:10"
-    },
     "2024-01-30|OT|04:26.3|Dylan Hryckowian": {
       "post_id": "1752516395991273767",
       "clip_url": "https://x.com/GoNUmhockey/status/1752516395991273767",
@@ -16113,6 +15244,21 @@
       "matched_period": "2nd",
       "matched_time": "05:05"
     },
+    "2024-01-13|2nd|03:39|Matt Choupani": {
+      "post_id": "1746345575635964408",
+      "clip_url": "https://x.com/GoNUmhockey/status/1746345575635964408",
+      "handle": "GoNUmhockey",
+      "text": "He shoots 👀 He SCORES!\n\n📺 https://t.co/5Z18a1wyvE https://t.co/qVFUiLMgKs",
+      "date_posted": "Sun Jan 14 01:36:45 +0000 2024",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1746344443417174016/img/qFJzD-OIB-8O2raV.jpg",
+      "likes": 17,
+      "views": 2587,
+      "priority": 100,
+      "matched_scorer": "Matt Choupani",
+      "matched_period": "2nd",
+      "matched_time": "03:39"
+    },
     "2024-01-12|3rd|17:13|Cam Lund": {
       "post_id": "1745995321476579670",
       "clip_url": "https://x.com/GoNUmhockey/status/1745995321476579670",
@@ -16263,7 +15409,7 @@
       "matched_period": "2nd",
       "matched_time": "01:27"
     },
-    "2023-12-09|2nd|19:01.0|Alex Campbell": {
+    "2023-12-09|3rd|18:48|Alex Campbell": {
       "post_id": "1733671520164094094",
       "clip_url": "https://x.com/GoNUmhockey/status/1733671520164094094",
       "handle": "GoNUmhockey",
@@ -16273,6 +15419,21 @@
       "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1733671241494519808/img/HHrD4R6JVsOofPnJ.jpg",
       "likes": 29,
       "views": 4462,
+      "priority": 100,
+      "matched_scorer": "Alex Campbell",
+      "matched_period": "3rd",
+      "matched_time": "18:48"
+    },
+    "2023-12-09|2nd|19:01.0|Alex Campbell": {
+      "post_id": "1733658643332038725",
+      "clip_url": "https://x.com/GoNUmhockey/status/1733658643332038725",
+      "handle": "GoNUmhockey",
+      "text": "Alex Campbell loves scoring goals\n\n📺 https://t.co/8Hmo3u41Wy https://t.co/1PhXewIWhL",
+      "date_posted": "Sun Dec 10 01:23:25 +0000 2023",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1733658170428473344/img/q16vneRIUFEKCAlB.jpg",
+      "likes": 18,
+      "views": 3282,
       "priority": 100,
       "matched_scorer": "Alex Campbell",
       "matched_period": "2nd",
@@ -16292,21 +15453,6 @@
       "matched_scorer": "Jack Williams",
       "matched_period": "2nd",
       "matched_time": "13:13"
-    },
-    "2023-12-09|1st|05:58|Alex Campbell": {
-      "post_id": "1733658643332038725",
-      "clip_url": "https://x.com/GoNUmhockey/status/1733658643332038725",
-      "handle": "GoNUmhockey",
-      "text": "Alex Campbell loves scoring goals\n\n📺 https://t.co/8Hmo3u41Wy https://t.co/1PhXewIWhL",
-      "date_posted": "Sun Dec 10 01:23:25 +0000 2023",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1733658170428473344/img/q16vneRIUFEKCAlB.jpg",
-      "likes": 18,
-      "views": 3282,
-      "priority": 100,
-      "matched_scorer": "Alex Campbell",
-      "matched_period": "1st",
-      "matched_time": "05:58"
     },
     "2023-12-01|3rd|18:44|Cam Lund": {
       "post_id": "1730778721043579286",
@@ -18078,21 +17224,6 @@
       "matched_period": "2nd",
       "matched_time": "14:09"
     },
-    "2022-03-04|2nd|13:26|Julian Kislin": {
-      "post_id": "1499873295495155717",
-      "clip_url": "https://x.com/GoNUmhockey/status/1499873295495155717",
-      "handle": "GoNUmhockey",
-      "text": "A pair of blue-liners rounds us off; first the marathon man who has appeared in over 100 games as a Husky, #8 Julian Kislin! https://t.co/NLeumLIBrn",
-      "date_posted": "Fri Mar 04 22:23:54 +0000 2022",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1499872359787876353/pu/img/oL2IR6wgXRyfu0HG.jpg",
-      "likes": 5,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Julian Kislin",
-      "matched_period": "2nd",
-      "matched_time": "13:26"
-    },
     "2022-03-04|1st|09:09|Jack Hughes": {
       "post_id": "1499903678286680067",
       "clip_url": "https://x.com/GoNUmhockey/status/1499903678286680067",
@@ -18363,21 +17494,6 @@
       "matched_period": "1st",
       "matched_time": "08:05"
     },
-    "2022-02-04|3rd|18:07|Sam Colangelo": {
-      "post_id": "1489759546205609986",
-      "clip_url": "https://x.com/GoNUmhockey/status/1489759546205609986",
-      "handle": "GoNUmhockey",
-      "text": "SAMMY &gt; RITZY &gt; DUNZO\n\n#HowlinHuskies | #HockeyEast https://t.co/V35dPV2SVX",
-      "date_posted": "Sat Feb 05 00:35:28 +0000 2022",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1489759498671583233/img/U59v26PpGIuksc6D.jpg",
-      "likes": 7,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Sam Colangelo",
-      "matched_period": "3rd",
-      "matched_time": "18:07"
-    },
     "2022-02-04|3rd|03:17|Jordan Harris": {
       "post_id": "1489777981966872578",
       "clip_url": "https://x.com/GoNUmhockey/status/1489777981966872578",
@@ -18392,6 +17508,21 @@
       "matched_scorer": "Jordan Harris",
       "matched_period": "3rd",
       "matched_time": "03:17"
+    },
+    "2022-02-04|1st|18:41|Aidan McDonough": {
+      "post_id": "1489759546205609986",
+      "clip_url": "https://x.com/GoNUmhockey/status/1489759546205609986",
+      "handle": "GoNUmhockey",
+      "text": "SAMMY &gt; RITZY &gt; DUNZO\n\n#HowlinHuskies | #HockeyEast https://t.co/V35dPV2SVX",
+      "date_posted": "Sat Feb 05 00:35:28 +0000 2022",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/1489759498671583233/img/U59v26PpGIuksc6D.jpg",
+      "likes": 7,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Aidan McDonough",
+      "matched_period": "1st",
+      "matched_time": "18:41"
     },
     "2022-01-28|2nd|12:00|Matt Demelis": {
       "post_id": "1487240052828639236",
@@ -20853,21 +19984,6 @@
       "matched_period": "2nd",
       "matched_time": "06:43"
     },
-    "2019-11-23|3rd|15:47|Zach Solow": {
-      "post_id": "1198234419510816770",
-      "clip_url": "https://x.com/GoNUmhockey/status/1198234419510816770",
-      "handle": "GoNUmhockey",
-      "text": "Best ways to wake up: \n\n1. On a game day \n2. On #SCTop10 👀\n\nZach Solow’s home run goal lands the No. 8️⃣ spot on SportsCenter!\n\n#HowlinHuskies https://t.co/qJ9gdGIHrg",
-      "date_posted": "Sat Nov 23 13:38:42 +0000 2019",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1198234343203885056/pu/img/g5eYamwQ2wHWibtl.jpg",
-      "likes": 110,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Zach Solow",
-      "matched_period": "3rd",
-      "matched_time": "15:47"
-    },
     "2019-11-23|3rd|04:16|Neil Shea": {
       "post_id": "1198421487650131968",
       "clip_url": "https://x.com/GoNUmhockey/status/1198421487650131968",
@@ -20914,14 +20030,14 @@
       "matched_time": "01:13"
     },
     "2019-11-22|2nd|07:52|Tyler Madden": {
-      "post_id": "1198032801766887424",
-      "clip_url": "https://x.com/GoNUmhockey/status/1198032801766887424",
+      "post_id": "1198047226485821440",
+      "clip_url": "https://x.com/GoNUmhockey/status/1198047226485821440",
       "handle": "GoNUmhockey",
-      "text": "Knock, Knock!\n\nWho's there?\n\n🚨ITS TYLER MADDEN! (AGAIN!) 🚨\n\nWith this second of the night, Tyler Madden gives the #HowlinHuskies the 2-0 lead! https://t.co/J0x7BzSyKj",
-      "date_posted": "Sat Nov 23 00:17:32 +0000 2019",
+      "text": "🎩🎩🎩HAT TRICK 🎩🎩🎩\n\nWith his THIRD of the night, Tyler Madden sends the hats flying and moves the #HowlinHuskies to 4-1 in the second period! https://t.co/jADRzszuSp",
+      "date_posted": "Sat Nov 23 01:14:52 +0000 2019",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/EKBEerfU0AAR0wk.jpg",
-      "likes": 31,
+      "thumbnail_url": "https://pbs.twimg.com/media/EKBRmVvVAAAgaRU.jpg",
+      "likes": 311,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Tyler Madden",
@@ -21123,36 +20239,6 @@
       "matched_period": "1st",
       "matched_time": "16:11"
     },
-    "2019-10-19|3rd|01:12|Tyler Madden": {
-      "post_id": "1185744784868163584",
-      "clip_url": "https://x.com/GoNUmhockey/status/1185744784868163584",
-      "handle": "GoNUmhockey",
-      "text": "📹 | “If we could play like [we did during the third period] the whole game, we would have won.”\n\nTyler Madden accounted for both #HowlinHuskies goals on Saturday - his first and second of the 2019-20 season. https://t.co/Z36gwLZlIK",
-      "date_posted": "Sun Oct 20 02:29:21 +0000 2019",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1185744577958948864/pu/img/fpG9JTl3AVewgA66.jpg",
-      "likes": 18,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Tyler Madden",
-      "matched_period": "3rd",
-      "matched_time": "01:12"
-    },
-    "2019-10-19|2nd|17:05|Tyler Madden": {
-      "post_id": "1185760186079694848",
-      "clip_url": "https://x.com/GoNUmhockey/status/1185760186079694848",
-      "handle": "GoNUmhockey",
-      "text": "Tyler Madden (🚨🚨) led the way for the No. 14 #HowlinHuskies on Saturday night, despite NU settling for the 2-2 tie against Holy Cross.\n\n💻 | https://t.co/Ou793Cslmr https://t.co/vjxTYf4m6E",
-      "date_posted": "Sun Oct 20 03:30:33 +0000 2019",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1185758573009068032/pu/img/FbIOQ6l5r1qNCnKO.jpg",
-      "likes": 30,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Tyler Madden",
-      "matched_period": "2nd",
-      "matched_time": "17:05"
-    },
     "2019-10-12|3rd|11:42|Biagio Lerario": {
       "post_id": "1183141004536209408",
       "clip_url": "https://x.com/GoNUmhockey/status/1183141004536209408",
@@ -21213,51 +20299,6 @@
       "matched_period": "2nd",
       "matched_time": "13:48"
     },
-    "2019-03-22|OT|15:44|Zach Solow": {
-      "post_id": "1109219828810682368",
-      "clip_url": "https://x.com/GoNUmhockey/status/1109219828810682368",
-      "handle": "GoNUmhockey",
-      "text": "Oettinger with his best of the night, robbing Solow\n\n#HowlinHuskies https://t.co/jrWmCJRAiD",
-      "date_posted": "Fri Mar 22 22:26:30 +0000 2019",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/D2S9jPbUYAA1ph_.jpg",
-      "likes": 4,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Zach Solow",
-      "matched_period": "OT",
-      "matched_time": "15:44"
-    },
-    "2019-03-22|3rd|00:16|Tyler Madden": {
-      "post_id": "1109227208143306752",
-      "clip_url": "https://x.com/GoNUmhockey/status/1109227208143306752",
-      "handle": "GoNUmhockey",
-      "text": "Madden wheeeeeels and whips - that didn't miss by much.\n\n#HowlinHuskies https://t.co/cDyxGGLFbO",
-      "date_posted": "Fri Mar 22 22:55:49 +0000 2019",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/D2TEQ0KVYAAc4qB.jpg",
-      "likes": 6,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Tyler Madden",
-      "matched_period": "3rd",
-      "matched_time": "00:16"
-    },
-    "2019-03-16|2nd|00:10|Brandon Hawkins": {
-      "post_id": "1107064072418131968",
-      "clip_url": "https://x.com/GoNUmhockey/status/1107064072418131968",
-      "handle": "GoNUmhockey",
-      "text": "There's the puck movement we've been looking for! Davies with the Grade-A chance on the PP\n\n#HowlinHuskies https://t.co/7Op99uVfaL",
-      "date_posted": "Sat Mar 16 23:40:17 +0000 2019",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/D10U5vLUwAAtSfN.jpg",
-      "likes": 5,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Brandon Hawkins",
-      "matched_period": "2nd",
-      "matched_time": "00:10"
-    },
     "2019-03-16|1st|18:09|Biagio Lerario": {
       "post_id": "1107065780389085185",
       "clip_url": "https://x.com/GoNUmhockey/status/1107065780389085185",
@@ -21303,21 +20344,6 @@
       "matched_period": "1st",
       "matched_time": "00:56"
     },
-    "2019-02-15|3rd|18:52|Lincoln Griffin": {
-      "post_id": "1096574908060987398",
-      "clip_url": "https://x.com/GoNUmhockey/status/1096574908060987398",
-      "handle": "GoNUmhockey",
-      "text": "Best look on the PP came here, but the Catamounts dodge a bullet and return to full strength | #HowlinHuskies https://t.co/G52Nbwpjb0",
-      "date_posted": "Sat Feb 16 01:00:06 +0000 2019",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DzfRD68VYAAEVzv.jpg",
-      "likes": 5,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Lincoln Griffin",
-      "matched_period": "3rd",
-      "matched_time": "18:52"
-    },
     "2019-02-15|3rd|17:13|John Picking": {
       "post_id": "1096592697970683904",
       "clip_url": "https://x.com/GoNUmhockey/status/1096592697970683904",
@@ -21334,14 +20360,14 @@
       "matched_time": "17:13"
     },
     "2019-02-15|3rd|04:21|Matt Filipe": {
-      "post_id": "1096586480548438016",
-      "clip_url": "https://x.com/GoNUmhockey/status/1096586480548438016",
+      "post_id": "1096588251593199616",
+      "clip_url": "https://x.com/GoNUmhockey/status/1096588251593199616",
       "handle": "GoNUmhockey",
-      "text": "Filipe and Lerario play catch, but Lekkas gobbles up the shot from Matty early in the third\n\n#HowlinHuskies https://t.co/1dolCNHdTp",
-      "date_posted": "Sat Feb 16 01:46:05 +0000 2019",
+      "text": "Davies cuts through the defense, Jozy tosses it in front, and Matty finishes it up. Teamwork.\n\n#HowlinHuskies https://t.co/wmjrhwUhmA",
+      "date_posted": "Sat Feb 16 01:53:07 +0000 2019",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/Dzfblh_UcAAbp5j.jpg",
-      "likes": 5,
+      "thumbnail_url": "https://pbs.twimg.com/media/DzfdMrMVYAAzXz8.jpg",
+      "likes": 22,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Matt Filipe",
@@ -21362,21 +20388,6 @@
       "matched_scorer": "Ryan Shea",
       "matched_period": "2nd",
       "matched_time": "13:33"
-    },
-    "2019-02-11|2nd|17:54|Patrick Schule": {
-      "post_id": "1095141453058076673",
-      "clip_url": "https://x.com/GoNUmhockey/status/1095141453058076673",
-      "handle": "GoNUmhockey",
-      "text": "You will get no rebound and like it. #HowlinHuskies back to full strength with a 1-0 lead and eight minutes left in the second #Beanpot https://t.co/hmVHG0IYXM",
-      "date_posted": "Tue Feb 12 02:04:03 +0000 2019",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DzK5VtzUUAAg8Fn.jpg",
-      "likes": 15,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Patrick Schule",
-      "matched_period": "2nd",
-      "matched_time": "17:54"
     },
     "2019-02-11|1st|19:21|Austin Plevy": {
       "post_id": "1095130806693982209",
@@ -21408,6 +20419,21 @@
       "matched_period": "2nd",
       "matched_time": "06:15"
     },
+    "2019-02-04|OT|00:51|Tyler Madden": {
+      "post_id": "1092637749071335424",
+      "clip_url": "https://x.com/GoNUmhockey/status/1092637749071335424",
+      "handle": "GoNUmhockey",
+      "text": "Watch to see the winner. Stay to see the celly. 😱\n\nThe #HowlinHuskies will have a chance to defend the #Beanpot next Monday! https://t.co/TSbVw6plsL",
+      "date_posted": "Tue Feb 05 04:15:14 +0000 2019",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/DynUPHbV4AArURh.jpg",
+      "likes": 549,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Tyler Madden",
+      "matched_period": "OT",
+      "matched_time": "00:51"
+    },
     "2019-02-04|1st|03:14|Patrick Schule": {
       "post_id": "1092601127885914112",
       "clip_url": "https://x.com/GoNUmhockey/status/1092601127885914112",
@@ -21424,14 +20450,14 @@
       "matched_time": "03:14"
     },
     "2019-02-01|3rd|08:24|Brandon Hawkins": {
-      "post_id": "1091494419407073280",
-      "clip_url": "https://x.com/GoNUmhockey/status/1091494419407073280",
+      "post_id": "1091515795388002304",
+      "clip_url": "https://x.com/GoNUmhockey/status/1091515795388002304",
       "handle": "GoNUmhockey",
-      "text": "Bang-bang chance there for the #HowlinHuskies as Hawkins redirects a shot before a Filipe bid on the rebound late in the frame https://t.co/u3boysjUOs",
-      "date_posted": "Sat Feb 02 00:32:03 +0000 2019",
+      "text": "Davies dangles through the defense, then gets TWO shots blocked before Hawkins loads up and buries the GTG with 11:36 left in regulation\n\n#HowlinHuskies https://t.co/JZGNKDCZUu",
+      "date_posted": "Sat Feb 02 01:56:59 +0000 2019",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DyXEYnHU8AAoQ2b.jpg",
-      "likes": 3,
+      "thumbnail_url": "https://pbs.twimg.com/media/DyXX05mVAAEBA6t.jpg",
+      "likes": 15,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Brandon Hawkins",
@@ -21454,6 +20480,21 @@
       "matched_time": "02:45"
     },
     "2019-01-19|OT|01:12|Tyler Madden": {
+      "post_id": "1086813669579603969",
+      "clip_url": "https://x.com/GoNUmhockey/status/1086813669579603969",
+      "handle": "GoNUmhockey",
+      "text": "No words.....\n\n#SCtop10 | #HowlinHuskies",
+      "date_posted": "Sun Jan 20 02:32:25 +0000 2019",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/DxUjRJsVYAE_YpM.jpg",
+      "likes": 326,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Tyler Madden",
+      "matched_period": "OT",
+      "matched_time": "01:12"
+    },
+    "2019-01-19|2nd|11:04|Jeremy Davies": {
       "post_id": "1086795002276020224",
       "clip_url": "https://x.com/GoNUmhockey/status/1086795002276020224",
       "handle": "GoNUmhockey",
@@ -21462,21 +20503,6 @@
       "clip_type": "goal",
       "thumbnail_url": "https://pbs.twimg.com/media/DxUSSiyU0AA30fZ.jpg",
       "likes": 67,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Tyler Madden",
-      "matched_period": "OT",
-      "matched_time": "01:12"
-    },
-    "2019-01-19|2nd|11:04|Jeremy Davies": {
-      "post_id": "1086792612630024192",
-      "clip_url": "https://x.com/GoNUmhockey/status/1086792612630024192",
-      "handle": "GoNUmhockey",
-      "text": "Big defensive play from Davies to break up Makar on a Minuteman rush. We're still scoreless with 12 minutes left in the second period.\n\n#HowlinHuskies https://t.co/uGJ48h6GxO",
-      "date_posted": "Sun Jan 20 01:08:45 +0000 2019",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DxUQHbmUcAAmUW-.jpg",
-      "likes": 8,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Jeremy Davies",
@@ -21497,36 +20523,6 @@
       "matched_scorer": "Zach Solow",
       "matched_period": "OT",
       "matched_time": "04:21"
-    },
-    "2018-12-08|3rd|18:43|Tyler Madden": {
-      "post_id": "1071599543022686208",
-      "clip_url": "https://x.com/GoNUmhockey/status/1071599543022686208",
-      "handle": "GoNUmhockey",
-      "text": "Tyler Madden had a monster game for the #HowlinHuskies, finishing with a goal and three assists.\n\n@usahockey, he’s all yours! https://t.co/DBFuC9aUBl",
-      "date_posted": "Sun Dec 09 02:56:55 +0000 2018",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/1071599095985319937/pu/img/zTknYydsqjxQzCOk.jpg",
-      "likes": 16,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Tyler Madden",
-      "matched_period": "3rd",
-      "matched_time": "18:43"
-    },
-    "2018-12-08|3rd|10:48|Liam Pecararo": {
-      "post_id": "1071561875115008000",
-      "clip_url": "https://x.com/GoNUmhockey/status/1071561875115008000",
-      "handle": "GoNUmhockey",
-      "text": "The power play's over, but we're still up 1-0 thanks to this play from Hawkins on a Merrimack shorthanded bid | #HowlinHuskies https://t.co/8gAa9oTUEI",
-      "date_posted": "Sun Dec 09 00:27:14 +0000 2018",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/Dt7z1pQUwAAMAE_.jpg",
-      "likes": 3,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Liam Pecararo",
-      "matched_period": "3rd",
-      "matched_time": "10:48"
     },
     "2018-12-08|3rd|07:11|Grant Jozefek": {
       "post_id": "1071585908497891328",
@@ -21559,14 +20555,14 @@
       "matched_time": "02:19"
     },
     "2018-12-08|3rd|00:47|Eric Williams": {
-      "post_id": "1071570405394067456",
-      "clip_url": "https://x.com/GoNUmhockey/status/1071570405394067456",
+      "post_id": "1071584044683472897",
+      "clip_url": "https://x.com/GoNUmhockey/status/1071584044683472897",
       "handle": "GoNUmhockey",
-      "text": "Captain Williams with an absolute missile off the left post following a face-off win. That didn't miss by much | #HowlinHuskies https://t.co/DRRQCD7RKA",
-      "date_posted": "Sun Dec 09 01:01:08 +0000 2018",
+      "text": "Ok, highlights coming your way. Here's Williams' laser off a feed from Plevy 47 seconds into the third period that made it 3-1 .... \n\n#HowlinHuskies https://t.co/kBaGx1CkOz",
+      "date_posted": "Sun Dec 09 01:55:19 +0000 2018",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/Dt77mURU4AAuw3V.jpg",
-      "likes": 2,
+      "thumbnail_url": "https://pbs.twimg.com/media/Dt8IASsUcAANJrt.jpg",
+      "likes": 6,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Eric Williams",
@@ -21602,6 +20598,21 @@
       "matched_scorer": "Jeremy Davies",
       "matched_period": "1st",
       "matched_time": "05:49"
+    },
+    "2018-11-30|2nd|18:38|John Picking": {
+      "post_id": "1068679285513179136",
+      "clip_url": "https://x.com/GoNUmhockey/status/1068679285513179136",
+      "handle": "GoNUmhockey",
+      "text": "Picks get his second of the period, this one on the power play from Hampton and Harris | #HowlinHuskies https://t.co/YSdPxUfuDh",
+      "date_posted": "Sat Dec 01 01:32:51 +0000 2018",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/DtS2JFHVAAAtvPX.jpg",
+      "likes": 12,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "John Picking",
+      "matched_period": "2nd",
+      "matched_time": "18:38"
     },
     "2018-11-30|2nd|13:20|John Picking": {
       "post_id": "1068676608087646208",
@@ -21648,21 +20659,6 @@
       "matched_period": "1st",
       "matched_time": "01:27"
     },
-    "2018-11-24|3rd|14:31|Tyler Madden": {
-      "post_id": "1066490436238209024",
-      "clip_url": "https://x.com/GoNUmhockey/status/1066490436238209024",
-      "handle": "GoNUmhockey",
-      "text": "Look at this sequence by Madden. First the big shot block on the PK to draw a call, then springing Filipe for the shorthanded bid. We'll play four-on-four\n\n#HowlinHuskies https://t.co/aeXnKKGnmp",
-      "date_posted": "Sun Nov 25 00:35:09 +0000 2018",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DszvZNxUwAALEK4.jpg",
-      "likes": 13,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Tyler Madden",
-      "matched_period": "3rd",
-      "matched_time": "14:31"
-    },
     "2018-11-10|3rd|15:32|Tyler Madden": {
       "post_id": "1061443437638049793",
       "clip_url": "https://x.com/GoNUmhockey/status/1061443437638049793",
@@ -21679,21 +20675,6 @@
       "matched_time": "15:32"
     },
     "2018-11-10|3rd|03:57|Grant Jozefek": {
-      "post_id": "1061440002905624576",
-      "clip_url": "https://x.com/GoNUmhockey/status/1061440002905624576",
-      "handle": "GoNUmhockey",
-      "text": "Have a look at that first goal from Jozy that made it 3-2 early in the third period #HowlinHuskies https://t.co/DZnxKaIjML",
-      "date_posted": "Sun Nov 11 02:06:31 +0000 2018",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/Drr-DGxUUAALlyN.jpg",
-      "likes": 9,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Grant Jozefek",
-      "matched_period": "3rd",
-      "matched_time": "03:57"
-    },
-    "2018-11-10|3rd|01:40|Grant Jozefek": {
       "post_id": "1061440925879037953",
       "clip_url": "https://x.com/GoNUmhockey/status/1061440925879037953",
       "handle": "GoNUmhockey",
@@ -21702,6 +20683,21 @@
       "clip_type": "goal",
       "thumbnail_url": "https://pbs.twimg.com/media/Drr-5FwVAAAxXF8.jpg",
       "likes": 6,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Grant Jozefek",
+      "matched_period": "3rd",
+      "matched_time": "03:57"
+    },
+    "2018-11-10|3rd|01:40|Grant Jozefek": {
+      "post_id": "1061440002905624576",
+      "clip_url": "https://x.com/GoNUmhockey/status/1061440002905624576",
+      "handle": "GoNUmhockey",
+      "text": "Have a look at that first goal from Jozy that made it 3-2 early in the third period #HowlinHuskies https://t.co/DZnxKaIjML",
+      "date_posted": "Sun Nov 11 02:06:31 +0000 2018",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/Drr-DGxUUAALlyN.jpg",
+      "likes": 9,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Grant Jozefek",
@@ -21754,14 +20750,14 @@
       "matched_time": "11:17"
     },
     "2018-11-09|2nd|09:07|Jeremy Davies": {
-      "post_id": "1061050723306065920",
-      "clip_url": "https://x.com/GoNUmhockey/status/1061050723306065920",
+      "post_id": "1061066259326894082",
+      "clip_url": "https://x.com/GoNUmhockey/status/1061066259326894082",
       "handle": "GoNUmhockey",
-      "text": "Beauty of a feed by Davies to find Filipe down low for a chance on Huska. We're scoreless midway through the opening frame | #HowlinHuskies https://t.co/BGIKNKRTaU",
-      "date_posted": "Sat Nov 10 00:19:40 +0000 2018",
+      "text": "Great puck movement on the power play. Great screen. Great goal.\n\n#HowlinHuskies https://t.co/du3BceS5kD",
+      "date_posted": "Sat Nov 10 01:21:24 +0000 2018",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DrmcATnVAAAwDaK.jpg",
-      "likes": 4,
+      "thumbnail_url": "https://pbs.twimg.com/media/DrmqImLU4AEug_k.jpg",
+      "likes": 6,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Jeremy Davies",
@@ -21799,34 +20795,19 @@
       "matched_time": "02:07"
     },
     "2018-10-27|3rd|13:35|Grant Jozefek": {
-      "post_id": "1056334399707406336",
-      "clip_url": "https://x.com/GoNUmhockey/status/1056334399707406336",
+      "post_id": "1056350689037713408",
+      "clip_url": "https://x.com/GoNUmhockey/status/1056350689037713408",
       "handle": "GoNUmhockey",
-      "text": "Strrrrretch pass from Davies up to Jozefek early in the second, but the junior loses his footing during the 1-on-2 | #HowlinHuskies https://t.co/ozPXyE23Dz",
-      "date_posted": "Sat Oct 27 23:58:41 +0000 2018",
+      "text": "Long pass from Willy up to Jozefek, who has a little give-and-go with Solow for the 3-2 lead! | #HowlinHuskies https://t.co/WhwXGyn5Hp",
+      "date_posted": "Sun Oct 28 01:03:24 +0000 2018",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DqjaiDRXgAAF-3d.jpg",
-      "likes": 1,
+      "thumbnail_url": "https://pbs.twimg.com/media/DqjpWQSWwAAMVYA.jpg",
+      "likes": 17,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Grant Jozefek",
       "matched_period": "3rd",
       "matched_time": "13:35"
-    },
-    "2018-10-27|3rd|01:38|Biagio Lerario": {
-      "post_id": "1056348144701566982",
-      "clip_url": "https://x.com/GoNUmhockey/status/1056348144701566982",
-      "handle": "GoNUmhockey",
-      "text": "Griff goes airborne trying to bury that one for the go-ahead goal #HowlinHuskies https://t.co/QI2vaCoxAw",
-      "date_posted": "Sun Oct 28 00:53:18 +0000 2018",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DqjnCKcXQAAAgNo.jpg",
-      "likes": 3,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Biagio Lerario",
-      "matched_period": "3rd",
-      "matched_time": "01:38"
     },
     "2018-10-27|2nd|18:22|Eric Williams": {
       "post_id": "1056342967126908928",
@@ -21842,6 +20823,21 @@
       "matched_scorer": "Eric Williams",
       "matched_period": "2nd",
       "matched_time": "18:22"
+    },
+    "2018-10-26|3rd|17:03|Patrick Schule": {
+      "post_id": "1055992223324504064",
+      "clip_url": "https://x.com/GoNUmhockey/status/1055992223324504064",
+      "handle": "GoNUmhockey",
+      "text": "Teamwork, baby. Big faceoff win by Picking, Davies go high off the glass, and Paddy chases it down and buries it | #HowlinHuskies https://t.co/7yKng4cSzM",
+      "date_posted": "Sat Oct 27 01:19:00 +0000 2018",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/DqejU0MX4AE1pwk.jpg",
+      "likes": 8,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Patrick Schule",
+      "matched_period": "3rd",
+      "matched_time": "17:03"
     },
     "2018-10-26|3rd|09:11|Grant Jozefek": {
       "post_id": "1055988370571022337",
@@ -21933,36 +20929,6 @@
       "matched_period": "3rd",
       "matched_time": "12:01"
     },
-    "2018-03-24|2nd|18:04|Dylan Sikura": {
-      "post_id": "977206677245169665",
-      "clip_url": "https://x.com/GoNUmhockey/status/977206677245169665",
-      "handle": "GoNUmhockey",
-      "text": "Let Dylan Sikura's teammates tell you why you should vote for him for the @HobeyBakerAward. Voting closes on Sunday, so head to https://t.co/oMbjISXkim now!\n\n#HowlinHuskies | #OurTime https://t.co/0GvVnlpqG9",
-      "date_posted": "Fri Mar 23 15:33:22 +0000 2018",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/977201772392599553/pu/img/gtilrd1bM7CqDtGw.jpg",
-      "likes": 42,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Dylan Sikura",
-      "matched_period": "2nd",
-      "matched_time": "18:04"
-    },
-    "2018-03-16|2nd|18:06|Dylan Sikura": {
-      "post_id": "974708667357462530",
-      "clip_url": "https://x.com/GoNUmhockey/status/974708667357462530",
-      "handle": "GoNUmhockey",
-      "text": "It's after 2 p.m., so you should've already voted for Adam Gaudette or Dylan Sikura for the @HobeyBakerAward by now. \n\nBut if you haven't, head to https://t.co/5sUYRbBvLC right now, and here's why:\n\n#HowlinHuskies | #OurTime https://t.co/5CST2thyb8",
-      "date_posted": "Fri Mar 16 18:07:10 +0000 2018",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/974708370425827328/pu/img/xTv5I8nLeH0R0_RN.jpg",
-      "likes": 22,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Dylan Sikura",
-      "matched_period": "2nd",
-      "matched_time": "18:06"
-    },
     "2018-03-10|2nd|18:56|Nolan Stevens": {
       "post_id": "972651944400465921",
       "clip_url": "https://x.com/GoNUmhockey/status/972651944400465921",
@@ -22053,6 +21019,21 @@
       "matched_period": "1st",
       "matched_time": "03:42"
     },
+    "2018-03-09|3rd|13:48|Dylan Sikura": {
+      "post_id": "972303008938602501",
+      "clip_url": "https://x.com/GoNUmhockey/status/972303008938602501",
+      "handle": "GoNUmhockey",
+      "text": "Hey, the game's over! Here's the game-winning goal from earlier:\n\n#HowlinHuskies | #GoNU https://t.co/bB7fjw5rep",
+      "date_posted": "Sat Mar 10 02:47:56 +0000 2018",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/DX5Qbb4VAAAUi9S.jpg",
+      "likes": 50,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Dylan Sikura",
+      "matched_period": "3rd",
+      "matched_time": "13:48"
+    },
     "2018-03-09|2nd|08:51|Nolan Stevens": {
       "post_id": "972288200268955649",
       "clip_url": "https://x.com/GoNUmhockey/status/972288200268955649",
@@ -22114,14 +21095,14 @@
       "matched_time": "09:47"
     },
     "2018-02-02|2nd|00:55|Nolan Stevens": {
-      "post_id": "959584873043312640",
-      "clip_url": "https://x.com/GoNUmhockey/status/959584873043312640",
+      "post_id": "959593786111217664",
+      "clip_url": "https://x.com/GoNUmhockey/status/959593786111217664",
       "handle": "GoNUmhockey",
-      "text": "Gaudette gets loose atop the circle and whistles one in on Tirone, who's able to cover as Stevens bears down in the crease #GoNU https://t.co/k7ogDR2ECZ",
-      "date_posted": "Sat Feb 03 00:30:36 +0000 2018",
+      "text": "Look at the mittens on Nolan Stevens, eh @Buccigross? That's career goal No. 50 for The Captain #GoNU https://t.co/mLhjvFRDtN",
+      "date_posted": "Sat Feb 03 01:06:01 +0000 2018",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DVEhWfJU8AYEDf0.jpg",
-      "likes": 4,
+      "thumbnail_url": "https://pbs.twimg.com/media/DVEpdSqU8AI9G1P.jpg",
+      "likes": 47,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Nolan Stevens",
@@ -22233,6 +21214,21 @@
       "matched_period": "1st",
       "matched_time": "00:31"
     },
+    "2018-01-13|3rd|18:57|Nolan Stevens": {
+      "post_id": "952337498058838017",
+      "clip_url": "https://x.com/GoNUmhockey/status/952337498058838017",
+      "handle": "GoNUmhockey",
+      "text": "WATCH: Nolan buries it from center ice for his 13th of the year!\n\n#GoNU | #RedBlackOnePack https://t.co/n3S2kGUZM2",
+      "date_posted": "Sun Jan 14 00:32:07 +0000 2018",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/DTdh5zEU8AEY7rj.jpg",
+      "likes": 9,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Nolan Stevens",
+      "matched_period": "3rd",
+      "matched_time": "18:57"
+    },
     "2018-01-13|3rd|15:10|Brandon Hawkins": {
       "post_id": "952335877576912896",
       "clip_url": "https://x.com/GoNUmhockey/status/952335877576912896",
@@ -22338,6 +21334,21 @@
       "matched_period": "1st",
       "matched_time": "11:16"
     },
+    "2018-01-06|3rd|13:30|Adam Gaudette": {
+      "post_id": "949823512818065409",
+      "clip_url": "https://x.com/GoNUmhockey/status/949823512818065409",
+      "handle": "GoNUmhockey",
+      "text": "WATCH: Gaudette follows his own rebound off an initial feed from Sikura to put his second of the night!\n\n#GoNU | #RedBlackOnePack https://t.co/xpECeH1lYP",
+      "date_posted": "Sun Jan 07 02:02:26 +0000 2018",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/DS5zcnFUQAEweBk.jpg",
+      "likes": 10,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Adam Gaudette",
+      "matched_period": "3rd",
+      "matched_time": "13:30"
+    },
     "2018-01-06|3rd|05:06|Brandon Hawkins": {
       "post_id": "949819932887285760",
       "clip_url": "https://x.com/GoNUmhockey/status/949819932887285760",
@@ -22397,21 +21408,6 @@
       "matched_scorer": "Nolan Stevens",
       "matched_period": "1st",
       "matched_time": "14:42"
-    },
-    "2018-01-06|1st|10:04|Adam Gaudette": {
-      "post_id": "949823512818065409",
-      "clip_url": "https://x.com/GoNUmhockey/status/949823512818065409",
-      "handle": "GoNUmhockey",
-      "text": "WATCH: Gaudette follows his own rebound off an initial feed from Sikura to put his second of the night!\n\n#GoNU | #RedBlackOnePack https://t.co/xpECeH1lYP",
-      "date_posted": "Sun Jan 07 02:02:26 +0000 2018",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DS5zcnFUQAEweBk.jpg",
-      "likes": 10,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Adam Gaudette",
-      "matched_period": "1st",
-      "matched_time": "10:04"
     },
     "2017-12-30|3rd|19:45|Matt Filipe": {
       "post_id": "947287881571119104",
@@ -22578,7 +21574,7 @@
       "matched_period": "3rd",
       "matched_time": "11:50"
     },
-    "2017-11-10|3rd|13:55|Lincoln Griffin": {
+    "2017-11-10|3rd|06:39|Lincoln Griffin": {
       "post_id": "929165181241790464",
       "clip_url": "https://x.com/GoNUmhockey/status/929165181241790464",
       "handle": "GoNUmhockey",
@@ -22587,21 +21583,6 @@
       "clip_type": "goal",
       "thumbnail_url": "https://pbs.twimg.com/media/DOUOzQ3UEAAfy0L.jpg",
       "likes": 18,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Lincoln Griffin",
-      "matched_period": "3rd",
-      "matched_time": "13:55"
-    },
-    "2017-11-10|3rd|06:39|Lincoln Griffin": {
-      "post_id": "929154869641936896",
-      "clip_url": "https://x.com/GoNUmhockey/status/929154869641936896",
-      "handle": "GoNUmhockey",
-      "text": "WATCH: Lincoln Griffin LOVES blocking shots. Big one here that allowed NU to clear the zone on the PK\n\n#GoNU | #RedBlackOnePack https://t.co/1Yt2gpCkJm",
-      "date_posted": "Sat Nov 11 01:12:38 +0000 2017",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DOUFbNPU8AACP_9.jpg",
-      "likes": 4,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Lincoln Griffin",
@@ -22908,21 +21889,6 @@
       "matched_period": "1st",
       "matched_time": "03:47"
     },
-    "2017-10-06|3rd|15:56|Zach Solow": {
-      "post_id": "916444544475873280",
-      "clip_url": "https://x.com/GoNUmhockey/status/916444544475873280",
-      "handle": "GoNUmhockey",
-      "text": "WATCH: Solow sends the puck up to Shea, whose wrister from the point is tipped inside the left post \n\n#GoNU | #RedBlackOnePack https://t.co/yT6I5F1tPj",
-      "date_posted": "Fri Oct 06 23:26:20 +0000 2017",
-      "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DLfdc13VoAAoEHF.jpg",
-      "likes": 3,
-      "views": 0,
-      "priority": 100,
-      "matched_scorer": "Zach Solow",
-      "matched_period": "3rd",
-      "matched_time": "15:56"
-    },
     "2017-10-06|2nd|19:47|Matt Filipe": {
       "post_id": "916462813886869504",
       "clip_url": "https://x.com/GoNUmhockey/status/916462813886869504",
@@ -22937,6 +21903,21 @@
       "matched_scorer": "Matt Filipe",
       "matched_period": "2nd",
       "matched_time": "19:47"
+    },
+    "2017-10-06|2nd|12:08|Grant Jozefek": {
+      "post_id": "916458024234917888",
+      "clip_url": "https://x.com/GoNUmhockey/status/916458024234917888",
+      "handle": "GoNUmhockey",
+      "text": "WATCH: ... and then Jozefek pots his second of the night after Stevens creates a turnover behind the cage\n\n#GoNU | #RedBlackOnePack https://t.co/DWEwU3FvWg",
+      "date_posted": "Sat Oct 07 00:19:54 +0000 2017",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/DLfptjNVAAApDSX.jpg",
+      "likes": 11,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Grant Jozefek",
+      "matched_period": "2nd",
+      "matched_time": "12:08"
     },
     "2017-10-06|2nd|10:47|Matt Filipe": {
       "post_id": "916457930924351488",
@@ -22984,14 +21965,14 @@
       "matched_time": "17:40"
     },
     "2017-10-06|1st|10:13|Grant Jozefek": {
-      "post_id": "916458024234917888",
-      "clip_url": "https://x.com/GoNUmhockey/status/916458024234917888",
+      "post_id": "916444544475873280",
+      "clip_url": "https://x.com/GoNUmhockey/status/916444544475873280",
       "handle": "GoNUmhockey",
-      "text": "WATCH: ... and then Jozefek pots his second of the night after Stevens creates a turnover behind the cage\n\n#GoNU | #RedBlackOnePack https://t.co/DWEwU3FvWg",
-      "date_posted": "Sat Oct 07 00:19:54 +0000 2017",
+      "text": "WATCH: Solow sends the puck up to Shea, whose wrister from the point is tipped inside the left post \n\n#GoNU | #RedBlackOnePack https://t.co/yT6I5F1tPj",
+      "date_posted": "Fri Oct 06 23:26:20 +0000 2017",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/DLfptjNVAAApDSX.jpg",
-      "likes": 11,
+      "thumbnail_url": "https://pbs.twimg.com/media/DLfdc13VoAAoEHF.jpg",
+      "likes": 3,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Grant Jozefek",
@@ -23239,14 +22220,14 @@
       "matched_time": "04:09"
     },
     "2017-03-03|3rd|19:17|Nolan Stevens": {
-      "post_id": "837834719081320448",
-      "clip_url": "https://x.com/GoNUmhockey/status/837834719081320448",
+      "post_id": "837851609077972993",
+      "clip_url": "https://x.com/GoNUmhockey/status/837851609077972993",
       "handle": "GoNUmhockey",
-      "text": "WATCH: UConn with the shorthanded bid, but Rucker makes his best stop of the night going post-to-post #GoNU https://t.co/emIf27CQqg",
-      "date_posted": "Sat Mar 04 01:18:57 +0000 2017",
+      "text": "WATCH: Great effort from Nolan to work the puck out of the zone and burying the empty netter #GoNU https://t.co/4NQhnrXdIr",
+      "date_posted": "Sat Mar 04 02:26:04 +0000 2017",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/C6CWO1YUwAA0Ske.jpg",
-      "likes": 2,
+      "thumbnail_url": "https://pbs.twimg.com/media/C6Cll6wUwAEC5H-.jpg",
+      "likes": 1,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Nolan Stevens",
@@ -23372,6 +22353,21 @@
       "matched_scorer": "Zach Aston-Reese",
       "matched_period": "2nd",
       "matched_time": "05:43"
+    },
+    "2017-02-10|1st|17:05|Nolan Stevens": {
+      "post_id": "830214094414176257",
+      "clip_url": "https://x.com/GoNUmhockey/status/830214094414176257",
+      "handle": "GoNUmhockey",
+      "text": "WATCH: and 22 seconds later, Nolan nets his second of the evening #GoNU https://t.co/ZjcvkB50uY",
+      "date_posted": "Sat Feb 11 00:37:19 +0000 2017",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/C4WDUEPUYAA86w8.jpg",
+      "likes": 9,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Nolan Stevens",
+      "matched_period": "1st",
+      "matched_time": "17:05"
     },
     "2017-02-10|1st|16:43|Adam Gaudette": {
       "post_id": "830213881670742016",
@@ -23553,7 +22549,7 @@
       "matched_period": "1st",
       "matched_time": "05:58"
     },
-    "2016-12-30|2nd|08:19|Adam Gaudette": {
+    "2016-12-30|2nd|13:59|Zach Aston-Reese": {
       "post_id": "815005121088090112",
       "clip_url": "https://x.com/GoNUmhockey/status/815005121088090112",
       "handle": "GoNUmhockey",
@@ -23562,6 +22558,21 @@
       "clip_type": "goal",
       "thumbnail_url": "https://pbs.twimg.com/media/C0961K8UAAAaqqP.jpg",
       "likes": 8,
+      "views": 0,
+      "priority": 100,
+      "matched_scorer": "Zach Aston-Reese",
+      "matched_period": "2nd",
+      "matched_time": "13:59"
+    },
+    "2016-12-30|2nd|08:19|Adam Gaudette": {
+      "post_id": "815002360787308544",
+      "clip_url": "https://x.com/GoNUmhockey/status/815002360787308544",
+      "handle": "GoNUmhockey",
+      "text": "WATCH: Sikura tosses it into a dangerous area, and Griffin's rebound pops out to Gaudette for his 10th of the season #GoNU https://t.co/hEc8iv2F4N",
+      "date_posted": "Sat Dec 31 01:11:19 +0000 2016",
+      "clip_type": "goal",
+      "thumbnail_url": "https://pbs.twimg.com/media/C094Uq5UQAAcSKh.jpg",
+      "likes": 2,
       "views": 0,
       "priority": 100,
       "matched_scorer": "Adam Gaudette",
@@ -23629,13 +22640,13 @@
       "matched_time": "02:17"
     },
     "2016-12-30|1st|00:47|Lincoln Griffin": {
-      "post_id": "815002360787308544",
-      "clip_url": "https://x.com/GoNUmhockey/status/815002360787308544",
+      "post_id": "814986547980169216",
+      "clip_url": "https://x.com/GoNUmhockey/status/814986547980169216",
       "handle": "GoNUmhockey",
-      "text": "WATCH: Sikura tosses it into a dangerous area, and Griffin's rebound pops out to Gaudette for his 10th of the season #GoNU https://t.co/hEc8iv2F4N",
-      "date_posted": "Sat Dec 31 01:11:19 +0000 2016",
+      "text": "WATCH: Huskies cause a turnover, and Grififn pots his fifth of the year #GoNU https://t.co/ot2yNLrnHq",
+      "date_posted": "Sat Dec 31 00:08:29 +0000 2016",
       "clip_type": "goal",
-      "thumbnail_url": "https://pbs.twimg.com/media/C094Uq5UQAAcSKh.jpg",
+      "thumbnail_url": "https://pbs.twimg.com/media/C09p8NCUsAAe5nO.jpg",
       "likes": 2,
       "views": 0,
       "priority": 100,
