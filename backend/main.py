@@ -1036,7 +1036,7 @@ def get_leaders(
     scope: str = Query(default="all", pattern="^(all|conference|beanpot|postseason|ncaa)$"),
     location: str = Query(default="all", pattern="^(all|Home|Away|Neutral|home|away|neutral)$"),
     opponent: str | None = Query(default=None, max_length=100),
-    limit: int = Query(default=35, ge=1, le=100),
+    limit: int = Query(default=35, ge=1, le=1000),
 ) -> dict[str, Any]:
     ds = _require_datasets()
     target_season = season or (ds.available_seasons[0] if ds.available_seasons else "")

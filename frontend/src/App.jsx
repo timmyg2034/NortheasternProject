@@ -741,6 +741,8 @@ export default function App() {
   const [leaderLocation, setLeaderLocation] = useState("all");
   const [leaderOpponent, setLeaderOpponent] = useState("");
   const [statsView, setStatsView] = useState("players"); // "players" | "team"
+  const [leaderSearch, setLeaderSearch] = useState("");
+  const [showAllLeaders, setShowAllLeaders] = useState(false);
 
   // Records & History state
   const [recordsData, setRecordsData] = useState(null);
@@ -1396,11 +1398,12 @@ export default function App() {
     if (tab === "leaders") {
       setLeadersLoading(true);
       setLeadersError("");
+      setShowAllLeaders(false);
       const params = new URLSearchParams({
         season: selectedSeason,
         scope: leaderScope,
         location: leaderLocation,
-        limit: "35",
+        limit: "1000",
       });
       if (leaderOpponent) {
         params.set("opponent", leaderOpponent);
@@ -1559,6 +1562,38 @@ export default function App() {
     });
     return list;
   }, [leaders, leaderSort]);
+
+  const leaderQuery = leaderSearch.trim().toLowerCase();
+
+  const filteredSkaters = useMemo(() => {
+    if (!leaderQuery) return sortedSkaters;
+    const numQ = leaderQuery.startsWith("#") ? leaderQuery.slice(1) : leaderQuery;
+    return sortedSkaters.filter(
+      (p) =>
+        String(p.player_name ?? "").toLowerCase().includes(leaderQuery) ||
+        (numQ.length > 0 && String(p.jersey_number ?? "").toLowerCase().includes(numQ)) ||
+        String(p.position ?? "").toLowerCase().includes(leaderQuery)
+    );
+  }, [sortedSkaters, leaderQuery]);
+
+  const displayedSkaters = useMemo(() => {
+    if (leaderQuery || selectedSeason !== "all" || showAllLeaders) {
+      return filteredSkaters;
+    }
+    return filteredSkaters.slice(0, 35);
+  }, [filteredSkaters, leaderQuery, selectedSeason, showAllLeaders]);
+
+  const filteredGoalies = useMemo(() => {
+    if (!leaders?.goalies) return [];
+    if (!leaderQuery) return leaders.goalies;
+    const numQ = leaderQuery.startsWith("#") ? leaderQuery.slice(1) : leaderQuery;
+    return leaders.goalies.filter(
+      (g) =>
+        String(g.player_name ?? "").toLowerCase().includes(leaderQuery) ||
+        (numQ.length > 0 && String(g.jersey_number ?? "").toLowerCase().includes(numQ)) ||
+        String(g.position ?? "G").toLowerCase().includes(leaderQuery)
+    );
+  }, [leaders, leaderQuery]);
 
   const filteredRoster = useMemo(() => {
     if (!roster?.players) return [];
@@ -3607,6 +3642,20 @@ export default function App() {
                     Team Stats
                   </button>
                 </div>
+
+                {statsView === "players" && (
+                  <div className="search-wrap">
+                    <SearchIcon />
+                    <input
+                      type="search"
+                      className="text-input search-input"
+                      aria-label="Filter players by name, number, or position"
+                      placeholder="Filter by name, #, position..."
+                      value={leaderSearch}
+                      onChange={(e) => setLeaderSearch(e.target.value)}
+                    />
+                  </div>
+                )}
               </div>
             )}
 
@@ -4022,134 +4071,155 @@ export default function App() {
             {!leadersLoading && leadersError && (
               <p className="error-text" role="alert">{leadersError}</p>
             )}
-            {!leadersLoading && !leadersError && sortedSkaters.length === 0 && (
+            {!leadersLoading && !leadersError && leaderQuery && filteredSkaters.length === 0 && filteredGoalies.length === 0 && (
+              <p className="muted">No players match &ldquo;{leaderSearch.trim()}&rdquo;.</p>
+            )}
+            {!leadersLoading && !leadersError && !leaderQuery && displayedSkaters.length === 0 && (
               <p className="muted">No skater stats found for this filter combination.</p>
             )}
-            {!leadersLoading && !leadersError && sortedSkaters.length > 0 && (
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">#</th>
-                      <th scope="col">Player</th>
-                      <th scope="col">Pos</th>
-                      {[
-                        ["gp", "GP", "Games Played"],
-                        ["goals", "G", "Goals"],
-                        ["assists", "A", "Assists"],
-                        ["points", "PTS", "Points"],
-                        ["shots", "SOG", "Shots on Goal"],
-                        ["shot_pct", "SH%", "Shooting Percentage"],
-                        ["plus_minus", "+/-", "Plus/Minus"],
-                        ["ppg", "PPG", "Power Play Goals"],
-                        ["shg", "SHG", "Short-Handed Goals"],
-                        ["gwg", "GWG", "Game-Winning Goals"],
-                        ["blocked_shots", "BLK", "Blocked Shots"],
-                        ["faceoffs_won", "FO", "Faceoffs (Won-Total)"],
-                        ["faceoff_pct", "FO%", "Faceoff Percentage"],
-                        ["pim", "PIM", "Penalty Minutes"],
-                        ["multi_point_games", "MPG", "Multi-Point Games"],
-                        ["multi_goal_games", "MGG", "Multi-Goal Games"],
-                        ["hat_tricks", "HTG", "Hat Tricks"],
-                      ].map(([colKey, label, fullLabel]) => {
-                        const isSorted = leaderSort.key === colKey;
-                        const ariaSort = isSorted
-                          ? leaderSort.dir === "desc"
-                            ? "descending"
-                            : "ascending"
-                          : "none";
-                        return (
-                          <th
-                            key={colKey}
-                            scope="col"
-                            className="sortable"
-                            aria-sort={ariaSort}
-                            tabIndex={0}
-                            aria-label={`Sort by ${fullLabel}`}
-                            onClick={() => toggleSort(colKey)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" || e.key === " ") {
-                                e.preventDefault();
-                                toggleSort(colKey);
-                              }
-                            }}
-                          >
-                            {label} {isSorted ? (leaderSort.dir === "desc" ? "↓" : "↑") : ""}
-                          </th>
-                        );
-                      })}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sortedSkaters.map((p) => (
-                      <tr key={p.player_name}>
-                        <td>{p.jersey_number}</td>
-                        <td>
-                          <span className="roster-player-cell">
-                            {p.image_url && (
-                              <img
-                                src={proxyImageUrl(p.image_url, 32, 32)}
-                                srcSet={proxyImageSrcSet(p.image_url, 32, 32)}
-                                alt=""
-                                className="player-avatar-sm"
-                                loading="lazy"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = "none";
-                                }}
-                              />
-                            )}
-                            <button
-                              type="button"
-                              className="player-link"
-                              onClick={() => openPlayer(p.player_name)}
+            {!leadersLoading && !leadersError && displayedSkaters.length > 0 && (
+              <>
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Player</th>
+                        <th scope="col">Pos</th>
+                        {[
+                          ["gp", "GP", "Games Played"],
+                          ["goals", "G", "Goals"],
+                          ["assists", "A", "Assists"],
+                          ["points", "PTS", "Points"],
+                          ["shots", "SOG", "Shots on Goal"],
+                          ["shot_pct", "SH%", "Shooting Percentage"],
+                          ["plus_minus", "+/-", "Plus/Minus"],
+                          ["ppg", "PPG", "Power Play Goals"],
+                          ["shg", "SHG", "Short-Handed Goals"],
+                          ["gwg", "GWG", "Game-Winning Goals"],
+                          ["blocked_shots", "BLK", "Blocked Shots"],
+                          ["faceoffs_won", "FO", "Faceoffs (Won-Total)"],
+                          ["faceoff_pct", "FO%", "Faceoff Percentage"],
+                          ["pim", "PIM", "Penalty Minutes"],
+                          ["multi_point_games", "MPG", "Multi-Point Games"],
+                          ["multi_goal_games", "MGG", "Multi-Goal Games"],
+                          ["hat_tricks", "HTG", "Hat Tricks"],
+                        ].map(([colKey, label, fullLabel]) => {
+                          const isSorted = leaderSort.key === colKey;
+                          const ariaSort = isSorted
+                            ? leaderSort.dir === "desc"
+                              ? "descending"
+                              : "ascending"
+                            : "none";
+                          return (
+                            <th
+                              key={colKey}
+                              scope="col"
+                              className="sortable"
+                              aria-sort={ariaSort}
+                              tabIndex={0}
+                              aria-label={`Sort by ${fullLabel}`}
+                              onClick={() => toggleSort(colKey)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                  e.preventDefault();
+                                  toggleSort(colKey);
+                                }
+                              }}
                             >
-                              {p.player_name}
-                            </button>
-                            <CaptainBadge role={p.captain_role} />
-                          </span>
-                        </td>
-                        <td>{p.position}</td>
-                        <td>{p.gp}</td>
-                        <td>{p.goals}</td>
-                        <td>{p.assists}</td>
-                        <td><strong>{p.points}</strong></td>
-                        <td>{p.shots ?? <span className="muted">N/A</span>}</td>
-                        <td>
-                          {p.shots !== undefined
-                            ? (formatRatio3(p.goals, p.shots) ?? ".000")
-                            : p.shot_pct !== undefined
-                              ? (Number(p.shot_pct) / 100).toFixed(3).replace(/^0/, "")
-                              : <span className="muted">N/A</span>}
-                        </td>
-                        <td>{p.plus_minus > 0 ? `+${p.plus_minus}` : p.plus_minus}</td>
-                        <td>{p.ppg !== undefined && p.ppg !== null ? p.ppg : <span className="muted">N/A</span>}</td>
-                        <td>{p.shg !== undefined && p.shg !== null ? p.shg : <span className="muted">N/A</span>}</td>
-                        <td>{p.gwg !== undefined && p.gwg !== null ? p.gwg : <span className="muted">N/A</span>}</td>
-                        <td>{hasModernTracking(selectedSeason) ? p.blocked_shots : <span className="muted">N/A</span>}</td>
-                        <td>
-                          {hasModernTracking(selectedSeason) && p.faceoffs_won !== undefined
-                            ? formatFaceoffs(p.faceoffs_won, p.faceoffs_lost)
-                            : <span className="muted">N/A</span>}
-                        </td>
-                        <td>
-                          {hasModernTracking(selectedSeason)
-                            ? (formatPct3(p.faceoffs_won, p.faceoffs_lost) ?? <span className="muted">N/A</span>)
-                            : <span className="muted">N/A</span>}
-                        </td>
-                        <td>{p.pim}</td>
-                        <td>{p.multi_point_games ?? 0}</td>
-                        <td>{p.multi_goal_games ?? 0}</td>
-                        <td>{p.hat_tricks ?? 0}</td>
+                              {label} {isSorted ? (leaderSort.dir === "desc" ? "↓" : "↑") : ""}
+                            </th>
+                          );
+                        })}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {displayedSkaters.map((p) => (
+                        <tr key={p.player_name}>
+                          <td>{p.jersey_number}</td>
+                          <td>
+                            <span className="roster-player-cell">
+                              {p.image_url && (
+                                <img
+                                  src={proxyImageUrl(p.image_url, 32, 32)}
+                                  srcSet={proxyImageSrcSet(p.image_url, 32, 32)}
+                                  alt=""
+                                  className="player-avatar-sm"
+                                  loading="lazy"
+                                  onError={(e) => {
+                                    e.currentTarget.style.display = "none";
+                                  }}
+                                />
+                              )}
+                              <button
+                                type="button"
+                                className="player-link"
+                                onClick={() => openPlayer(p.player_name)}
+                              >
+                                {p.player_name}
+                              </button>
+                              <CaptainBadge role={p.captain_role} />
+                            </span>
+                          </td>
+                          <td>{p.position}</td>
+                          <td>{p.gp}</td>
+                          <td>{p.goals}</td>
+                          <td>{p.assists}</td>
+                          <td><strong>{p.points}</strong></td>
+                          <td>{p.shots ?? <span className="muted">N/A</span>}</td>
+                          <td>
+                            {p.shots !== undefined
+                              ? (formatRatio3(p.goals, p.shots) ?? ".000")
+                              : p.shot_pct !== undefined
+                                ? (Number(p.shot_pct) / 100).toFixed(3).replace(/^0/, "")
+                                : <span className="muted">N/A</span>}
+                          </td>
+                          <td>{p.plus_minus > 0 ? `+${p.plus_minus}` : p.plus_minus}</td>
+                          <td>{p.ppg !== undefined && p.ppg !== null ? p.ppg : <span className="muted">N/A</span>}</td>
+                          <td>{p.shg !== undefined && p.shg !== null ? p.shg : <span className="muted">N/A</span>}</td>
+                          <td>{p.gwg !== undefined && p.gwg !== null ? p.gwg : <span className="muted">N/A</span>}</td>
+                          <td>{hasModernTracking(selectedSeason) ? p.blocked_shots : <span className="muted">N/A</span>}</td>
+                          <td>
+                            {hasModernTracking(selectedSeason) && p.faceoffs_won !== undefined
+                              ? formatFaceoffs(p.faceoffs_won, p.faceoffs_lost)
+                              : <span className="muted">N/A</span>}
+                          </td>
+                          <td>
+                            {hasModernTracking(selectedSeason)
+                              ? (formatPct3(p.faceoffs_won, p.faceoffs_lost) ?? <span className="muted">N/A</span>)
+                              : <span className="muted">N/A</span>}
+                          </td>
+                          <td>{p.pim}</td>
+                          <td>{p.multi_point_games ?? 0}</td>
+                          <td>{p.multi_goal_games ?? 0}</td>
+                          <td>{p.hat_tricks ?? 0}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {!leaderQuery && selectedSeason === "all" && filteredSkaters.length > 35 && (
+                  <div style={{ marginTop: 12, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+                    <span className="muted" style={{ fontSize: 13 }}>
+                      {showAllLeaders
+                        ? `Showing all ${filteredSkaters.length} skaters`
+                        : `Showing top ${displayedSkaters.length} of ${filteredSkaters.length} skaters — search above to find any player`}
+                    </span>
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      onClick={() => setShowAllLeaders((prev) => !prev)}
+                    >
+                      {showAllLeaders ? "Show Top 35" : `Show All (${filteredSkaters.length})`}
+                    </button>
+                  </div>
+                )}
+              </>
             )}
 
-            {!leadersLoading && leaders?.goalies?.length > 0 && (
+            {!leadersLoading && !leadersError && filteredGoalies.length > 0 && (
               <>
-                <h3 style={{ marginTop: 20 }}>Goalies</h3>
+                <h3 style={{ marginTop: displayedSkaters.length > 0 ? 20 : 0 }}>Goalies</h3>
                 <div className="table-wrap">
                   <table className="data-table">
                     <thead>
@@ -4166,7 +4236,7 @@ export default function App() {
                       </tr>
                     </thead>
                     <tbody>
-                      {leaders.goalies.map((g) => (
+                      {filteredGoalies.map((g) => (
                         <tr key={g.player_name}>
                           <td>{g.jersey_number}</td>
                           <td>
