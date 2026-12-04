@@ -1,13 +1,21 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T20:26:12Z",
+  "generated_at": "2026-12-04T06:19:28Z",
   "model": "gemini-3.6-flash",
   "stats": {
-    "games_processed": 108,
-    "games_with_goal_clips": 104,
-    "matched_goal_clips": 364
+    "games_processed": 110,
+    "games_with_goal_clips": 106,
+    "matched_goal_clips": 371
   },
   "processed_games": {
+    "2026-11-24": {
+      "video_id": "DQcWmO8PUbg",
+      "model": "gemini-3.6-flash",
+      "processed_at": "2026-12-04T06:18:31Z",
+      "goals_requested": 5,
+      "goals_matched": 5,
+      "status": "ok"
+    },
     "2026-10-31": {
       "video_id": "IudqJU_hWUA",
       "model": "gemini-3.6-flash",
@@ -456,6 +464,14 @@
       "goals_matched": 0,
       "status": "ok"
     },
+    "2019-03-22": {
+      "video_id": "bT4QPArdK0w",
+      "model": "gemini-3.6-flash",
+      "processed_at": "2026-12-04T06:19:07Z",
+      "goals_requested": 2,
+      "goals_matched": 2,
+      "status": "ok"
+    },
     "2019-03-01": {
       "video_id": "GvEA73StXeM",
       "model": "gemini-3.6-flash",
@@ -874,6 +890,91 @@
     }
   },
   "goals": {
+    "2026-11-24|3rd|19:00.1|Matthew Perkins": {
+      "source": "youtube",
+      "video_id": "DQcWmO8PUbg",
+      "clip_url": "https://www.youtube.com/watch?v=DQcWmO8PUbg&t=293s",
+      "goal_seconds": 303,
+      "start_seconds": 293,
+      "end_seconds": 318,
+      "channel": "ECAC Hockey",
+      "video_title": "Northeastern at Brown | NCAA Men’s Ice Hockey | Highlights - November 24, 2026 | #ECACHockey",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "5 Northeastern - 2 Brown",
+      "evidence": "Matthew Perkins scores into the empty net at 05:03 to make the score 5-2.",
+      "matched_scorer": "Matthew Perkins",
+      "matched_period": "3rd",
+      "matched_time": "19:00.1"
+    },
+    "2026-11-24|3rd|18:01|Alex Pineau": {
+      "source": "youtube",
+      "video_id": "DQcWmO8PUbg",
+      "clip_url": "https://www.youtube.com/watch?v=DQcWmO8PUbg&t=251s",
+      "goal_seconds": 265,
+      "start_seconds": 251,
+      "end_seconds": 280,
+      "channel": "ECAC Hockey",
+      "video_title": "Northeastern at Brown | NCAA Men’s Ice Hockey | Highlights - November 24, 2026 | #ECACHockey",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "4 Northeastern - 2 Brown",
+      "evidence": "Alex Pineau clears the puck down ice into an empty net at 04:25 to extend the lead to 4-2.",
+      "matched_scorer": "Alex Pineau",
+      "matched_period": "3rd",
+      "matched_time": "18:01"
+    },
+    "2026-11-24|2nd|19:43.4|Joaquim Lemay": {
+      "source": "youtube",
+      "video_id": "DQcWmO8PUbg",
+      "clip_url": "https://www.youtube.com/watch?v=DQcWmO8PUbg&t=207s",
+      "goal_seconds": 217,
+      "start_seconds": 207,
+      "end_seconds": 232,
+      "channel": "ECAC Hockey",
+      "video_title": "Northeastern at Brown | NCAA Men’s Ice Hockey | Highlights - November 24, 2026 | #ECACHockey",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "3 Northeastern - 2 Brown",
+      "evidence": "Joaquim Lemay fires a slap shot from the point that enters the net at 03:37 to put Northeastern ahead 3-2.",
+      "matched_scorer": "Joaquim Lemay",
+      "matched_period": "2nd",
+      "matched_time": "19:43.4"
+    },
+    "2026-11-24|2nd|04:15|Amine Hajibi": {
+      "source": "youtube",
+      "video_id": "DQcWmO8PUbg",
+      "clip_url": "https://www.youtube.com/watch?v=DQcWmO8PUbg&t=165s",
+      "goal_seconds": 174,
+      "start_seconds": 165,
+      "end_seconds": 189,
+      "channel": "ECAC Hockey",
+      "video_title": "Northeastern at Brown | NCAA Men’s Ice Hockey | Highlights - November 24, 2026 | #ECACHockey",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "2 Northeastern - 2 Brown",
+      "evidence": "Amine Hajibi scores on a power play one-timer from the right circle at 02:54 to tie the game 2-2.",
+      "matched_scorer": "Amine Hajibi",
+      "matched_period": "2nd",
+      "matched_time": "04:15"
+    },
+    "2026-11-24|1st|02:09|Matthew Perkins": {
+      "source": "youtube",
+      "video_id": "DQcWmO8PUbg",
+      "clip_url": "https://www.youtube.com/watch?v=DQcWmO8PUbg&t=20s",
+      "goal_seconds": 29,
+      "start_seconds": 20,
+      "end_seconds": 44,
+      "channel": "ECAC Hockey",
+      "video_title": "Northeastern at Brown | NCAA Men’s Ice Hockey | Highlights - November 24, 2026 | #ECACHockey",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "1 Northeastern - 0 Brown",
+      "evidence": "Matthew Perkins scores from the right circle in the first period to give Northeastern a 1-0 lead at 00:29.",
+      "matched_scorer": "Matthew Perkins",
+      "matched_period": "1st",
+      "matched_time": "02:09"
+    },
     "2026-10-31|OT|02:06|Tyler Fukakusa": {
       "source": "youtube",
       "video_id": "IudqJU_hWUA",
@@ -4106,6 +4207,40 @@
       "matched_scorer": "Zach Solow",
       "matched_period": "1st",
       "matched_time": "12:20"
+    },
+    "2019-03-22|OT|15:44|Zach Solow": {
+      "source": "youtube",
+      "video_id": "bT4QPArdK0w",
+      "clip_url": "https://www.youtube.com/watch?v=bT4QPArdK0w&t=498s",
+      "goal_seconds": 510,
+      "start_seconds": 498,
+      "end_seconds": 525,
+      "channel": "Hockey East",
+      "video_title": "2019 Hockey East Semifinal Highlights - Northeastern vs. Boston University",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "BU 1, NU 2",
+      "evidence": "Zach Solow snaps a shot from the slot past Oettinger at 08:30 in overtime for the game-winning goal.",
+      "matched_scorer": "Zach Solow",
+      "matched_period": "OT",
+      "matched_time": "15:44"
+    },
+    "2019-03-22|3rd|00:16|Tyler Madden": {
+      "source": "youtube",
+      "video_id": "bT4QPArdK0w",
+      "clip_url": "https://www.youtube.com/watch?v=bT4QPArdK0w&t=284s",
+      "goal_seconds": 297,
+      "start_seconds": 284,
+      "end_seconds": 312,
+      "channel": "Hockey East",
+      "video_title": "2019 Hockey East Semifinal Highlights - Northeastern vs. Boston University",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "BU 1, NU 1",
+      "evidence": "Tyler Madden scores on a rebound in front at 04:57 early in the third period to tie the game.",
+      "matched_scorer": "Tyler Madden",
+      "matched_period": "3rd",
+      "matched_time": "00:16"
     },
     "2019-03-01|2nd|03:06|Austin Plevy": {
       "source": "youtube",
