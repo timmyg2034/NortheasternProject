@@ -1,16 +1,33 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T19:32:11Z",
+  "generated_at": "2026-12-08T00:48:24Z",
   "last_run_mode": "api",
   "stats": {
-    "total_indexed_games": 186,
+    "total_indexed_games": 187,
     "curated_games": 19,
-    "auto_matched_games": 167,
+    "auto_matched_games": 168,
     "games_since_2013_total": 508,
-    "games_since_2013_matched": 183,
-    "games_since_2013_coverage_pct": 36.0
+    "games_since_2013_matched": 184,
+    "games_since_2013_coverage_pct": 36.2
   },
   "games": {
+    "2026-12-05": {
+      "video_id": "J9TSfA7_QT4",
+      "video_url": "https://www.youtube.com/watch?v=J9TSfA7_QT4",
+      "video_title": "NORTHEASTERN at MASSACHUSETTS | Men's Game Highlights | 12.5.2026",
+      "channel": "Hockey East",
+      "channel_handle": "@hockeyeastonline",
+      "source_key": "hockeyeast_highlights",
+      "published_at": "2026-12-07T20:28:05Z",
+      "opponent": "Massachusetts",
+      "season": "2026-27",
+      "embeddable": true,
+      "duration_seconds": 314,
+      "confidence": "high",
+      "matched_by": "title_date+opponent",
+      "score": 108,
+      "curated": false
+    },
     "2026-12-04": {
       "video_id": "QSjv_R0xDV4",
       "video_url": "https://www.youtube.com/watch?v=QSjv_R0xDV4",
