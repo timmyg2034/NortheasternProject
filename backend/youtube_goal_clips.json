@@ -1,13 +1,21 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T06:19:28Z",
+  "generated_at": "2026-12-12T04:32:40Z",
   "model": "gemini-3.6-flash",
   "stats": {
-    "games_processed": 110,
-    "games_with_goal_clips": 106,
-    "matched_goal_clips": 371
+    "games_processed": 111,
+    "games_with_goal_clips": 107,
+    "matched_goal_clips": 375
   },
   "processed_games": {
+    "2026-12-11": {
+      "video_id": "gGTjhoOLqMk",
+      "model": "gemini-3.6-flash",
+      "processed_at": "2026-12-12T04:32:20Z",
+      "goals_requested": 4,
+      "goals_matched": 4,
+      "status": "ok"
+    },
     "2026-11-24": {
       "video_id": "DQcWmO8PUbg",
       "model": "gemini-3.6-flash",
@@ -890,6 +898,74 @@
     }
   },
   "goals": {
+    "2026-12-11|3rd|16:20|Jacob Mathieu": {
+      "source": "youtube",
+      "video_id": "gGTjhoOLqMk",
+      "clip_url": "https://www.youtube.com/watch?v=gGTjhoOLqMk&t=100s",
+      "goal_seconds": 107,
+      "start_seconds": 100,
+      "end_seconds": 122,
+      "channel": "Boston University Athletics",
+      "video_title": "Highlights: Men's Ice Hockey vs. Northeastern (12/11/26)",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "Northeastern 4 - Boston U 1",
+      "evidence": "Mathieu seals the victory with an empty-net goal at 01:47.",
+      "matched_scorer": "Jacob Mathieu",
+      "matched_period": "3rd",
+      "matched_time": "16:20"
+    },
+    "2026-12-11|2nd|07:56|Amine Hajibi": {
+      "source": "youtube",
+      "video_id": "gGTjhoOLqMk",
+      "clip_url": "https://www.youtube.com/watch?v=gGTjhoOLqMk&t=69s",
+      "goal_seconds": 74,
+      "start_seconds": 69,
+      "end_seconds": 89,
+      "channel": "Boston University Athletics",
+      "video_title": "Highlights: Men's Ice Hockey vs. Northeastern (12/11/26)",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "Northeastern 3 - Boston U 1",
+      "evidence": "Hajibi fires the puck in from the slot on the power play at 01:14.",
+      "matched_scorer": "Amine Hajibi",
+      "matched_period": "2nd",
+      "matched_time": "07:56"
+    },
+    "2026-12-11|2nd|00:26|Jacob Mathieu": {
+      "source": "youtube",
+      "video_id": "gGTjhoOLqMk",
+      "clip_url": "https://www.youtube.com/watch?v=gGTjhoOLqMk&t=59s",
+      "goal_seconds": 67,
+      "start_seconds": 59,
+      "end_seconds": 72,
+      "channel": "Boston University Athletics",
+      "video_title": "Highlights: Men's Ice Hockey vs. Northeastern (12/11/26)",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "Northeastern 2 - Boston U 1",
+      "evidence": "Northeastern jams the puck across the goal line during a goal-mouth scramble at 01:07.",
+      "matched_scorer": "Jacob Mathieu",
+      "matched_period": "2nd",
+      "matched_time": "00:26"
+    },
+    "2026-12-11|1st|09:42|Matthew Perkins": {
+      "source": "youtube",
+      "video_id": "gGTjhoOLqMk",
+      "clip_url": "https://www.youtube.com/watch?v=gGTjhoOLqMk&t=14s",
+      "goal_seconds": 20,
+      "start_seconds": 14,
+      "end_seconds": 25,
+      "channel": "Boston University Athletics",
+      "video_title": "Highlights: Men's Ice Hockey vs. Northeastern (12/11/26)",
+      "embeddable": true,
+      "confidence": "high",
+      "scorebug_after": "Northeastern 1 - Boston U 0",
+      "evidence": "Perkins steals the puck and shoots it into the net at 00:20 to open the scoring.",
+      "matched_scorer": "Matthew Perkins",
+      "matched_period": "1st",
+      "matched_time": "09:42"
+    },
     "2026-11-24|3rd|19:00.1|Matthew Perkins": {
       "source": "youtube",
       "video_id": "DQcWmO8PUbg",
