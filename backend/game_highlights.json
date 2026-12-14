@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T03:18:30Z",
+  "generated_at": "2026-12-14T23:16:44Z",
   "last_run_mode": "api",
   "stats": {
     "total_indexed_games": 189,
@@ -12,20 +12,20 @@
   },
   "games": {
     "2026-12-12": {
-      "video_id": "GeSPvgTI16M",
-      "video_url": "https://www.youtube.com/watch?v=GeSPvgTI16M",
-      "video_title": "Highlights: Men's Ice Hockey vs. Northeastern (12/12/26)",
-      "channel": "Boston University Athletics",
-      "channel_handle": "@BUAthletics",
-      "source_key": "bu_uploads",
-      "published_at": "2026-12-13T03:06:38Z",
+      "video_id": "1fe6PraIoow",
+      "video_url": "https://www.youtube.com/watch?v=1fe6PraIoow",
+      "video_title": "NORTHEASTERN at BOSTON UNIVERSITY | Men's Game Highlights | 12.12.26",
+      "channel": "Hockey East",
+      "channel_handle": "@hockeyeastonline",
+      "source_key": "hockeyeast_highlights",
+      "published_at": "2026-12-14T15:48:28Z",
       "opponent": "Boston University",
       "season": "2026-27",
       "embeddable": true,
-      "duration_seconds": 693,
+      "duration_seconds": 596,
       "confidence": "high",
       "matched_by": "title_date+opponent",
-      "score": 96,
+      "score": 108,
       "curated": false
     },
     "2026-12-11": {
